@@ -756,3 +756,109 @@ Tiedot työnäytteestä:
 
 Käytä tämän keskustelun tietoja. Jos jotain puuttuu, kysy minulta."""),
 ]
+
+# ================================================================ MISTÄ TÖITÄ
+
+JOBS_PLATFORMS = [
+    ("🏛️ Työmarkkinatori", "tyomarkkinatori.fi",
+     "Julkishallinnon ylläpitämä palvelu, jossa on paljon ilmoituksia kaikilta aloilta. Täällä myös ilmoittaudut työnhakijaksi ja teet työnhakuprofiilin.",
+     "Hyvä kaikille. Tee ainakin työnhakuprofiili, niin saat työpaikkaehdotuksia automaattisesti."),
+    ("🔎 Duunitori", "duunitori.fi",
+     "Suomen suosituimpia työnhakupalveluita. Kokoaa ilmoituksia monesta lähteestä yhteen hakuun.",
+     "Tee oma profiili ja tallenna Duunivahti, niin uudet sopivat paikat tulevat sähköpostiisi."),
+    ("💼 LinkedIn Jobs", "linkedin.com/jobs",
+     "Erityisesti asiantuntija-, IT- ja kansainväliset tehtävät. Näet usein myös, kuka rekrytoi ja ketä tunnet yrityksestä.",
+     "Laita profiiliisi Open to Work ja tallenna hakuja, niin saat ilmoituksia uusista paikoista."),
+    ("📰 Jobly", "jobly.fi",
+     "Alma Median työpaikkapalvelu. Ilmoituksia näkyy myös Iltalehden ja Kauppalehden sivuilla.",
+     "Kannattaa käydä läpi Duunitorin rinnalla, sillä kaikki ilmoitukset eivät ole kummassakin."),
+    ("🏫 Kuntarekry", "kuntarekry.fi",
+     "Kuntien, kaupunkien, hyvinvointialueiden ja oppilaitosten työpaikat ja sijaisuudet.",
+     "Hyvä esimerkiksi sosiaali- ja terveysalalle, opetukseen ja varhaiskasvatukseen. Tee hakuvahti."),
+    ("🇫🇮 Valtiolle.fi", "valtiolle.fi",
+     "Valtionhallinnon eli ministeriöiden, virastojen ja laitosten avoimet tehtävät.",
+     "Hakemus tehdään usein suoraan palvelussa, joten varaa aikaa lomakkeen täyttämiseen."),
+    ("🌍 Indeed", "fi.indeed.com",
+     "Kansainvälinen hakukone, joka kerää ilmoituksia eri sivustoilta ja yritysten urasivuilta.",
+     "Löydät täältä joskus paikkoja, joita ei ole muissa palveluissa."),
+    ("🤝 Henkilöstöpalvelut", "esim. Barona, Academic Work, StaffPoint, Adecco",
+     "Rekrytointi- ja henkilöstöpalveluyritykset hakevat työntekijöitä asiakasyrityksilleen, myös keikka- ja määräaikaisiin töihin.",
+     "Rekisteröidy ja jätä avoin hakemus. Vuokratyö on monelle reitti vakituiseen työpaikkaan."),
+]
+
+JOBS_PROFILES_INTRO = "Sinun ei tarvitse etsiä kaikkea itse. Kun teet profiilin näihin palveluihin, ne ehdottavat sinulle sopivia työpaikkoja, ja työnantajat voivat löytää sinut myös ennen kuin paikasta on edes ilmoitettu."
+
+JOBS_PROFILES = [
+    ("🔎 Duunitorin profiili",
+     """
+1. **Luo tili** osoitteessa duunitori.fi.
+2. **Täytä profiili:** osaamisesi, työkokemuksesi ja millaista työtä toivot. Voit myös ladata ansioluettelosi.
+3. **Katso sinulle valitut työpaikat.** Duunitori näyttää profiilissasi tietojesi perusteella sopivia paikkoja.
+4. **Ota sähköposti-ilmoitukset käyttöön,** niin uudet sopivat paikat tulevat suoraan sähköpostiisi.
+
+**Vinkki:** tallenna lisäksi Duunivahti hakusanoilla, joita käytät usein, esimerkiksi ammattinimikkeellä ja paikkakunnalla.
+"""),
+    ("🏛️ Työmarkkinatorin työnhakuprofiili",
+     """
+Työnhakuprofiili on kuin sähköinen osaamisprofiili ja avoin hakemus samassa. Löydät sen kirjautumalla Työmarkkinatorille ja avaamalla **Oma työpolku** -osion.
+
+1. **Täytä kolme osiota:** Tiedot ja taidot, Esittely sekä Työkokemus ja koulutus. Mitä tarkemmin kuvaat osaamistasi, sitä parempia ehdotuksia saat.
+2. **Katso Suositellut työpaikat -välilehti.** Ehdotuksia tulee jo muutaman tiedon perusteella.
+3. **Julkaise profiili.** Rekisteröityneet työnantajat ja henkilöstöpalveluyritykset voivat silloin ottaa sinuun yhteyttä palvelun kautta. Saat ilmoituksen sähköpostiisi, mutta osoitteesi ei näy heille.
+
+**Hyvä tietää:** profiili on nimetön, ellet itse lisää siihen tunnistettavia tietoja. Halutessasi voit liittää siihen ansioluettelosi tai LinkedIn-profiilisi. Syyskuusta 2026 alkaen profiilin julkaiseminen on pääsääntöisesti pakollista työllisyyspalvelujen työnhakija-asiakkaille. Pelkkä profiili ei kuitenkaan aloita työnhakua, vaan työnhakijaksi ilmoittaudutaan Asiointi-osiossa.
+"""),
+    ("🇪🇺 EURES: sama profiili Eurooppaan",
+     """
+EURES on Euroopan unionin työnvälitysportaali, jossa on työpaikkoja ja työnhakijoita yli 30 maasta.
+
+1. **Vie profiilisi EURESiin suoraan Työmarkkinatorilta.** Painike löytyy työnhakuprofiilin sivun alaosasta.
+2. **Saat ehdotuksia** sopivista työpaikoista myös Suomen ulkopuolelta.
+3. **Työnantajat muista maista** voivat löytää sinut.
+
+**Vinkki:** EURES-sivuilta löydät myös tietoa elämisestä ja työskentelystä toisessa EU-maassa. Kun haet ulkomaille, tee ansioluettelosta englanninkielinen versio.
+"""),
+]
+
+JOBS_HIDDEN = """
+Kaikista työpaikoista ei koskaan julkaista ilmoitusta. Nämä niin sanotut piilotyöpaikat täytetään usein suosituksen, verkostojen tai avoimen hakemuksen kautta. Näin pääset niihin käsiksi:
+
+- **Kerro avoimesti, että etsit työtä.** Tuttavat, entiset kollegat ja opiskelukaverit voivat vinkata paikasta, josta ei ole vielä ilmoitettu.
+- **Tee lista yrityksistä,** joissa haluaisit työskennellä, ja seuraa niiden urasivuja ja LinkedIn-sivuja.
+- **Lähetä avoin hakemus.** Kerro lyhyesti, mitä osaat ja miten voisit auttaa juuri tätä yritystä.
+- **Käy rekrytointitapahtumissa ja messuilla.** Kasvokkain tavattu hakija jää paremmin mieleen.
+- **Pidä profiilisi julkaistuna** Työmarkkinatorilla ja LinkedInissä, jotta rekrytoijat löytävät sinut.
+"""
+
+JOBS_ROUTINE = """
+- **Tee hakuvahdit** 2–3 palveluun, niin sinun ei tarvitse tarkistaa kaikkea joka päivä.
+- **Käytä useita hakusanoja.** Sama työ voi kulkea monella nimellä, esimerkiksi asiakaspalvelija, asiakasneuvoja ja asiakaspalvelukoordinaattori.
+- **Hae nopeasti.** Moni ilmoitus suljetaan heti, kun sopiva hakija löytyy, joten älä jätä hakemusta viime päivään.
+- **Kirjaa jokainen hakemus** Hakemusten seuranta -välilehden taulukkoon.
+"""
+
+JOBS_PROMPTS = [
+    ("Löydä oikeat hakusanat",
+     "Tekoäly ehdottaa ammattinimikkeitä ja hakusanoja, joilla löydät enemmän sinulle sopivia ilmoituksia.",
+     """Olet kokenut urakonsultti, joka tuntee Suomen työmarkkinat. Etsin töitä ja haluan löytää kaikki minulle sopivat ilmoitukset.
+
+1. Kysy minulta ensin 4–5 kysymystä: koulutuksestani, kokemuksestani, millaista työtä haluan ja millä paikkakunnalla. Odota vastauksiani.
+2. Ehdota sitten 10–15 ammattinimikettä ja hakusanaa suomeksi ja englanniksi, joilla minun kannattaa hakea.
+3. Kerro, mitkä niistä sopivat hakuvahdeiksi Duunitorille, Työmarkkinatorille ja LinkedIniin.
+4. Ehdota lopuksi 2–3 lähialaa tai tehtävää, joita en ehkä ole tullut ajatelleeksi.
+
+Vastaa suomeksi ja sinutellen."""),
+    ("Kirjoita esittely työnhakuprofiiliin",
+     "Tekoäly kirjoittaa lyhyen esittelytekstin Työmarkkinatorin tai Duunitorin profiiliin ansioluettelosi perusteella.",
+     """Kirjoita minulle esittelyteksti työnhakuprofiiliin (esimerkiksi Työmarkkinatori tai Duunitori). Pituus 500–800 merkkiä.
+
+- Kerro, mitä osaan, millaista kokemusta minulla on ja millaista työtä etsin.
+- Käytä alan avainsanoja, joilla työnantajat ja palvelun haku löytävät minut.
+- Älä mainitse nimeäni, yhteystietojani tai yritysten nimiä, jotta profiili pysyy nimettömänä.
+- Sävy on ammattimainen mutta lämmin.
+
+Älä keksi mitään, mitä ansioluettelossani ei ole. Jos tietoa puuttuu, kysy minulta.
+
+Ansioluetteloni:
+[Liitä ansioluettelosi tähän]"""),
+]
