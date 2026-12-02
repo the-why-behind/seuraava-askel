@@ -32,7 +32,7 @@ st.markdown(f"""
 .ai{{border:1px solid #c9c2ff;border-radius:999px;padding:6px 14px;text-decoration:none!important;font-weight:600;font-size:.9rem;color:{BLUE}!important;background:#fff}}
 .ai:hover{{background:#f1efff}}
 .step{{color:{BLUE};font-weight:700;font-size:1.1rem;margin:0 0 4px}}
-.lead{{font-size:1.08rem;line-height:1.65;max-width:none;color:#2a2d45}}
+.lead{{font-size:1.08rem;line-height:1.65;max-width:760px;color:#2a2d45}}
 .xyz{{border-top:1px solid #ecebf5;padding:12px 0 4px}}.xyz .who{{font-weight:700;color:#151834;margin-bottom:4px}}
 .info{{background:#f4f3ff;border-radius:14px;padding:18px 22px 8px;margin:0 0 8px}}.info p{{margin:0 0 10px;line-height:1.6}}.info b{{color:#2b44e0}}.xyz p{{margin:0 0 6px;line-height:1.5}}.xyz .bad{{color:#6b6e86}}.xyz .good{{color:#151834;font-weight:500}}
 .sp8{{height:8px}}.sp16{{height:16px}}.sp24{{height:24px}}.sp32{{height:32px}}.sp56{{height:56px}}
@@ -158,14 +158,14 @@ with tab_cv:
     space(56)
 
     h2(T["ai_h"])
-    st.write(T["cv_intro"])
+    lead(T["cv_intro"])
     space(8)
     for i, (title, expl, prompt) in enumerate(C.CV_STEPS):
         prompt_card(title, expl, prompt, C.CV_LANG_TIP if i == len(C.CV_STEPS) - 1 else "")
     space(32)
 
     h2(T["refine_header"])
-    st.write(C.REFINE_INTRO)
+    lead(C.REFINE_INTRO)
     with st.container(border=True):
         for ex in C.REFINE_EXAMPLES:
             st.code(ex, language=None, wrap_lines=True)
@@ -290,7 +290,7 @@ with tab_prog:
     space(56)
 
     h2(T["support_h"])
-    st.write(C.SUPPORT_INTRO)
+    lead(C.SUPPORT_INTRO)
     space(8)
     for group_title, group_note, items in C.SUPPORT_GROUPS:
         st.markdown(f"**{group_title}**")
