@@ -24,8 +24,10 @@ C = content_fi if L == "fi" else content_en
 
 st.markdown("""
 <style>
-.block-container{padding-top:1.2rem;max-width:1100px}
-.site{font-weight:700;color:#2b44e0;letter-spacing:.02em;font-size:1rem;padding-top:2rem}
+.block-container{padding-top:4.5rem;max-width:1100px}
+.site{font-weight:700;color:#2b44e0;letter-spacing:.02em;font-size:1.05rem;padding-top:2.1rem}
+.stTabs [data-baseweb="tab-highlight"]{background-color:#2b44e0!important}
+.stTabs button[aria-selected="true"] p{color:#2b44e0!important}
 .hero{background:#2b44e0;color:#fff;border-radius:18px;padding:28px 30px;margin-bottom:8px}
 .hero h1{color:#fff;font-size:2.5rem;margin:0;line-height:1.1;padding:0}
 .hero h2{color:#ffd0a3;font-size:1.35rem;font-weight:600;margin:6px 0 14px;padding:0}
