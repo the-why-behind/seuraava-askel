@@ -1,5 +1,5 @@
-"""Seuraava askel / Next Step – työnhaun apuri / job search helper.
-Streamlit, ei tekoälyä eikä tallennusta / no AI and no data storage."""
+"""Seuraava askel / Next Step: työnhaun työkalupakki / job search toolkit.
+Streamlit, ei tekoälyä eikä tallennusta / no built-in AI and no data storage."""
 import random
 from pathlib import Path
 
@@ -16,43 +16,51 @@ LANG_OPTIONS = {"Suomi": "fi", "English": "en"}
 st.set_page_config(page_title="Seuraava askel · Next Step", page_icon="🧭", layout="wide")
 
 # ------------------------------------------------------------------ kieli / language
-_, lang_col = st.columns([4, 1])
+name_col, lang_col = st.columns([4, 1])
 lang_name = lang_col.selectbox(UI["fi"]["lang_label"], list(LANG_OPTIONS), key="ui_lang")
 L = LANG_OPTIONS[lang_name]
 T = UI[L]
 C = content_fi if L == "fi" else content_en
 
-st.markdown(f"""
+st.markdown("""
 <style>
-.block-container{{padding-top:1.2rem;max-width:1100px}}
-.hero{{background:#2b44e0;color:#fff;border-radius:18px;padding:28px 30px;margin-bottom:8px}}
-.hero h1{{color:#fff;font-size:2.4rem;margin:0 0 6px;line-height:1.1}}
-.hero p{{color:#dfe3ff;margin:0;font-size:1.05rem;max-width:60ch}}
-.note{{background:#fff1e3;border-left:4px solid #ff8a1f;border-radius:10px;padding:12px 16px;margin:8px 0 16px;color:#151834}}
-.ais{{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 12px}}
-.ai{{border:1px solid #c9c2ff;border-radius:999px;padding:6px 14px;text-decoration:none!important;font-weight:600;font-size:.9rem;color:#2b44e0!important}}
-.ai:hover{{background:#f1efff}}
-.step{{color:#2b44e0;font-weight:700;font-size:.85rem;margin-bottom:-6px}}
+.block-container{padding-top:1.2rem;max-width:1100px}
+.site{font-weight:700;color:#2b44e0;letter-spacing:.02em;font-size:1rem;padding-top:2rem}
+.hero{background:#2b44e0;color:#fff;border-radius:18px;padding:28px 30px;margin-bottom:8px}
+.hero h1{color:#fff;font-size:2.5rem;margin:0;line-height:1.1;padding:0}
+.hero h2{color:#ffd0a3;font-size:1.35rem;font-weight:600;margin:6px 0 14px;padding:0}
+.hero p{color:#dfe3ff;margin:0;font-size:1.05rem;max-width:62ch}
+.note{background:#fff1e3;border-left:4px solid #ff8a1f;border-radius:10px;padding:12px 16px;margin:8px 0 16px;color:#151834}
+.aicap{color:#585c7e;font-size:.9rem;margin:-6px 0 6px}
+.ais{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ai{border:1px solid #c9c2ff;border-radius:999px;padding:6px 14px;text-decoration:none!important;font-weight:600;font-size:.9rem;color:#2b44e0!important}
+.ai:hover{background:#f1efff}
+.step{color:#2b44e0;font-weight:700;font-size:1.05rem;margin:18px 0 2px}
 </style>
-<div class="hero"><h1>{T["title"]}</h1><p>{T["subtitle"]}</p></div>
 """, unsafe_allow_html=True)
+name_col.markdown(f'<div class="site">🧭 {T["site_name"]}</div>', unsafe_allow_html=True)
+st.markdown(f'<div class="hero"><h1>{T["title"]}</h1><h2>{T["tagline"]}</h2><p>{T["subtitle"]}</p></div>',
+            unsafe_allow_html=True)
 st.caption(T["privacy"])
 
 
 def ai_buttons():
     links = "".join(f'<a class="ai" href="{url}" target="_blank" rel="noopener">{T["open"]} {name} ↗</a>'
                     for name, url in AI_LINKS)
-    st.markdown(f'<div class="ais">{links}</div>', unsafe_allow_html=True)
+    st.markdown(f'<p class="aicap">{T["ai_caption"]}</p><div class="ais">{links}</div>', unsafe_allow_html=True)
 
 
-def show_prompt(title: str, text: str):
-    st.markdown(f"**{title}**")
+def prompt_block(title: str, explanation: str, prompt: str, tip: str = ""):
+    st.markdown(f'<p class="step">{title}</p>', unsafe_allow_html=True)
+    st.write(explanation)
     st.caption(T["copy_hint"])
-    st.code(text, language=None, wrap_lines=True)
+    st.code(prompt, language=None, wrap_lines=True)
+    if tip:
+        st.caption(tip)
     ai_buttons()
 
 
-def show_template(title: str, text: str, count: bool = False):
+def template(title: str, text: str, count: bool = False):
     st.markdown(f"**{title}**" + (f" · {len(text)} {T['chars']}" if count else ""))
     st.code(text, language=None, wrap_lines=True)
 
@@ -67,37 +75,27 @@ tab_cv, tab_vac, tab_li, tab_apps, tab_theory, tab_prog = st.tabs(T["tabs"])
 with tab_cv:
     st.header(T["cv_header"])
     st.write(T["cv_intro"])
-    note(T["cv_note"])
-    c1, c2 = st.columns([3, 1])
-    resume = c1.text_area(T["cv_text"], height=220, key="resume", placeholder=T["cv_ph"])
-    cv_lang = c2.selectbox(T["cv_lang"], list(C.LANGS), key=f"cv_lang_{L}")
-    st.markdown(f'<p class="step">{T["step1"]}</p>', unsafe_allow_html=True)
-    show_prompt(T["cv_prompt"], C.prompt_resume(resume, cv_lang))
+    for i, (title, expl, prompt) in enumerate(C.CV_STEPS):
+        prompt_block(title, expl, prompt, C.CV_LANG_TIP if i == len(C.CV_STEPS) - 1 else "")
     st.divider()
-    st.markdown(f'<p class="step">{T["step2"]}</p>', unsafe_allow_html=True)
-    wish = st.text_input(T["wish"], key="wish", placeholder=T["wish_ph"])
-    show_prompt(T["refine_prompt"], C.prompt_resume_refine(wish))
+    st.subheader(T["refine_header"])
+    st.write(C.REFINE_INTRO)
+    for ex in C.REFINE_EXAMPLES:
+        st.code(ex, language=None, wrap_lines=True)
 
 # ------------------------------------------------------------------ TYÖPAIKKAILMOITUS / JOB AD
 with tab_vac:
     st.header(T["vac_header"])
     st.write(T["vac_intro"])
-    c1, c2 = st.columns(2)
-    vacancy = c1.text_area(T["vac_text"], height=240, key="vacancy", placeholder=T["vac_ph"])
-    v_resume = c2.text_area(T["vac_cv"], height=240, key="v_resume", value=st.session_state.get("resume", ""))
     s1, s2, s3 = st.tabs(T["vac_tabs"])
     with s1:
-        st.write(T["kw_intro"])
-        show_prompt(T["kw_prompt"], C.prompt_keywords(vacancy, v_resume))
+        prompt_block(*C.KEYWORDS)
     with s2:
-        same_key = list(C.LANGS)[-1]
-        l_lang = st.selectbox(T["letter_lang"], list(C.LANGS), key=f"l_lang_{L}",
-                              format_func=lambda x: T["same_as_ad"] if x == same_key else x)
-        st.write(T["letter_intro"])
-        show_prompt(T["letter_prompt"], C.prompt_letter(vacancy, v_resume, l_lang))
+        for i, step in enumerate(C.LETTER_STEPS):
+            prompt_block(*step, tip=C.LETTER_LANG_TIP if i == len(C.LETTER_STEPS) - 1 else "")
     with s3:
-        st.write(T["int_intro"])
-        show_prompt(T["int_prompt"], C.prompt_interview(vacancy))
+        for step in C.INTERVIEW_STEPS:
+            prompt_block(*step)
 
 # ------------------------------------------------------------------ LINKEDIN
 with tab_li:
@@ -107,35 +105,29 @@ with tab_li:
     with p_tab:
         st.markdown(C.PROFILE_GUIDE)
         st.divider()
-        c1, c2 = st.columns([3, 1])
-        li_cv = c1.text_area(T["li_cv"], height=160, key="li_cv", value=st.session_state.get("resume", ""))
-        target = c2.text_input(T["li_target"], key="li_target", placeholder=T["li_target_ph"])
-        show_prompt(T["li_profile_prompt"], C.prompt_profile(li_cv, target))
+        prompt_block(*C.PROFILE_PROMPT)
     with posts_tab:
         st.markdown(C.POSTS_GUIDE)
         st.divider()
-        c1, c2 = st.columns(2)
-        role = c1.text_input(T["li_role"], key="li_role", value=st.session_state.get("li_target", ""))
-        topic = c2.text_input(T["li_topic"], key="li_topic", placeholder=T["li_topic_ph"])
-        show_prompt(T["li_posts_prompt"], C.prompt_posts(role, topic))
+        prompt_block(*C.POSTS_PROMPT)
     with conn_tab:
         st.markdown(C.CONNECT_GUIDE)
         st.subheader(T["templates"])
         st.caption(T["copy_hint_msg"])
         for title, text in C.CONNECT_TEMPLATES:
-            show_template(title, text, count=True)
-        show_template(*C.FOLLOWUP_TEMPLATE)
+            template(title, text, count=True)
+        template(*C.FOLLOWUP_TEMPLATE)
     with reco_tab:
         st.markdown(C.RECO_GUIDE)
         st.subheader(T["templates"])
         st.caption(T["copy_hint_msg"])
-        show_template(*C.RECO_TEMPLATE)
+        template(*C.RECO_TEMPLATE)
     with ref_tab:
         st.markdown(C.REFERRAL_GUIDE)
         st.subheader(T["templates"])
         st.caption(T["copy_hint_msg"])
         for title, text in C.REFERRAL_TEMPLATES:
-            show_template(title, text)
+            template(title, text)
 
 # ------------------------------------------------------------------ HAKEMUKSET / APPLICATIONS
 with tab_apps:
@@ -196,9 +188,12 @@ with tab_prog:
 
     st.divider()
     st.subheader(T["support_h"])
-    st.write(T["support_intro"])
-    feeling = st.text_area(T["feeling"], key="feeling", height=100)
-    show_prompt(T["support_prompt"], C.prompt_support(feeling, applied, interviews))
+    st.write(C.SUPPORT_INTRO)
+    for title, prompt in C.SUPPORT_PROMPTS:
+        with st.expander(title):
+            st.caption(T["copy_hint"])
+            st.code(prompt, language=None, wrap_lines=True)
+            ai_buttons()
 
 st.divider()
 st.caption(T["footer"])

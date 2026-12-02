@@ -1,175 +1,196 @@
-"""English texts: prompts, theory, encouragement, LinkedIn and networking."""
+"""English content: prompts, know-how, encouragement, LinkedIn and networking.
+Every prompt is ready to copy. People fill in the parts in square brackets in their AI chat."""
 
-LANGS = {
-    "English": "in English",
-    "Finnish": "in Finnish",
-    "Swedish": "in Swedish",
-    "Same as the original": None,
-}
+CV = "[Paste your CV here or attach it as a file in the chat]"
+AD = "[Paste the job ad here]"
+CV_OPTIONAL = "[Paste your CV here or delete this part]"
 
+# ================================================================ CV
+# (title, explanation, prompt)
 
-def _lang(key: str, source: str) -> str:
-    return LANGS[key] or f"in the same language as {source}"
+CV_STEPS = [
+    ("Step 1. Assessment",
+     "Start a new chat and paste this prompt. The AI assesses your CV and tells you what works and what to improve.",
+     f"""You are an experienced career consultant helping me improve my CV. Let's go one step at a time.
 
-
-def _fill(text: str, placeholder: str) -> str:
-    text = (text or "").strip()
-    return text if text else placeholder
-
-
-# ---------------------------------------------------------------- CV
-
-def prompt_resume(resume: str, lang_key: str) -> str:
-    lang = _lang(lang_key, "the original CV")
-    body = _fill(resume, "[PASTE YOUR CV TEXT HERE OR ATTACH THE FILE TO THE CHAT]")
-    return f"""You are an experienced career consultant. Help me improve my CV. We'll work in three steps – please don't skip ahead.
-
-STEP 1. ASSESSMENT
-Rate my CV on a scale of 0–100. Give me:
-- an overall verdict in one or two sentences
+First, rate my CV on a scale of 0–100 and give me:
+- a short overall verdict (1–2 sentences)
 - 3–5 strengths
-- 3–6 specific areas to improve (for example duties instead of results, missing numbers, weak verbs, irrelevant content, layout).
+- 3–6 specific areas to improve, for example whether it lists duties instead of results, lacks numbers, uses weak verbs or includes irrelevant information.
 
-STEP 2. FOLLOW-UP QUESTIONS USING THE XYZ FORMULA
-Ask me 5–8 questions that will help rewrite my achievements using the XYZ formula: "Accomplished [X], as measured by [Y], by doing [Z]".
-Ask about concrete results, numbers and scale (people, money, deadlines, percentages), as well as the tools and methods I used. Tie each question to a specific job or bullet point in my CV. Add a short example answer to each question.
-After asking the questions, STOP and wait for my answers.
+Don't rewrite the CV yet. We'll get to that next.
 
-STEP 3. NEW CV IN THE HARVARD FORMAT
-Once I've answered, rewrite my CV {lang} following the Harvard resume template:
-- header: name, with contact details on one line below it (city · phone · email · LinkedIn)
-- sections: Education → Experience → Leadership & Activities (if any) → Skills & Interests; if I have more than three years of work experience, put Experience first
-- for each role: organisation and location, then job title and dates on the next line, followed by 2–5 bullet points
-- every bullet starts with a strong action verb, with no personal pronouns; use the XYZ formula wherever the information allows
-- reverse chronological order, everything on one page, no photo, age or marital status
-- DO NOT invent facts or numbers. Use only my CV and my answers. If a number is missing, phrase the bullet without it.
-Finally, list anything I should double-check or add myself.
+My CV:
+{CV}"""),
+    ("Step 2. Follow-up questions",
+     "Paste this into the same chat. The AI asks about your achievements so they can be rewritten with the XYZ formula. Answer in your own words. Estimates are fine.",
+     """Next, ask me 5–8 questions that will help rewrite my achievements using the XYZ formula: "Accomplished [X], as measured by [Y], by doing [Z]".
 
-MY CV:
-\"\"\"
-{body}
-\"\"\""""
+- Ask about concrete results and numbers: people, money, deadlines and percentages.
+- Also ask which tools and methods I used.
+- Tie each question to a specific job or bullet point in my CV.
+- Add a short example answer to each question.
 
+Wait for my answers before you continue."""),
+    ("Step 3. New CV",
+     "Once you've answered the questions, paste this into the same chat. The AI rewrites your CV in the Harvard format.",
+     """Now rewrite my CV in the Harvard format, using my original CV and my answers.
 
-def prompt_resume_refine(wish: str) -> str:
-    w = _fill(wish, "[WRITE WHAT YOU'D LIKE TO CHANGE – e.g. condense to one page or emphasise project management]")
-    return f"""Please revise the CV you just wrote: {w}.
-Keep the Harvard format, the language of the CV and the same principles: bullets start with action verbs, no invented facts or numbers, one page maximum."""
+Structure:
+- My name at the top, with contact details on one line below it: city, phone, email and LinkedIn.
+- Sections in this order: Education, Experience, Leadership & Activities (if any) and Skills & Interests. If I have more than three years of work experience, put Experience first.
+- For each role: organisation and location, then job title and dates on the next line, followed by 2–5 bullet points.
 
+Content:
+- Start every bullet with a strong action verb, such as led, developed or increased.
+- Use the XYZ formula whenever the information allows.
+- Most recent role first. Everything must fit on one page.
+- No photo, age or marital status.
+- Don't invent anything. If a number is missing, phrase the bullet without it.
 
-# ---------------------------------------------------------------- JOB AD
+Write the CV in the same language as the original. Finally, list anything I should double-check or add myself."""),
+]
 
-def prompt_keywords(vacancy: str, resume: str) -> str:
-    vac = _fill(vacancy, "[PASTE THE FULL JOB AD HERE]")
-    cv = (resume or "").strip()
-    cv_block = f"\n\nMY CV:\n\"\"\"\n{cv}\n\"\"\"" if cv else ""
-    items = [
-        "Who they are really looking for: 1–2 sentences.",
-        "Professional skills and knowledge – mark each as required or nice to have.",
-        "Tools, technologies and certifications – marked the same way.",
-        "Interpersonal and other transferable skills.",
-        "Exact phrases from the ad worth repeating word for word in my CV so it gets through applicant tracking systems (ATS).",
-    ]
-    if cv:
-        items.append("Compare the ad with my CV: which keywords are already there, which are missing "
-                     "and where I could honestly add them.")
-    items.append("3–4 tips on tailoring my CV to this specific role.")
-    task = "\n".join(f"{i}. {t}" for i, t in enumerate(items, 1))
-    return f"""You are a recruiter and career consultant. Analyse the job ad below and help me tailor my CV to it.
+CV_LANG_TIP = "Want your CV in another language? Add this to the end of the prompt, for example: *Write the CV in Finnish.*"
 
-{task}
+REFINE_INTRO = "If the finished CV still needs work, copy a suitable request into the same chat. You can also edit a request or write your own."
 
-Write the terms exactly as they appear in the ad. Write the explanations in English.
+REFINE_EXAMPLES = [
+    "Condense the CV to one page.",
+    "Highlight my leadership and project management experience more.",
+    "Tailor the CV to this job ad: [paste the ad here]",
+    "Add a short, 3–4 line profile summary at the top.",
+    "Translate the CV into Finnish.",
+    "Make the wording sharper and cut any repetition.",
+    "Check the grammar and make the date formats consistent.",
+    "I'm changing careers. Highlight the skills that are useful in [field].",
+    "Add keywords recruiters use when searching for people in [field].",
+    "Write two versions: a concise one and a more detailed one.",
+]
 
-JOB AD:
-\"\"\"
-{vac}
-\"\"\"{cv_block}"""
+# ================================================================ JOB AD
 
+KEYWORDS = (
+    "Keywords",
+    "The AI picks out the skills, tools and phrases from the ad that you should highlight in your CV. If you also paste your CV, the AI compares it with the ad.",
+    f"""You are a recruiter and career consultant. Go through the job ad below and help me tailor my CV to it.
 
-def prompt_letter(vacancy: str, resume: str, lang_key: str) -> str:
-    vac = _fill(vacancy, "[PASTE THE FULL JOB AD HERE]")
-    cv = (resume or "").strip()
-    cv_block = f"\n\nMY CV:\n\"\"\"\n{cv}\n\"\"\"" if cv else ""
-    lang = _lang(lang_key, "the job ad")
-    skip = "\nDon't ask about things that are already clear from my CV – dig deeper instead." if cv else ""
-    return f"""You are a career consultant. Help me write a cover letter for the job ad below. We'll work in two steps.
+1. Who are they really looking for? Answer in 1–2 sentences.
+2. List the professional skills and mark each one as required or nice to have.
+3. List the tools, software and certifications in the same way.
+4. List the interpersonal and other transferable skills.
+5. Pick out phrases from the ad that I should repeat word for word in my CV. They help the application get through applicant tracking systems (ATS).
+6. Give me 3–4 tips on tailoring my CV to this specific role.
 
-STEP 1. QUESTIONS
+If I also paste my CV, compare it with the ad: which keywords are already there, which are missing and where I could honestly add them.
+
+Write the terms exactly as they appear in the ad and the explanations in English.
+
+Job ad:
+{AD}
+
+My CV (optional):
+{CV_OPTIONAL}""",
+)
+
+LETTER_STEPS = [
+    ("Step 1. Questions",
+     "The AI first asks about your motivation, experience, skills and what you can bring to the company.",
+     f"""You are a career consultant helping me write a cover letter for the job ad below. We'll work in two steps.
+
 First, ask me 5–7 questions. Be sure to ask:
-- why this particular company and role interest me (motivation)
+- why this particular company and role interest me
 - where I have worked before and what I did there
-- which of the skills in the ad I have, with concrete examples
-- what results or value I could bring to the company
-- 1–2 questions about the specifics of this role.{skip}
-After asking the questions, STOP and wait for my answers.
+- which of the skills in the ad I have, with examples
+- what results I can bring to the company
+- 1–2 questions about the specifics of this role.
 
-STEP 2. THE LETTER
-Based on my answers, write a cover letter {lang}, 220–350 words long:
-- greeting (if the recruiter's name isn't known, use a neutral one)
-- hook: which role I'm applying for and what draws me to this company in particular
-- 2–3 pieces of evidence of relevant experience with results, ideally in numbers, linked to the requirements in the ad
-- the value I will bring
-- a closing that suggests a conversation, and a signature.
-The tone is lively and confident – not stiff, not flattering. Use the keywords from the ad naturally.
-DO NOT invent facts. If something is missing, leave a placeholder in [square brackets].
+If I paste my CV, don't ask about things that are already clear from it.
+Wait for my answers before you write the letter.
 
-JOB AD:
-\"\"\"
-{vac}
-\"\"\"{cv_block}"""
+Job ad:
+{AD}
 
+My CV (optional):
+{CV_OPTIONAL}"""),
+    ("Step 2. Cover letter",
+     "Once you've answered the questions, paste this into the same chat. The AI writes the letter based on your answers.",
+     """Now write a cover letter based on my answers, 220–350 words long.
 
-def prompt_interview(vacancy: str) -> str:
-    vac = _fill(vacancy, "[PASTE THE FULL JOB AD HERE]")
-    return f"""Help me prepare for a job interview for the role below.
-1. List 8–10 likely interview questions: about motivation, experience and professional skills, plus behavioural questions ("Tell me about a time when…").
-2. Let's practise together: ask one question at a time, wait for my answer, then give short feedback (what was good, what could be better, and how to answer using the STAR method). Then move on to the next question.
-3. Finally, suggest five good questions I can ask the employer.
+- Start with a greeting. If the recruiter's name isn't known, use a neutral one.
+- Say right at the start which role I'm applying for and why this company in particular interests me.
+- Give 2–3 examples of experience that matches the requirements in the ad. Mention results, ideally in numbers.
+- Explain the value I'll bring to the company.
+- Close by suggesting a conversation and add a signature.
 
-JOB AD:
-\"\"\"
-{vac}
-\"\"\""""
+Write in a lively, confident tone, but not stiff or flattering. Use the keywords from the ad naturally. Don't invent anything. If information is missing, leave a placeholder in square brackets.
+Write the letter in the same language as the job ad."""),
+]
 
+LETTER_LANG_TIP = "The letter is written in the same language as the job ad. For a different language, add this to the end of the prompt, for example: *Write the letter in Finnish.*"
 
-def prompt_support(feeling: str, applied: int, interviews: int) -> str:
-    f = _fill(feeling, "[DESCRIBE HOW YOU'RE FEELING AND WHAT FEELS HARDEST RIGHT NOW]")
-    return f"""You are a warm, calm and honest career coach. I'm looking for a job.
-My progress so far: applications sent – {applied}, job interviews – {interviews}.
-Reply to me in English, 100–170 words. Acknowledge my feelings without drama or clichés, point out my real progress and suggest 1–3 small, doable steps for today.
+INTERVIEW_STEPS = [
+    ("Step 1. Practice interview",
+     "The AI asks one question at a time and gives you feedback on each answer.",
+     f"""Help me prepare for a job interview for the role below.
 
-How I'm feeling right now: {f}"""
+1. List 8–10 likely questions: about motivation, experience and professional skills, plus behavioural questions ("Tell me about a time when…").
+2. Then let's practise together. Ask one question at a time and wait for my answer. After each answer, briefly tell me what worked, what I could improve and how to structure the answer with the STAR method. Then move on to the next question.
 
+Job ad:
+{AD}"""),
+    ("Step 2. Your own questions and a thank-you note",
+     "Paste this into the same chat after the practice.",
+     """Now suggest five good questions I can ask in the interview. Also write a short thank-you note I can send to the interviewer afterwards."""),
+]
 
-# ---------------------------------------------------------------- THEORY
+# ================================================================ SUPPORT
+
+SUPPORT_INTRO = "Pick the situation that best describes how you feel and copy the prompt into an AI chat. You can add more in your own words there."
+
+_SUPPORT_BASE = """You are a warm, calm and honest career coach. I'm looking for a job, and {situation}.
+
+Reply to me in English, about 100–170 words. Acknowledge my feelings without drama or clichés. If I tell you what I've already achieved, point it out. Finally, suggest 1–3 small steps I can manage today.
+
+In my own words:
+[Write here if you like. For example, how many applications you've sent.]"""
+
+SUPPORT_PROMPTS = [
+    ("I got a rejection", _SUPPORT_BASE.format(situation="I just got a rejection. It hurts and makes me doubt myself")),
+    ("No energy or motivation", _SUPPORT_BASE.format(situation="right now I have no energy or motivation to keep going")),
+    ("Nervous about an interview", _SUPPORT_BASE.format(situation="I have a job interview coming up and I'm really nervous")),
+    ("Nobody replies", _SUPPORT_BASE.format(situation="I've been sending applications, but nobody replies")),
+    ("I just want to talk", _SUPPORT_BASE.format(situation="I'd just like to talk about how the job search feels right now")),
+]
+
+# ================================================================ KNOW-HOW
 
 THEORY = [
     ("The XYZ formula: how to write about your achievements", """
-The formula was popularised by Laszlo Bock, Google's former head of people operations: **"Accomplished [X], as measured by [Y], by doing [Z]"**. X is the result, Y the measurable indicator and Z what you did.
+The formula was popularised by Laszlo Bock, Google's former head of people operations: **"Accomplished [X], as measured by [Y], by doing [Z]"**. X is the result, Y the measure and Z what you did.
 
 > ❌ Responsible for the company's social media.
 > ✅ Grew Instagram reach by 40% in six months by launching weekly content series and collaborations with micro-influencers.
 
 > ❌ Worked with customers.
-> ✅ Cut customer response time from 24 to 4 hours by introducing reply templates and a ticket queue in Zendesk.
+> ✅ Cut customer waiting time from 24 to 4 hours by introducing reply templates and a ticket queue in Zendesk.
 
-**Where to find numbers:** money (saved, earned), time (faster, ahead of schedule), volume (customers, orders, team size), quality (fewer errors, higher ratings), ranking (best out of N).
+**Where to find numbers:** money (saved, earned), time (faster, ahead of schedule), volume (customers, orders, team size), quality (fewer errors, better ratings) and rankings (best out of N).
 
-An estimated number is better than none, but it has to be honest – you may be asked to explain it in an interview.
+An estimate is better than no number at all, as long as it's honest. In an interview you may be asked what the number is based on.
 """),
     ("The Harvard CV format", """
-A clean, one-page template recommended by Harvard's career services to students and recent graduates. It's valued for readability: a recruiter can find the essentials in seconds.
+The Harvard format is a clean, one-page CV template recommended by Harvard's career services to students and recent graduates. It's popular because a recruiter can find the essentials in seconds.
 
-- **Header:** your name centred, with contact details on one line below: city, phone, email, LinkedIn.
-- **Sections:** Education → Experience → Leadership & Activities → Skills & Interests. With substantial work experience, Experience comes first.
+- **Top:** your name centred, with contact details on one line below: city, phone, email and LinkedIn.
+- **Sections:** Education, Experience, Leadership & Activities and Skills & Interests. With substantial work experience, Experience comes first.
 - **Each role:** organisation and location on one line, job title and dates on the next, followed by 2–5 bullet points.
-- **Bullets** start with an action verb and no personal pronouns. Past roles are written in the past tense.
-- **Layout:** one font, 10–12 pt, no tables, icons or columns, reverse chronological order.
-- **Leave out:** photo, age and marital status. This is US practice. In Finland a photo on a CV is fairly common, but it isn't required.
+- **Bullets** start with an action verb, such as *led* or *developed*. Past roles are written in the past tense.
+- **Layout:** one font at 10–12 pt, no tables, icons or columns. Most recent first.
+- **Leave out** your photo, age and marital status. This is US practice. In Finland a photo on a CV is fairly common, but it isn't required.
 """),
     ("Strong action verbs", """
-The verb at the start of a bullet shows your role. Weak phrases such as "participated in", "was responsible for" or "assisted with" hide the result.
+The verb at the start of a bullet shows what your role was. Weak phrases such as *participated in*, *was responsible for* or *assisted with* hide the result.
 
 - **Leadership:** led, launched, organised, coordinated, mentored
 - **Results:** increased, reduced, accelerated, saved, exceeded
@@ -178,71 +199,71 @@ The verb at the start of a bullet shows your role. Weak phrases such as "partici
 - **Communication:** negotiated, presented, trained, persuaded
 """),
     ("Keywords and applicant tracking systems (ATS)", """
-Many companies process applications in an applicant tracking system (ATS). The system looks for matches with the job requirements, and recruiters often search for candidates by keyword themselves.
+Many companies process applications in an applicant tracking system (ATS). The system looks for the same words as in the job ad, and recruiters often search for candidates by keyword themselves.
 
-- Repeat the wording of the ad exactly when it's true for you: "project management", not "ran projects"; "Excel", not "spreadsheets".
-- Spell out abbreviations at least once: "Search Engine Optimisation (SEO)".
-- Keep the layout simple: no tables, columns, text inside images, headers or footers. Use .docx or a text-based PDF.
-- Use standard section names: "Experience", "Education", "Skills".
-- Don't list keywords just to beat the filter – in the end a person reads your CV.
+- Use the wording of the ad exactly when it's true for you: *project management*, not *ran projects*; *Excel*, not *spreadsheets*.
+- Spell out abbreviations at least once, for example *Search Engine Optimisation (SEO)*.
+- Keep the layout simple: no tables, columns, text inside images, headers or footers. Save your CV as a .docx or a text-based PDF.
+- Use familiar section names: *Experience*, *Education*, *Skills*.
+- Don't list keywords just to please the system. In the end a person reads your CV.
 """),
     ("The cover letter", """
-A cover letter answers the question "why you, and why here" – it doesn't repeat your CV.
+A good cover letter answers one question: why you, and why here? It doesn't repeat your CV.
 
-1. **Hook:** which role you're applying for and what specifically interests you about the company (product, mission, recent news).
-2. **Evidence:** 2–3 achievements directly linked to the requirements, ideally in numbers.
-3. **Value:** what you will do for them in the first few months.
-4. **Closing:** readiness to talk, thanks and contact details.
+1. **Opening:** which role you're applying for and what interests you about the company, such as its product, mission or recent news.
+2. **Evidence:** 2–3 achievements directly linked to the requirements in the ad, ideally in numbers.
+3. **Value:** what you'll get done in your first few months.
+4. **Closing:** say you're happy to talk, thank the reader and add your contact details.
 
-The right length is 250–400 words, one page at most. Address the reader by name if you can find it. Write a separate version for every role – a generic letter is spotted immediately.
+The right length is 250–400 words, one page at most. Address the reader by name if you can find it. Write a separate letter for every role, because a generic letter is spotted immediately.
 """),
     ("Common CV mistakes", """
-- Listing duties instead of results ("responsible for…").
-- More than two pages, or old, irrelevant experience in too much detail.
-- Typos and inconsistent date formats. Read it aloud or ask a friend to check.
-- An unprofessional email address or broken links.
-- The same CV for every application. At least adjust the profile summary and the order of bullets.
-- Generic adjectives without evidence: "stress-resistant, sociable".
-- Lies: they come out faster than you'd think.
+- Duties are listed, but results aren't mentioned (*responsible for…*).
+- It runs over two pages, or old and irrelevant experience is described in too much detail.
+- There are typos or dates in different formats. Read it aloud or ask a friend to read it.
+- The email address is unprofessional or the links don't work.
+- The same CV goes to every employer. At least adjust the profile summary and the order of bullets.
+- Adjectives without evidence: *stress-resistant, sociable*.
+- Lies. They come out faster than you'd think.
 """),
-    ("Job interviews: the STAR method", """
-Answer behavioural questions ("Tell me about a time when…") using the STAR structure:
+    ("Job interviews and the STAR method", """
+When you're asked to describe how you handled something ("Tell me about a time when…"), use the STAR structure:
 
-- **S – Situation:** a brief description of the context.
-- **T – Task:** what your task was.
-- **A – Action:** what you personally did. This is the most important part.
-- **R – Result:** how it turned out, ideally in numbers, and what you learned.
+- **S, Situation:** a brief description of the context.
+- **T, Task:** what your task was.
+- **A, Action:** what you personally did. This is the most important part.
+- **R, Result:** how it turned out, ideally in numbers, and what you learned.
 
-Prepare 5–6 stories in advance: a success, a failure, a conflict, leadership, a difficult task and fast learning. One story often fits several questions.
+Prepare 5–6 stories in advance: a success, a failure, a disagreement, leadership, a difficult task and fast learning. One story often fits several questions.
 
-Prepare your own questions too: "What does success look like in this role after six months?", "What challenges is the team facing right now?", "What are the next steps in the process?".
+Prepare your own questions too, for example: "What does success look like in this role after six months?", "What challenges is the team facing right now?" and "What are the next steps in the process?"
 """),
-    ("The job search funnel and follow-ups", """
+    ("The job search process and follow-ups", """
 - Job searching is a funnel: only some of many applications lead to an interview. Consistency matters more than perfection.
-- Set weekly goals for things you control ("8 applications, 2 messages to contacts"), not for outcomes ("get an offer").
-- If you haven't heard back in 7–10 days, it's fine to send the recruiter a short follow-up. Note the date in the "Next step" column of your application tracker.
-- Network: a significant share of roles are filled through referrals. Reach out to former colleagues and alumni of your school on LinkedIn.
+- Set weekly goals for things you control, such as *8 applications and 2 messages to contacts*. Don't set an outcome as your goal, such as *get an offer*.
+- If you haven't heard back in 7–10 days, you can send the recruiter a short message. Note the date in the *Next step* column of your application tracker.
+- Network. Many roles are filled through referrals. Reach out to former colleagues and alumni of your school on LinkedIn.
 - Send a thank-you note within 24 hours of an interview.
 """),
     ("When rejections come", """
-Rejections are part of job searching, even for very strong candidates. Often the reason has nothing to do with you: the role was filled internally, the budget changed, or the chosen person had rare experience.
+Rejections are part of job searching, even for very strong candidates. Often the reason has nothing to do with you: the role was filled internally, the budget changed or the chosen person had rare experience.
 
-- Separate yourself from the outcome: a rejection is about the fit for this particular role, not your worth.
+- Separate yourself from the outcome. A rejection is about the fit for this particular role, not about your worth.
 - If you got as far as an interview, politely ask for feedback.
-- Track the things you control: applications sent, preparation, new contacts.
-- Take breaks. Burnout during a job search is real, and rest is part of the strategy.
-- Talk to someone: a friend, a mentor or an AI (you'll find a support prompt on the Progress tab).
+- Track the things you control: applications sent, preparation and new contacts.
+- Take breaks. Burnout during a job search is real, and rest is part of the plan.
+- Talk to someone: a friend, a mentor or even an AI. You'll find support prompts on the Progress tab.
 """),
 ]
 
-# ---------------------------------------------------------------- ENCOURAGEMENT
+# ================================================================ ENCOURAGEMENT
 
 SUPPORT = [
-    "Every application is a step forward, even if you haven't heard back yet.",
+    "Every application moves you forward, even if you haven't heard back yet.",
     "A rejection is about fit, not about your worth.",
-    "You're doing more than you realise. Look how many boxes you've already coloured in.",
+    "You've done more than you realise. Look how many boxes are already coloured in.",
     "A small step today beats a perfect plan for tomorrow.",
-    "Rest is part of the strategy. It's okay to take a break and come back later.",
+    "Rest is part of the plan. It's okay to take a break and come back later.",
     "Strong candidates get rejections too. You're in the game, and that's what matters.",
     "Only compare yourself with who you were yesterday.",
     "Your persistence is already an achievement.",
@@ -252,29 +273,29 @@ SUPPORT = [
 # ================================================================ LINKEDIN AND NETWORKING
 
 PROFILE_GUIDE = """
-Recruiters search LinkedIn for candidates by keyword, so your profile works like a CV that is always open. Go through these points in order.
+Recruiters search LinkedIn for candidates by keyword, so your profile works like a CV that's always on display. Go through these points in order.
 
 **1. Profile photo and background image**
-- A clear, well-lit photo of your face, a friendly expression and a calm background. It can be casual as long as it's sharp.
+- Choose a clear, well-lit photo where your face is easy to see, your expression is friendly and the background is calm. It can be casual as long as it's sharp.
 - For the background, use an image related to your field or a simple graphic with your job title and specialism.
 
 **2. Headline**
-The headline appears under your name in search results, which makes it the most important line on your profile. "Job seeker" or "Open to work" alone doesn't say what you can do.
+The headline appears under your name in search results, which makes it the most important line on your profile. *Job seeker* or *Open to work* alone doesn't say what you can do.
 - Formula: **role | specialism | value you bring**
 - Example: *Risk Management Specialist | Credit Risk & Regulatory Reporting | Making risk understandable for decision-makers*
 - Use the words a recruiter would search for to find someone like you.
 
 **3. About**
-3–5 short paragraphs. Unlike in a CV, here you write in the first person.
+Write 3–5 short paragraphs. Unlike in a CV, here you write in the first person.
 1. Who you are and what field you work in.
 2. What you're good at. Weave in your most important keywords naturally.
-3. 2–3 achievements in numbers (the XYZ formula works here too).
+3. 2–3 achievements in numbers. The XYZ formula works here too.
 4. What you're looking for next.
 5. An invitation to get in touch, plus your email address.
 
 **4. Experience**
 - Use the same results-focused bullets as in your CV.
-- Write your job title the way people search for it (for example *Data Analyst*, not an internal company title).
+- Write your job title the way people search for it, for example *Data Analyst* rather than an internal company title.
 - Link each job to the company's LinkedIn page so the logo appears on your profile.
 
 **5. Skills**
@@ -284,88 +305,85 @@ The headline appears under your name in search results, which makes it the most 
 **6. Open to Work**
 The setting has two visibility options:
 - **Recruiters only:** the discreet option. Other members don't see a frame, and LinkedIn tries to hide the signal from recruiters at your current employer.
-- **All LinkedIn members:** a green #OpenToWork frame is added to your profile photo. According to LinkedIn's own data published in 2020, members using the frame received on average 40% more InMails from recruiters.
+- **All LinkedIn members:** a green #OpenToWork frame is added to your profile photo. According to data LinkedIn published in 2020, members using the frame received on average 40% more InMails from recruiters.
 
-Also fill in your target roles, location, workplace type (on-site, hybrid, remote) and start date.
+Also fill in your target roles, location, workplace type (on-site, hybrid or remote) and start date.
 
 **7. Other details**
 - Customise your profile URL to *linkedin.com/in/firstname-lastname* and add it to your CV.
-- Location: your city or region, since recruiters filter searches by location.
+- **Location:** your city or region, since recruiters filter searches by location.
 - Languages, certifications and courses.
 - **Featured:** a portfolio, article, presentation or project outcome.
-- **Second language:** you can create a version of your profile in another language. Many recruiters in Finland work in English, so an English version is often useful. Note, however, that recommendations appear only in your profile's primary language.
-- **Recommendations:** 2–3 recommendations from managers or colleagues make your profile more credible (see the Recommendations tab).
+- **Second language:** you can create a version of your profile in another language. Many recruiters in Finland work in English, so an English version is often useful. Recommendations, however, appear only in your profile's primary language.
+- **Recommendations:** 2–3 recommendations from managers or colleagues make your profile more credible. See the Recommendations tab.
 """
 
+PROFILE_PROMPT = (
+    "Prompt: improve your LinkedIn profile",
+    "The AI suggests headlines, writes your About section and rewrites your experience to highlight results.",
+    f"""You are a LinkedIn expert and career consultant. Help me improve my LinkedIn profile so recruiters can find me. My target role: [write your target role, e.g. risk management specialist].
 
-def prompt_profile(cv: str, target: str) -> str:
-    c = _fill(cv, "[PASTE YOUR CV OR YOUR CURRENT LINKEDIN PROFILE TEXT HERE]")
-    t = _fill(target, "[YOUR TARGET ROLE, e.g. risk management specialist]")
-    return f"""You are a LinkedIn expert and career consultant. Help me improve my LinkedIn profile so recruiters can find me. My target role: {t}.
+1. Suggest three headline options using the formula role | specialism | value. Use the search terms a recruiter would use to find someone like me.
+2. Write an About section in the first person, 3–5 short paragraphs: who I am, what I'm good at, 2–3 achievements in numbers, what I'm looking for and an invitation to get in touch.
+3. Write 3–4 results-focused bullets for each job using the XYZ formula: "Accomplished [X], as measured by [Y], by doing [Z]".
+4. List 15 skills I should add and mark the five most important.
+5. Give me three ideas for the Featured section.
 
-Please do the following:
-1. Three headline options using the formula "role | specialism | value". Use the search terms a recruiter would use to find someone like me.
-2. An About section in the first person, 3–5 short paragraphs: who I am, what I'm good at, 2–3 achievements in numbers, what I'm looking for and an invitation to get in touch.
-3. 3–4 results-focused bullets for each job (XYZ formula: "Accomplished [X], as measured by [Y], by doing [Z]").
-4. A list of 15 skills I should add. Mark the five most important.
-5. Three ideas for the Featured section.
-DO NOT invent facts or numbers. If information is missing, ask me or leave a placeholder in [square brackets].
-Write the profile texts in the same language as the material below unless I ask otherwise.
+Don't invent facts or numbers. If information is missing, ask me or leave a placeholder in square brackets. Write the profile texts in the same language as the material below unless I ask otherwise.
 
-MATERIAL:
-\"\"\"
-{c}
-\"\"\""""
-
+My CV or current profile texts:
+{CV}""",
+)
 
 POSTS_GUIDE = """
 Posting and commenting regularly keeps you visible to your network and shows your expertise in practice. One post a week is plenty.
 
 **Seven post ideas**
 1. **Say you're looking for work:** what you're good at, what kind of role you want, where, and how others can help. Ask people to share the post.
-2. **A project story:** problem → what you did → result in numbers → what you learned.
+2. **A project story:** the problem, what you did, the result in numbers and what you learned.
 3. **What I learned:** a course, certification or book, and three concrete takeaways.
 4. **Your take on industry news:** a short summary and your own reasoned opinion.
 5. **A thank-you:** highlight a colleague, mentor or team and what you learned from them.
 6. **Your job search journey:** an honest, constructive observation, such as what interviews have taught you.
-7. **A tips list from your field:** "5 things I wish I'd known when I started".
+7. **A tips list from your field:** "Five things I wish I'd known when I started".
 
 **What makes a post work**
-- The first two lines decide everything, because they're shown before the "…more" link. Open with an interesting claim, a number or a question.
+- The first two lines decide everything, because they're shown before the *…more* link. Open with an interesting claim, a number or a question.
 - Write short paragraphs with a blank line between them.
-- End with a question that invites comments.
-- Use 3–5 relevant hashtags (#riskmanagement, #data, #jobsearch).
+- End with a question readers can answer in the comments.
+- Add 3–5 relevant hashtags, such as #riskmanagement, #data or #jobsearch.
 - An image, chart or PDF carousel draws more attention.
 - Leave thoughtful comments on other people's posts. It's the easiest way to get noticed even when you're not posting yourself.
 
 **Avoid**
-- criticising former employers or recruitment processes
-- long posts without structure
+- criticising former employers or hiring processes
+- long posts without a clear structure
 - confidential information about your workplaces.
 """
 
+POSTS_PROMPT = (
+    "Prompt: post ideas and a ready-to-publish post",
+    "Fill in the parts in square brackets in your AI chat.",
+    """You are a LinkedIn content expert. I work in [your profession or target role] and I'm looking for a new job.
 
-def prompt_posts(role: str, topic: str) -> str:
-    r = _fill(role, "[YOUR PROFESSION OR TARGET ROLE]")
-    t = _fill(topic, "[A TOPIC OR EXPERIENCE YOU WANT TO WRITE ABOUT – or leave blank]")
-    return f"""You are a LinkedIn content expert. I'm a {r} looking for a new job.
-1. Suggest seven post ideas that showcase my expertise and help recruiters find me. Note the goal of each idea.
-2. Then write a ready-to-publish post on this topic: {t}.
-Requirements for the post: 120–200 words, the first two lines spark curiosity, short paragraphs, a question for readers at the end and 3–5 hashtags.
-The tone is expert and authentic, not salesy. Don't invent facts: if you need details, ask me first."""
+1. Suggest seven post ideas that showcase my expertise and help recruiters find me. For each idea, say what it aims to achieve.
+2. Then write a ready-to-publish post on this topic: [the topic or experience you want to write about, or ask the AI to pick the best idea].
 
+The post should be 120–200 words. The first two lines must spark curiosity. Write short paragraphs, end with a question for readers and add 3–5 hashtags.
+The tone is expert and authentic, not salesy. Don't invent facts. If you need details, ask me first.""",
+)
 
 CONNECT_GUIDE = """
-**Key limits:** a connection request note can be at most 200 characters. On a free account you can also add a personal note to only a few connection requests per month (LinkedIn's help pages mention 3–5). So save them for the people who matter most.
+**Key limits:** a connection request note can be at most 200 characters. On a free account you can also add a note to only a few connection requests per month (LinkedIn's help pages mention 3–5). So save them for the people who matter most.
 
-**For everyone else, use a two-step approach:** send the connection request without a note, and write your actual message once the request has been accepted. Then there's no length limit.
+**For everyone else, use a two-step approach:** send the connection request without a note and write your actual message once the request has been accepted. Then there's no length limit.
 
 **A good note**
-- says why you're contacting this particular person (shared field, a post, an event, the company)
+- says why you're contacting this particular person: a shared field, a post, an event or the company
 - is short and personal
 - doesn't immediately ask for a job or a referral.
 
-All the templates below fit within 200 characters once the bracketed parts are filled in briefly.
+All the templates below fit within 200 characters once you fill in the bracketed parts briefly.
 """
 
 CONNECT_TEMPLATES = [
@@ -378,107 +396,107 @@ CONNECT_TEMPLATES = [
     ("After an event",
      "Hi [First Name], great to meet you at [event] and thanks for the chat about [topic]. Let's stay in touch!"),
     ("To a fellow alumnus",
-     "Hi [First Name], I see we're both [School] alumni. I'd love to connect and hear about your path in [field]."),
+     "Hi [First Name], I see we're both [School] alumni. I'd love to connect and hear about your career path."),
 ]
 
 FOLLOWUP_TEMPLATE = (
-    "Message after your request is accepted",
+    "Message once your request is accepted",
     """Hi [First Name],
 
 Thank you for connecting! I'm a [Your Role] with experience in [area of expertise], and I'm currently looking for my next opportunity in [field].
 
-If there are any current or upcoming openings at [Company] where my background could be a fit, I'd be happy to discuss further. I've attached my CV for reference.
+If there are any current or upcoming openings at [Company] where my background could be a fit, I'd be happy to talk about them. I've attached my CV to this message.
 
 Best regards,
 [Your Name]""",
 )
 
 RECO_GUIDE = """
-A LinkedIn recommendation is a public statement about your skills, and recruiters read it like a reference given in advance.
+A LinkedIn recommendation is a public statement about your skills. Recruiters read it like a reference given in advance.
 
 **Who to ask**
-- people who have seen your work up close: a manager, colleague, client, partner or someone you managed
-- ideally soon after a shared project, while memories are fresh.
+- People who have seen your work up close: a manager, colleague, client, partner or someone you managed.
+- Ideally soon after a shared project, while memories are still fresh.
 
 **How to ask**
-1. **Ask personally first** by message or face to face, and send the official request on LinkedIn only after they've said yes.
+1. **Ask personally first** by message or face to face. Send the official request on LinkedIn only after they've said yes.
 2. **Say what you'd like highlighted:** 2–3 skills or one specific project. That makes the recommendation easy to write and on point.
-3. **Offer help:** you can send a few notes about your projects together.
-4. **Offer to write a recommendation in return.**
+3. **Offer help:** you can send notes about your projects together.
+4. **Offer to write a recommendation for them too.**
 5. **Say thank you** once the recommendation is published.
 
-**How to do it on LinkedIn:** open the person's profile → *More* → *Request a recommendation*. Choose how you know each other and what your position was at the time, and add a personal message. You can request one recommendation per position from the same person.
+**How to request one on LinkedIn:** open the person's profile and choose *More* and *Request a recommendation*. Say how you know each other and what your position was at the time, and write a personal message. You can request one recommendation per position from the same person.
 
-**Tip:** start by writing a recommendation for someone you've worked well with. Many people return the favour.
+**Tip:** start by writing a recommendation for someone you've worked well with. Many people like to return the favour.
 """
 
 RECO_TEMPLATE = (
     "Recommendation request",
     """Hi [Name],
 
-I hope you're doing well. Working with you on [project] was a real highlight for me – I especially appreciated [what you valued, e.g. your approach to problem-solving].
+I hope you're doing well. Working with you on [project] has stayed with me as a really good experience. I especially appreciated [what you valued, e.g. your approach to problem-solving].
 
-I'm currently updating my LinkedIn profile, and a recommendation from you would mean a lot. Would you be willing to write a short one? It could mention, for example, [skill 1] and [skill 2], or how [specific result].
+I'm currently updating my LinkedIn profile, and a recommendation from you would mean a lot to me. Would you have time to write a short one? It could mention, for example, [skill 1] and [skill 2], or how [specific result].
 
-I'd be happy to write a recommendation for you in return – just let me know what you'd like me to highlight. If it helps, I can also send a few notes about our projects together.
+I'd be happy to write a recommendation for you as well. Just let me know what you'd like me to highlight. I can also send you notes about our projects together if that helps.
 
 Thank you in advance!
 [Your Name]""",
 )
 
 REFERRAL_GUIDE = """
-A referral means that an employee of a company recommends you for an open role, usually through the company's internal system or a direct message to the recruiter.
+A referral means that an employee of a company recommends you for an open role. It's usually done through the company's own system or directly to the recruiter.
 
 **Why it's worth it**
-- A referred application stands out: the recruiter gets a signal from a trusted source and often looks at it sooner than usual.
-- In Finland people talk about the **hidden job market** (*piilotyöpaikat*): many roles are filled through networks before a public ad, or without one at all.
+- A referred application stands out. The recruiter hears about you from a trusted person and often looks at your application sooner than usual.
+- In Finland people talk about the **hidden job market** (*piilotyöpaikat*): many roles are filled through networks before they're advertised, or without an ad at all.
 - Many companies pay employees a referral bonus, so your request can benefit the referrer too.
 
 **Who to ask**
-1. former colleagues and managers who now work at the target company
-2. friends and acquaintances who work there
-3. alumni of your school
-4. people working in the same team or role as the job you're applying for
-5. second-degree connections: ask a mutual contact to introduce you.
+1. Former colleagues and managers who now work at the target company.
+2. Friends and acquaintances who work there.
+3. Alumni of your school.
+4. People working in the same team or role as the job you're applying for.
+5. Second-degree connections. Ask a mutual contact to introduce you.
 
 **Where to find them**
-- LinkedIn: the company page → *People*. Filter by school, location or role, and check your own 1st- and 2nd-degree connections first.
-- alumni networks, trade unions and professional associations
-- industry events, meetups and recruitment fairs
-- Slack, Discord and other online communities in your field.
+- On LinkedIn: open the company page and choose *People*. Filter by school, location or role, and check your own 1st- and 2nd-degree connections first.
+- In alumni networks, trade unions and professional associations.
+- At industry events, meetups and recruitment fairs.
+- In Slack, Discord and other online communities in your field.
 
 **How to ask**
 1. **Pick a specific open role** and have the link ready. A vague "could you refer me for something?" is hard to act on.
-2. **Build a connection before asking** if you don't know each other well: first ask for a short, 15-minute chat about the company and the team.
+2. **Get to know them before asking** if you don't know each other well. First ask for a short, 15-minute chat about the company and the team.
 3. **Make it easy:** send the link to the ad, your CV and a 2–3 sentence summary of why you're a good fit.
 4. **Give them an easy way to say no:** "I completely understand if this doesn't work for you."
-5. **Thank them and let them know the outcome,** even if you don't get the job.
+5. **Thank them and let them know how it went,** even if you don't get the job.
 
 **When**
-Ideally, ask for the referral before you apply yourself. At many companies a referral is only recorded if it comes through the employee before the candidate's own application.
+Ideally, ask for the referral before you apply yourself. At many companies a referral is only recorded if the employee makes it before the candidate has sent their own application.
 
 **Avoid**
-- asking a complete stranger for a referral in your very first message
-- sending the same message to dozens of people
-- pushing if you don't hear back. One polite reminder after a week is enough.
+- Don't ask a complete stranger for a referral in your very first message.
+- Don't send the same message to dozens of people.
+- Don't push if you don't hear back. One polite reminder after a week is enough.
 """
 
 REFERRAL_TEMPLATES = [
     ("To an acquaintance or former colleague",
      """Hi [Name],
 
-I noticed that [Company] is hiring for a [Role]: [link to the job ad]. It looks like a great fit for me because [1–2 sentences: your matching experience and skills].
+I noticed that [Company] is hiring for a [Role]: [link to the job ad]. It looks like a great fit for me because [1–2 sentences about your experience and skills that match the ad].
 
-Would you be open to referring me for the role? I've attached my CV and a short summary to make it as easy as possible for you.
+Would you be willing to refer me for the role? I've attached my CV and a short summary to make it as easy as possible for you.
 
 I completely understand if it's not a good time. Thank you either way!
 [Your Name]"""),
     ("To a new contact: start with a chat",
      """Hi [First Name],
 
-Thanks for connecting! I'm very interested in [Company], especially the work your [team/area] team does. Would you have 15 minutes for a quick chat sometime soon? I'd love to hear what it's like to work there and what the team values most.
+Thanks for connecting! I'm very interested in [Company], especially your team's work on [team or area]. Would you have 15 minutes for a quick chat at some point? I'd love to hear what it's like to work there and what your team values most.
 
-Totally understand if your schedule is busy.
+I completely understand if your calendar is full.
 Best regards,
 [Your Name]"""),
 ]

@@ -1,248 +1,271 @@
-"""Sovelluksen suomenkieliset tekstit: kehotteet, teoria, tsemppilauseet sekä LinkedIn ja verkostot."""
+"""Suomenkieliset sisällöt: kehotteet, teoria, tsemppilauseet sekä LinkedIn ja verkostot.
+Jokainen kehote on valmis kopioitavaksi. Hakasulkeissa olevat kohdat käyttäjä täydentää itse tekoälykeskustelussa."""
 
-LANGS = {
-    "Suomi": "suomeksi",
-    "Englanti": "englanniksi",
-    "Ruotsi": "ruotsiksi",
-    "Sama kuin alkuperäisessä": None,
-}
+CV = "[Liitä ansioluettelosi tähän tai lisää se tiedostona keskusteluun]"
+AD = "[Liitä työpaikkailmoitus tähän]"
+CV_OPTIONAL = "[Liitä ansioluettelosi tähän tai poista tämä kohta]"
 
+# ================================================================ ANSIOLUETTELO
+# (otsikko, selitys, kehote)
 
-def _lang(key: str, source: str) -> str:
-    return LANGS[key] or f"samalla kielellä kuin {source}"
+CV_STEPS = [
+    ("Vaihe 1. Arviointi",
+     "Aloita uusi keskustelu ja liitä tämä kehote. Tekoäly arvioi ansioluettelosi ja kertoo, mikä siinä toimii ja mitä kannattaa parantaa.",
+     f"""Olet kokenut urakonsultti, ja autat minua parantamaan ansioluetteloani. Edetään vaihe kerrallaan.
 
-
-def _fill(text: str, placeholder: str) -> str:
-    text = (text or "").strip()
-    return text if text else placeholder
-
-
-# ---------------------------------------------------------------- ANSIOLUETTELO
-
-def prompt_resume(resume: str, lang_key: str) -> str:
-    lang = _lang(lang_key, "alkuperäinen ansioluettelo")
-    body = _fill(resume, "[LIITÄ TÄHÄN ANSIOLUETTELOSI TEKSTI TAI LIITÄ TIEDOSTO KESKUSTELUUN]")
-    return f"""Olet kokenut urakonsultti. Auta minua parantamaan ansioluetteloani. Edetään kolmessa vaiheessa – älä hyppää edelle.
-
-VAIHE 1. ARVIOINTI
-Arvioi ansioluetteloni asteikolla 0–100. Kerro:
-- yleisarvio yhdellä tai kahdella virkkeellä
+Arvioi ensin ansioluetteloni asteikolla 0–100 ja kerro:
+- lyhyt yleisarvio (1–2 virkettä)
 - 3–5 vahvuutta
-- 3–6 konkreettista kehityskohdetta (esimerkiksi tehtävien luettelointi tulosten sijaan, puuttuvat luvut, heikot verbit, turha tieto, ulkoasu).
+- 3–6 konkreettista kehityskohdetta, esimerkiksi luetellaanko tehtäviä tulosten sijaan, puuttuuko lukuja, ovatko verbit vaisuja tai onko mukana turhaa tietoa.
 
-VAIHE 2. TARKENTAVAT KYSYMYKSET XYZ-KAAVAN AVULLA
-Esitä minulle 5–8 kysymystä, joiden avulla saavutukseni voidaan kirjoittaa uudelleen XYZ-kaavalla: ”Saavutin [X], mitattuna [Y], tekemällä [Z]”.
-Kysy konkreettisista tuloksista, luvuista ja mittakaavasta (ihmiset, raha, aikataulut, prosentit) sekä käyttämistäni työkaluista ja menetelmistä. Liitä jokainen kysymys tiettyyn työpaikkaan tai ansioluettelon kohtaan. Anna jokaiseen kysymykseen lyhyt esimerkkivastaus.
-Kun olet esittänyt kysymykset, PYSÄHDY ja odota vastauksiani.
+Älä vielä kirjoita ansioluetteloa uudelleen. Jatketaan siitä seuraavaksi.
 
-VAIHE 3. UUSI ANSIOLUETTELO HARVARD-MALLIN MUKAAN
-Kun olen vastannut, kirjoita ansioluetteloni uudelleen {lang} Harvard-mallin (Harvard resume template) mukaisesti:
-- otsikko: nimi ja sen alla yhdellä rivillä yhteystiedot (paikkakunta · puhelin · sähköposti · LinkedIn)
-- osiot: Koulutus → Työkokemus → Luottamustehtävät ja aktiviteetit (jos niitä on) → Taidot ja kiinnostuksen kohteet; jos minulla on yli kolmen vuoden työkokemus, Työkokemus tulee ensimmäiseksi
-- jokaisesta tehtävästä: organisaatio ja paikkakunta, seuraavalla rivillä tehtävänimike ja ajankohta, niiden alla 2–5 kohtaa
-- jokainen kohta alkaa vahvalla, toimintaa kuvaavalla verbillä ilman minä-pronominia; käytä XYZ-kaavaa aina, kun tiedot riittävät
-- käänteinen aikajärjestys, kaikki yhdelle sivulle, ei kuvaa, ikää eikä siviilisäätyä
-- ÄLÄ keksi faktoja tai lukuja. Käytä vain ansioluetteloani ja vastauksiani. Jos lukua ei ole, muotoile kohta ilman sitä.
-Luettele lopuksi, mitä minun kannattaa vielä tarkistaa tai täydentää itse.
+Ansioluetteloni:
+{CV}"""),
+    ("Vaihe 2. Tarkentavat kysymykset",
+     "Liitä tämä samaan keskusteluun. Tekoäly kysyy saavutuksistasi, jotta ne saadaan kirjoitettua XYZ-kaavalla. Vastaa omin sanoin. Arviotkin käyvät hyvin.",
+     """Kysy seuraavaksi 5–8 kysymystä, joiden avulla saavutukseni saadaan kirjoitettua XYZ-kaavalla: ”Saavutin [X], mitattuna [Y], tekemällä [Z]”.
 
-ANSIOLUETTELONI:
-\"\"\"
-{body}
-\"\"\""""
+- Kysy konkreettisista tuloksista ja luvuista: ihmisistä, rahasta, aikatauluista ja prosenteista.
+- Kysy myös, millaisia työkaluja ja menetelmiä käytin.
+- Liitä jokainen kysymys tiettyyn työpaikkaan tai ansioluettelon kohtaan.
+- Anna jokaiseen kysymykseen lyhyt esimerkkivastaus.
 
+Odota vastauksiani ennen kuin jatkat."""),
+    ("Vaihe 3. Uusi ansioluettelo",
+     "Kun olet vastannut kysymyksiin, liitä tämä samaan keskusteluun. Tekoäly kirjoittaa ansioluettelosi uudelleen Harvard-mallin mukaan.",
+     """Kirjoita nyt ansioluetteloni uudelleen Harvard-mallin mukaan. Käytä alkuperäistä ansioluetteloani ja vastauksiani.
 
-def prompt_resume_refine(wish: str) -> str:
-    w = _fill(wish, "[KIRJOITA, MITÄ HALUAT MUUTTAA – esimerkiksi tiivistä yhdelle sivulle tai korosta projektinhallintaa]")
-    return f"""Muokkaa juuri kirjoittamaasi ansioluetteloa: {w}.
-Säilytä Harvard-malli, ansioluettelon kieli ja samat periaatteet: kohdat alkavat toimintaa kuvaavalla verbillä, ei keksittyjä faktoja tai lukuja, pituus enintään yksi sivu."""
+Rakenne:
+- Ylimpänä nimi ja sen alla yhdellä rivillä yhteystiedot: paikkakunta, puhelin, sähköposti ja LinkedIn.
+- Osiot tässä järjestyksessä: Koulutus, Työkokemus, Luottamustehtävät ja harrastuneisuus (jos niitä on) sekä Taidot ja kiinnostuksen kohteet. Jos minulla on yli kolmen vuoden työkokemus, Työkokemus tulee ensimmäiseksi.
+- Jokaisesta tehtävästä organisaatio ja paikkakunta, seuraavalla rivillä tehtävänimike ja ajankohta ja niiden alla 2–5 kohtaa.
 
+Sisältö:
+- Aloita jokainen kohta vahvalla verbillä, esimerkiksi johdin, kehitin tai kasvatin.
+- Käytä XYZ-kaavaa aina, kun tiedot riittävät.
+- Uusin tehtävä ensin. Kaiken on mahduttava yhdelle sivulle.
+- Älä lisää kuvaa, ikää tai siviilisäätyä.
+- Älä keksi mitään. Jos jostakin kohdasta puuttuu luku, muotoile se ilman lukua.
 
-# ---------------------------------------------------------------- TYÖPAIKKAILMOITUS
+Kirjoita ansioluettelo samalla kielellä kuin alkuperäinen. Luettele lopuksi asiat, jotka minun kannattaa vielä tarkistaa tai täydentää itse."""),
+]
 
-def prompt_keywords(vacancy: str, resume: str) -> str:
-    vac = _fill(vacancy, "[LIITÄ TÄHÄN KOKO TYÖPAIKKAILMOITUS]")
-    cv = (resume or "").strip()
-    cv_block = f"\n\nANSIOLUETTELONI:\n\"\"\"\n{cv}\n\"\"\"" if cv else ""
-    items = [
-        "Ketä tehtävään oikeasti haetaan: 1–2 virkettä.",
-        "Ammatilliset taidot ja osaaminen – merkitse, onko kyse vaatimuksesta vai eduksi luettavasta.",
-        "Työkalut, teknologiat ja sertifikaatit – samoin merkinnöin.",
-        "Vuorovaikutus- ja muut yleiset taidot.",
-        "Ilmoituksen täsmälliset ilmaukset, jotka kannattaa toistaa ansioluettelossa sellaisenaan, jotta hakemus läpäisee rekrytointijärjestelmän (ATS) suodatuksen.",
-    ]
-    if cv:
-        items.append("Vertaa ilmoitusta ansioluetteloni kanssa: mitkä avainsanat siinä jo ovat, mitkä puuttuvat "
-                     "ja mihin ne voi totuudenmukaisesti lisätä.")
-    items.append("3–4 vinkkiä, miten muokkaan ansioluetteloni juuri tähän tehtävään.")
-    task = "\n".join(f"{i}. {t}" for i, t in enumerate(items, 1))
-    return f"""Olet rekrytoija ja urakonsultti. Analysoi alla oleva työpaikkailmoitus ja auta minua muokkaamaan ansioluetteloni sen mukaiseksi.
+CV_LANG_TIP = "Haluatko ansioluettelon toisella kielellä? Lisää kehotteen loppuun esimerkiksi: *Kirjoita ansioluettelo englanniksi.*"
 
-{task}
+REFINE_INTRO = "Jos valmiissa ansioluettelossa on vielä korjattavaa, kopioi sopiva pyyntö samaan keskusteluun. Voit myös muokata pyyntöä tai kirjoittaa oman."
 
-Kirjoita termit samassa muodossa kuin ilmoituksessa. Kirjoita selitykset suomeksi.
+REFINE_EXAMPLES = [
+    "Tiivistä ansioluettelo yhdelle sivulle.",
+    "Nosta paremmin esiin kokemukseni johtamisesta ja projektinhallinnasta.",
+    "Muokkaa ansioluettelo sopimaan tähän työpaikkailmoitukseen: [liitä ilmoitus tähän]",
+    "Lisää alkuun lyhyt, 3–4 rivin profiiliteksti.",
+    "Käännä ansioluettelo englanniksi.",
+    "Tee sanamuodoista napakampia ja karsi toistot.",
+    "Tarkista kielioppi ja yhtenäistä päivämäärien muoto.",
+    "Olen vaihtamassa alaa. Nosta esiin taidot, joista on hyötyä alalla [ala].",
+    "Lisää avainsanoja, joilla rekrytoijat etsivät osaajia alalta [ala].",
+    "Kirjoita kaksi versiota: tiivis ja laajempi.",
+]
 
-TYÖPAIKKAILMOITUS:
-\"\"\"
-{vac}
-\"\"\"{cv_block}"""
+# ================================================================ TYÖPAIKKAILMOITUS
 
+KEYWORDS = (
+    "Avainsanat",
+    "Tekoäly poimii ilmoituksesta taidot, työkalut ja sanamuodot, jotka kannattaa nostaa esiin ansioluettelossa. Jos liität mukaan myös ansioluettelosi, tekoäly vertaa sitä ilmoitukseen.",
+    f"""Olet rekrytoija ja urakonsultti. Käy läpi alla oleva työpaikkailmoitus ja auta minua muokkaamaan ansioluetteloni siihen sopivaksi.
 
-def prompt_letter(vacancy: str, resume: str, lang_key: str) -> str:
-    vac = _fill(vacancy, "[LIITÄ TÄHÄN KOKO TYÖPAIKKAILMOITUS]")
-    cv = (resume or "").strip()
-    cv_block = f"\n\nANSIOLUETTELONI:\n\"\"\"\n{cv}\n\"\"\"" if cv else ""
-    lang = _lang(lang_key, "työpaikkailmoitus")
-    skip = "\nÄlä kysy asioita, jotka käyvät jo ilmi ansioluettelostani – tarkenna niitä." if cv else ""
-    return f"""Olet urakonsultti. Auta minua kirjoittamaan työhakemus alla olevaan työpaikkailmoitukseen. Edetään kahdessa vaiheessa.
+1. Ketä tehtävään oikeasti etsitään? Kerro 1–2 virkkeellä.
+2. Listaa ammatilliset taidot ja merkitse, onko kyse vaatimuksesta vai eduksi luettavasta.
+3. Listaa työkalut, ohjelmat ja sertifikaatit samalla tavalla.
+4. Listaa vuorovaikutustaidot ja muut yleiset taidot.
+5. Poimi ilmoituksesta sanamuodot, jotka kannattaa toistaa ansioluettelossa sellaisinaan. Niiden avulla hakemus menee läpi rekrytointijärjestelmän (ATS) suodatuksesta.
+6. Anna 3–4 vinkkiä, miten muokkaan ansioluetteloni juuri tähän tehtävään.
 
-VAIHE 1. KYSYMYKSET
-Esitä minulle ensin 5–7 kysymystä. Kysy ainakin:
-- miksi juuri tämä yritys ja tehtävä kiinnostavat minua (motivaatio)
+Jos liitän mukaan myös ansioluetteloni, vertaa sitä ilmoitukseen: mitkä avainsanat siinä jo ovat, mitkä puuttuvat ja mihin ne voi lisätä totuudenmukaisesti.
+
+Kirjoita termit samassa muodossa kuin ilmoituksessa ja selitykset suomeksi.
+
+Työpaikkailmoitus:
+{AD}
+
+Ansioluetteloni (vapaaehtoinen):
+{CV_OPTIONAL}""",
+)
+
+LETTER_STEPS = [
+    ("Vaihe 1. Kysymykset",
+     "Tekoäly kysyy ensin motivaatiostasi, kokemuksestasi, taidoistasi ja siitä, mitä voit tuoda yritykselle.",
+     f"""Olet urakonsultti, ja autat minua kirjoittamaan työhakemuksen alla olevaan ilmoitukseen. Edetään kahdessa vaiheessa.
+
+Kysy ensin 5–7 kysymystä. Kysy ainakin:
+- miksi juuri tämä yritys ja tehtävä kiinnostavat minua
 - missä olen työskennellyt aiemmin ja mitä tein siellä
-- mitä ilmoituksessa mainituista taidoista minulla on, konkreettisten esimerkkien kera
-- millaisia tuloksia tai mitä hyötyä voin tuoda yritykselle
-- 1–2 kysymystä juuri tämän tehtävän erityispiirteistä.{skip}
-Kun olet esittänyt kysymykset, PYSÄHDY ja odota vastauksiani.
+- mitä ilmoituksessa mainituista taidoista minulla on, esimerkkien kanssa
+- millaisia tuloksia voin tuoda yritykselle
+- 1–2 kysymystä juuri tämän tehtävän erityispiirteistä.
 
-VAIHE 2. HAKEMUS
-Kirjoita vastausteni pohjalta työhakemus {lang}, pituudeltaan 220–350 sanaa:
-- tervehdys (jos rekrytoijan nimeä ei tiedetä, käytä neutraalia tervehdystä)
-- koukku: mitä tehtävää haen ja mikä juuri tässä yrityksessä vetoaa minuun
-- 2–3 näyttöä sopivasta kokemuksesta tuloksineen, mieluiten lukuina, ja kytke ne ilmoituksen vaatimuksiin
-- mitä hyötyä tuon yritykselle
-- lopetus, jossa ehdotan keskustelua, ja allekirjoitus.
-Sävy on elävä ja itsevarma, ei kankea eikä mielistelevä. Käytä ilmoituksen avainsanoja luontevasti.
-ÄLÄ keksi faktoja. Jos jotain puuttuu, jätä paikkamerkki [hakasulkeisiin].
+Jos liitän mukaan ansioluetteloni, älä kysy asioita, jotka käyvät siitä jo ilmi.
+Odota vastauksiani ennen kuin kirjoitat hakemuksen.
 
-TYÖPAIKKAILMOITUS:
-\"\"\"
-{vac}
-\"\"\"{cv_block}"""
+Työpaikkailmoitus:
+{AD}
 
+Ansioluetteloni (vapaaehtoinen):
+{CV_OPTIONAL}"""),
+    ("Vaihe 2. Työhakemus",
+     "Kun olet vastannut kysymyksiin, liitä tämä samaan keskusteluun. Tekoäly kirjoittaa hakemuksen vastaustesi pohjalta.",
+     """Kirjoita nyt vastausteni perusteella työhakemus, pituudeltaan 220–350 sanaa.
 
-def prompt_interview(vacancy: str) -> str:
-    vac = _fill(vacancy, "[LIITÄ TÄHÄN KOKO TYÖPAIKKAILMOITUS]")
-    return f"""Auta minua valmistautumaan työhaastatteluun alla olevaan tehtävään.
-1. Laadi 8–10 todennäköistä haastattelukysymystä: motivaatiosta, kokemuksesta, ammattitaidosta sekä käyttäytymiseen liittyviä kysymyksiä (”Kerro tilanteesta, jossa…”).
-2. Harjoitellaan yhdessä: esitä yksi kysymys kerrallaan, odota vastaustani ja anna sitten lyhyt palaute (mikä oli hyvää, mitä voisi parantaa ja miten vastata STAR-menetelmällä). Siirry sen jälkeen seuraavaan kysymykseen.
-3. Ehdota lopuksi viisi hyvää kysymystä, jotka voin itse esittää työnantajalle.
+- Aloita tervehdyksellä. Jos rekrytoijan nimeä ei tiedetä, käytä neutraalia tervehdystä.
+- Kerro heti alussa, mitä tehtävää haen ja miksi juuri tämä yritys kiinnostaa minua.
+- Anna 2–3 esimerkkiä kokemuksesta, joka vastaa ilmoituksen vaatimuksia. Mainitse tulokset, mieluiten lukuina.
+- Kerro, mitä hyötyä tuon yritykselle.
+- Lopeta ehdottamalla tapaamista ja lisää allekirjoitus.
 
-TYÖPAIKKAILMOITUS:
-\"\"\"
-{vac}
-\"\"\""""
+Kirjoita elävästi ja itsevarmasti, mutta älä kankeasti tai mielistellen. Käytä ilmoituksen avainsanoja luontevasti. Älä keksi mitään. Jos tietoa puuttuu, jätä kohtaan paikkamerkki hakasulkeisiin.
+Kirjoita hakemus samalla kielellä kuin työpaikkailmoitus."""),
+]
 
+LETTER_LANG_TIP = "Hakemus kirjoitetaan samalla kielellä kuin ilmoitus. Jos haluat toisen kielen, lisää kehotteen loppuun esimerkiksi: *Kirjoita hakemus englanniksi.*"
 
-def prompt_support(feeling: str, applied: int, interviews: int) -> str:
-    f = _fill(feeling, "[KERRO, MITEN VOIT JA MIKÄ TUNTUU NYT VAIKEIMMALTA]")
-    return f"""Olet lämmin, rauhallinen ja rehellinen urakoutsi. Etsin töitä.
-Tähänastinen edistymiseni: lähetettyjä hakemuksia {applied}, työhaastatteluja {interviews}.
-Vastaa minulle suomeksi ja sinutellen, 100–170 sanaa. Tunnista tunteeni dramatisoimatta ja ilman kliseitä, nosta esiin todellinen edistymiseni ja ehdota 1–3 pientä, helposti toteutettavaa askelta tälle päivälle.
+INTERVIEW_STEPS = [
+    ("Vaihe 1. Harjoitushaastattelu",
+     "Tekoäly esittää kysymykset yksi kerrallaan ja antaa palautetta jokaisesta vastauksestasi.",
+     f"""Auta minua valmistautumaan työhaastatteluun alla olevaan tehtävään.
 
-Näin voin nyt: {f}"""
+1. Laadi 8–10 todennäköistä kysymystä: motivaatiosta, kokemuksesta ja ammattitaidosta sekä tilanteista, joissa olen toiminut (”Kerro tilanteesta, jossa…”).
+2. Harjoitellaan sitten yhdessä. Esitä yksi kysymys kerrallaan ja odota vastaustani. Kerro sen jälkeen lyhyesti, mikä vastauksessa toimi, mitä voisin parantaa ja miten vastauksen voisi rakentaa STAR-menetelmällä. Siirry sitten seuraavaan kysymykseen.
 
+Työpaikkailmoitus:
+{AD}"""),
+    ("Vaihe 2. Omat kysymykset ja kiitosviesti",
+     "Liitä tämä samaan keskusteluun harjoituksen jälkeen.",
+     """Ehdota vielä viisi hyvää kysymystä, jotka voin itse esittää haastattelussa. Kirjoita lisäksi lyhyt kiitosviesti, jonka voin lähettää haastattelijalle haastattelun jälkeen."""),
+]
 
-# ---------------------------------------------------------------- TEORIA
+# ================================================================ TUKI
+
+SUPPORT_INTRO = "Valitse tilanne, joka kuvaa oloasi parhaiten, ja kopioi kehote tekoälykeskusteluun. Voit kertoa siellä omin sanoin lisää."
+
+_SUPPORT_BASE = """Olet lämmin, rauhallinen ja rehellinen urakoutsi. Etsin töitä, ja {tilanne}.
+
+Vastaa minulle suomeksi ja sinutellen, noin 100–170 sanaa. Tunnista tunteeni dramatisoimatta ja ilman kliseitä. Jos kerron, mitä olen jo saanut aikaan, nosta se esiin. Ehdota lopuksi 1–3 pientä askelta, jotka jaksan tehdä tänään.
+
+Kerron vielä omin sanoin:
+[Kirjoita tähän, jos haluat. Voit kertoa esimerkiksi, montako hakemusta olet lähettänyt.]"""
+
+SUPPORT_PROMPTS = [
+    ("Sain kielteisen vastauksen", _SUPPORT_BASE.format(tilanne="sain juuri kielteisen vastauksen hakemukseeni. Se harmittaa ja saa epäilemään itseäni")),
+    ("Ei voimia eikä motivaatiota", _SUPPORT_BASE.format(tilanne="minulla ei juuri nyt ole voimia eikä motivaatiota jatkaa")),
+    ("Työhaastattelu jännittää", _SUPPORT_BASE.format(tilanne="minulla on pian työhaastattelu, joka jännittää kovasti")),
+    ("Kukaan ei vastaa", _SUPPORT_BASE.format(tilanne="olen lähettänyt hakemuksia, mutta kukaan ei vastaa")),
+    ("Haluan vain jutella", _SUPPORT_BASE.format(tilanne="haluaisin vain jutella siitä, miltä työnhaku nyt tuntuu")),
+]
+
+# ================================================================ TEORIA
 
 THEORY = [
     ("XYZ-kaava: näin kirjoitat saavutuksistasi", """
-Kaavaa on tehnyt tunnetuksi Googlen entinen henkilöstöjohtaja Laszlo Bock: **”Saavutin [X], mitattuna [Y], tekemällä [Z]”**. X on tulos, Y mitattava osoitin ja Z se, mitä teit.
+Kaavan teki tunnetuksi Googlen entinen henkilöstöjohtaja Laszlo Bock: **”Saavutin [X], mitattuna [Y], tekemällä [Z]”**. X on tulos, Y mittari ja Z se, mitä teit.
 
 > ❌ Vastasin yrityksen sosiaalisesta mediasta.
-> ✅ Kasvatin Instagram-tilin tavoittavuutta 40 % puolessa vuodessa lanseeraamalla viikoittaiset sisältösarjat ja yhteistyöt mikrovaikuttajien kanssa.
+> ✅ Kasvatin Instagram-tilin tavoittavuutta 40 % puolessa vuodessa aloittamalla viikoittaiset sisältösarjat ja yhteistyön mikrovaikuttajien kanssa.
 
-> ❌ Työskentelin asiakkaiden kanssa.
-> ✅ Lyhensin asiakkaiden vasteaikaa 24 tunnista 4 tuntiin ottamalla käyttöön vastauspohjat ja tikettijonon Zendeskissä.
+> ❌ Työskentelin asiakkaiden parissa.
+> ✅ Lyhensin asiakkaiden odotusaikaa 24 tunnista 4 tuntiin ottamalla Zendeskissä käyttöön vastauspohjat ja tikettijonon.
 
-**Mistä luvut löytyvät:** raha (säästit, toit tuloja), aika (nopeammin, etuajassa), määrä (asiakkaat, tilaukset, tiimin koko), laatu (vähemmän virheitä, parempi arvosana), sijoitus (paras N:stä).
+**Mistä luvut löytyvät?** Rahasta (säästit tai toit tuloja), ajasta (nopeammin, etuajassa), määrästä (asiakkaat, tilaukset, tiimin koko), laadusta (vähemmän virheitä, paremmat arviot) ja sijoituksista (paras N:stä).
 
-Arvioitu luku on parempi kuin ei lukua lainkaan, mutta sen täytyy olla rehellinen – haastattelussa sitä voidaan pyytää perustelemaan.
+Arvio on parempi kuin ei lukua lainkaan, kunhan se on rehellinen. Haastattelussa sinua saatetaan pyytää kertomaan, mihin luku perustuu.
 """),
     ("Harvard-mallin ansioluettelo", """
-Selkeä, yhden sivun ansioluettelomalli, jota Harvardin yliopiston urapalvelut suosittelevat opiskelijoille ja vastavalmistuneille. Sitä arvostetaan luettavuuden vuoksi: rekrytoija löytää olennaisen muutamassa sekunnissa.
+Harvard-malli on selkeä yhden sivun ansioluettelopohja, jota Harvardin yliopiston urapalvelut suosittelevat opiskelijoille ja vastavalmistuneille. Sitä arvostetaan, koska rekrytoija löytää siitä olennaisen muutamassa sekunnissa.
 
-- **Otsikko:** nimi keskitettynä ja sen alla yhdellä rivillä yhteystiedot: paikkakunta, puhelin, sähköposti, LinkedIn.
-- **Osiot:** Koulutus → Työkokemus → Luottamustehtävät ja aktiviteetit → Taidot ja kiinnostuksen kohteet. Jos työkokemusta on paljon, se tulee ensimmäiseksi.
-- **Jokainen tehtävä:** organisaatio ja paikkakunta samalla rivillä, tehtävänimike ja ajankohta seuraavalla, niiden alla 2–5 kohtaa.
-- **Kohdat** alkavat toimintaa kuvaavalla verbillä ilman minä-pronominia. Aiemmista työpaikoista kirjoitetaan menneessä aikamuodossa.
-- **Ulkoasu:** yksi fontti, koko 10–12 pt, ei taulukoita, kuvakkeita tai palstoja, käänteinen aikajärjestys.
-- **Jätetään pois:** kuva, ikä ja siviilisääty. Tämä on yhdysvaltalainen käytäntö. Suomessa kuva on ansioluettelossa melko yleinen, mutta se ei ole pakollinen.
+- **Yläosa:** nimi keskellä ja sen alla yhdellä rivillä yhteystiedot: paikkakunta, puhelin, sähköposti ja LinkedIn.
+- **Osiot:** Koulutus, Työkokemus, Luottamustehtävät ja harrastuneisuus sekä Taidot ja kiinnostuksen kohteet. Jos työkokemusta on paljon, se tulee ensimmäiseksi.
+- **Jokainen tehtävä:** organisaatio ja paikkakunta samalla rivillä, tehtävänimike ja ajankohta seuraavalla ja niiden alla 2–5 kohtaa.
+- **Kohdat** alkavat verbillä, esimerkiksi *johdin* tai *kehitin*. Aiemmista työpaikoista kirjoitetaan menneessä aikamuodossa.
+- **Ulkoasu:** yksi fontti kokoa 10–12 pt, ei taulukoita, kuvakkeita eikä palstoja. Uusin tieto ensin.
+- **Pois jätetään** kuva, ikä ja siviilisääty. Käytäntö on yhdysvaltalainen. Suomessa kuva on ansioluettelossa melko yleinen, mutta se ei ole pakollinen.
 """),
-    ("Vahvat toimintaverbit", """
-Kohdan alussa oleva verbi kertoo roolistasi. Heikot ilmaukset, kuten ”osallistuin”, ”vastasin” tai ”avustin”, piilottavat tuloksen.
+    ("Vahvat verbit", """
+Kohdan alussa oleva verbi kertoo, mikä oli sinun roolisi. Laimeat ilmaukset, kuten *osallistuin*, *vastasin* tai *avustin*, piilottavat tuloksen.
 
-- **Johtaminen:** johdin, käynnistin, organisoin, koordinoin, mentoroin / *led, launched, directed, mentored*
-- **Tulokset:** kasvatin, vähensin, nopeutin, säästin, ylitin / *increased, reduced, accelerated, saved, exceeded*
-- **Kehittäminen:** kehitin, suunnittelin, otin käyttöön, automatisoin / *built, designed, implemented, automated*
-- **Analyysi:** tutkin, arvioin, tunnistin, ennustin / *analyzed, assessed, identified, forecasted*
-- **Viestintä:** neuvottelin, esittelin, koulutin, vakuutin / *negotiated, presented, trained, persuaded*
+- **Johtaminen:** johdin, käynnistin, organisoin, koordinoin, perehdytin
+- **Tulokset:** kasvatin, vähensin, nopeutin, säästin, ylitin
+- **Kehittäminen:** kehitin, suunnittelin, otin käyttöön, automatisoin
+- **Analysointi:** selvitin, arvioin, tunnistin, ennustin
+- **Viestintä:** neuvottelin, esittelin, koulutin, vakuutin
+
+Englanniksi esimerkiksi *led, launched, increased, reduced, developed, implemented, analysed, negotiated*.
 """),
     ("Avainsanat ja rekrytointijärjestelmät (ATS)", """
-Monet yritykset käsittelevät hakemukset rekrytointijärjestelmässä (ATS, Applicant Tracking System). Järjestelmä etsii vastaavuuksia ilmoituksen vaatimuksiin, ja rekrytoija hakee usein ehdokkaita itsekin avainsanoilla.
+Moni yritys käsittelee hakemukset rekrytointijärjestelmässä (ATS, Applicant Tracking System). Järjestelmä etsii hakemuksista samoja sanoja kuin ilmoituksessa, ja rekrytoija hakee usein ehdokkaita itsekin hakusanoilla.
 
-- Toista ilmoituksen sanamuodot sellaisinaan, jos ne pitävät paikkansa: ”projektinhallinta” eikä ”vedin projekteja”, ”Excel” eikä ”taulukot”.
-- Avaa lyhenteet ainakin kerran: ”hakukoneoptimointi (SEO)”.
-- Pidä ulkoasu yksinkertaisena: ei taulukoita, palstoja, tekstiä kuvissa tai ylä- ja alatunnisteissa. Sopivia muotoja ovat .docx tai tekstipohjainen PDF.
-- Käytä vakiintuneita osioiden nimiä: ”Työkokemus”, ”Koulutus”, ”Taidot”.
-- Älä listaa avainsanoja pelkän suodattimen takia – lopulta ansioluettelosi lukee ihminen.
+- Käytä ilmoituksen sanamuotoja sellaisinaan, jos ne pitävät paikkansa: *projektinhallinta* eikä *vedin projekteja*, *Excel* eikä *taulukot*.
+- Kirjoita lyhenteet auki ainakin kerran, esimerkiksi *hakukoneoptimointi (SEO)*.
+- Pidä ulkoasu yksinkertaisena: ei taulukoita, palstoja, tekstiä kuvissa eikä ylä- tai alatunnisteita. Tallenna ansioluettelo .docx-muodossa tai tekstipohjaisena PDF:nä.
+- Käytä tuttuja otsikoita: *Työkokemus*, *Koulutus*, *Taidot*.
+- Älä listaa avainsanoja pelkän järjestelmän takia. Lopulta ansioluettelosi lukee ihminen.
 """),
     ("Työhakemus", """
-Hakemus vastaa kysymykseen ”miksi juuri sinä ja miksi juuri tänne” – se ei toista ansioluetteloa.
+Hyvä työhakemus vastaa kysymykseen: miksi juuri sinä ja miksi juuri tänne? Se ei toista ansioluetteloa.
 
-1. **Koukku:** mitä tehtävää haet ja mikä yrityksessä konkreettisesti kiinnostaa (tuote, missio, tuore uutinen).
-2. **Näytöt:** 2–3 saavutusta, jotka liittyvät suoraan vaatimuksiin, mieluiten lukuina.
-3. **Hyöty:** mitä teet heidän hyväkseen ensimmäisten kuukausien aikana.
-4. **Lopetus:** valmius keskusteluun, kiitos ja yhteystiedot.
+1. **Aloitus:** mitä tehtävää haet ja mikä yrityksessä kiinnostaa sinua, esimerkiksi tuote, toiminta-ajatus tai tuore uutinen.
+2. **Näytöt:** 2–3 saavutusta, jotka liittyvät suoraan ilmoituksen vaatimuksiin, mieluiten lukuina.
+3. **Hyöty:** mitä saat aikaan ensimmäisten kuukausien aikana.
+4. **Lopetus:** kerro olevasi valmis keskustelemaan, kiitä ja lisää yhteystietosi.
 
-Sopiva pituus on 250–400 sanaa, enintään yksi sivu. Puhuttele vastaanottajaa nimeltä, jos nimi löytyy. Kirjoita jokaiseen paikkaan oma versio – yleispätevän hakemuksen tunnistaa heti.
+Sopiva pituus on 250–400 sanaa eli enintään sivu. Puhuttele vastaanottajaa nimeltä, jos nimi löytyy. Kirjoita jokaiseen paikkaan oma hakemus, sillä yleispätevän hakemuksen tunnistaa heti.
 """),
     ("Yleisimmät virheet ansioluettelossa", """
-- Tehtävien luettelointi tulosten sijaan (”vastasin…”).
-- Yli kaksi sivua tai vanhaa, epäolennaista kokemusta liian yksityiskohtaisesti.
-- Kirjoitusvirheet ja vaihtelevat päivämäärämuodot. Lue teksti ääneen tai pyydä ystävää tarkistamaan se.
-- Epäasiallinen sähköpostiosoite tai toimimattomat linkit.
-- Sama ansioluettelo kaikkiin hakuihin. Muokkaa ainakin profiilitekstiä ja kohtien järjestystä.
-- Yleiset adjektiivit ilman näyttöä: ”paineensietokykyinen, sosiaalinen”.
-- Valheet: ne paljastuvat nopeammin kuin luulisi.
+- Tehtävät on lueteltu, mutta tuloksia ei mainita (*vastasin…*).
+- Pituutta on yli kaksi sivua, tai vanhaa ja epäolennaista kokemusta kuvataan liian tarkasti.
+- Tekstissä on kirjoitusvirheitä tai päivämäärät ovat eri muodoissa. Lue teksti ääneen tai pyydä ystävää lukemaan se.
+- Sähköpostiosoite on epäasiallinen tai linkit eivät toimi.
+- Kaikkiin paikkoihin lähtee sama ansioluettelo. Muokkaa ainakin profiilitekstiä ja kohtien järjestystä.
+- Adjektiiveja ilman näyttöjä: *paineensietokykyinen, sosiaalinen*.
+- Valheet. Ne paljastuvat nopeammin kuin luulisi.
 """),
-    ("Työhaastattelu: STAR-menetelmä", """
-Vastaa käyttäytymiseen liittyviin kysymyksiin (”Kerro tilanteesta, jossa…”) STAR-rakenteella:
+    ("Työhaastattelu ja STAR-menetelmä", """
+Kun sinua pyydetään kertomaan tilanteesta, jossa toimit jollain tavalla (”Kerro tilanteesta, jossa…”), vastaa STAR-rakenteella:
 
-- **S – Situation (tilanne):** taustan lyhyt kuvaus.
-- **T – Task (tehtävä):** mikä oli sinun tehtäväsi.
-- **A – Action (toiminta):** mitä sinä itse teit. Tämä on vastauksen tärkein osa.
-- **R – Result (tulos):** miten asia päättyi, mieluiten lukuina, ja mitä opit.
+- **S, Situation eli tilanne:** taustan lyhyt kuvaus.
+- **T, Task eli tehtävä:** mikä oli sinun tehtäväsi.
+- **A, Action eli toiminta:** mitä sinä itse teit. Tämä on vastauksen tärkein osa.
+- **R, Result eli tulos:** miten kävi, mieluiten lukuina, ja mitä opit.
 
-Valmistele etukäteen 5–6 tarinaa: onnistuminen, epäonnistuminen, ristiriitatilanne, johtaminen, vaikea tehtävä ja nopea oppiminen. Sama tarina sopii usein useampaan kysymykseen.
+Valmistele etukäteen 5–6 tarinaa: onnistuminen, epäonnistuminen, erimielisyys, johtaminen, vaikea tehtävä ja nopea oppiminen. Sama tarina sopii usein moneen kysymykseen.
 
-Valmistele myös omat kysymyksesi: ”Miltä onnistuminen tässä tehtävässä näyttää puolen vuoden päästä?”, ”Millaisia haasteita tiimillä on juuri nyt?”, ”Mitkä ovat rekrytoinnin seuraavat vaiheet?”.
+Mieti myös omat kysymyksesi, esimerkiksi: ”Miltä onnistuminen näyttää tässä tehtävässä puolen vuoden päästä?”, ”Millaisia haasteita tiimillä on juuri nyt?” ja ”Miten rekrytointi etenee tästä?”
 """),
-    ("Hakusuppilo ja muistutukset", """
-- Työnhaku on suppilo: monista hakemuksista vain osa johtaa haastatteluun. Säännöllisyys on tärkeämpää kuin täydellisyys.
-- Aseta viikkotavoitteet asioille, joihin voit itse vaikuttaa (”8 hakemusta, 2 viestiä tutuille”), ei lopputuloksille (”saan työtarjouksen”).
-- Jos vastausta ei ole kuulunut 7–10 päivään, voit muistuttaa itsestäsi lyhyesti rekrytoijalle. Merkitse päivämäärä hakemustaulukon sarakkeeseen ”Seuraava askel”.
-- Verkostoidu: merkittävä osa paikoista täytetään suositusten kautta. Ota yhteyttä entisiin kollegoihin ja oman oppilaitoksesi alumneihin LinkedInissä.
-- Lähetä haastattelun jälkeen kiitosviesti vuorokauden kuluessa.
+    ("Hakuprosessi ja muistutusviestit", """
+- Työnhaku on suppilo: monesta hakemuksesta vain osa johtaa haastatteluun. Säännöllisyys on tärkeämpää kuin täydellisyys.
+- Aseta viikkotavoitteet asioille, joihin voit itse vaikuttaa, esimerkiksi *8 hakemusta ja 2 viestiä tutuille*. Älä aseta tavoitteeksi lopputulosta, kuten *saan työtarjouksen*.
+- Jos vastausta ei ole kuulunut 7–10 päivään, voit lähettää rekrytoijalle lyhyen viestin. Merkitse päivämäärä hakemustaulukon sarakkeeseen *Seuraava askel*.
+- Verkostoidu. Moni paikka täytetään suositusten kautta. Ota yhteyttä entisiin kollegoihin ja oman oppilaitoksesi alumneihin LinkedInissä.
+- Lähetä haastattelun jälkeen kiitosviesti vuorokauden sisällä.
 """),
-    ("Kun kielteisiä vastauksia tulee", """
-Kielteiset vastaukset kuuluvat työnhakuun, myös erittäin vahvoilla hakijoilla. Usein syy ei ole sinussa lainkaan: paikka täytettiin sisäisesti, budjetti muuttui tai valituksi tuli henkilö, jolla oli harvinaista kokemusta.
+    ("Kun tulee kielteisiä vastauksia", """
+Kielteiset vastaukset kuuluvat työnhakuun, myös hyvin vahvoilla hakijoilla. Usein syy ei ole sinussa lainkaan: paikka täytettiin sisäisesti, budjetti muuttui tai valituksi tuli joku, jolla oli harvinaista kokemusta.
 
-- Erota itsesi ja lopputulos: kielteinen vastaus koskee yhteensopivuutta juuri tähän tehtävään, ei arvoasi.
+- Erota itsesi ja lopputulos. Kielteinen vastaus koskee sopivuutta juuri tähän tehtävään, ei sinun arvoasi.
 - Jos pääsit haastatteluun, pyydä kohteliaasti palautetta.
-- Seuraa asioita, joihin voit vaikuttaa: lähetetyt hakemukset, valmistautuminen, uudet kontaktit.
-- Pidä taukoja. Työnhaussa voi uupua, ja lepo on osa strategiaa.
-- Puhu jonkun kanssa: ystävän, mentorin tai tekoälyn (tukikehote löytyy Edistyminen-välilehdeltä).
+- Seuraa asioita, joihin voit vaikuttaa: lähetettyjä hakemuksia, valmistautumista ja uusia kontakteja.
+- Pidä taukoja. Työnhaussa voi uupua, ja lepo kuuluu suunnitelmaan.
+- Puhu jonkun kanssa: ystävän, mentorin tai vaikka tekoälyn. Tukikehotteet löytyvät Edistyminen-välilehdeltä.
 """),
 ]
 
-# ---------------------------------------------------------------- TSEMPPI
+# ================================================================ TSEMPPI
 
 SUPPORT = [
-    "Jokainen hakemus on askel eteenpäin, vaikka vastausta ei olisi vielä tullut.",
-    "Kielteinen vastaus kertoo yhteensopivuudesta, ei sinun arvostasi.",
-    "Teet enemmän kuin huomaatkaan. Katso, kuinka monta ruutua on jo väritetty.",
+    "Jokainen hakemus vie eteenpäin, vaikka vastausta ei olisi vielä kuulunut.",
+    "Kielteinen vastaus kertoo sopivuudesta, ei sinun arvostasi.",
+    "Olet tehnyt enemmän kuin huomaatkaan. Katso, montako ruutua on jo väritetty.",
     "Pieni askel tänään on parempi kuin täydellinen suunnitelma huomenna.",
-    "Lepo on osa strategiaa. Saat pitää tauon ja jatkaa myöhemmin.",
+    "Lepo kuuluu suunnitelmaan. Saat pitää tauon ja jatkaa myöhemmin.",
     "Vahvatkin hakijat saavat kielteisiä vastauksia. Olet mukana, ja se on tärkeintä.",
     "Vertaa itseäsi vain eiliseen itseesi.",
     "Sinnikkyytesi on jo itsessään saavutus.",
@@ -251,33 +274,31 @@ SUPPORT = [
 
 # ================================================================ LINKEDIN JA VERKOSTOT
 
-# ---------------------------------------------------------------- PROFIILI
-
 PROFILE_GUIDE = """
-Rekrytoijat etsivät ehdokkaita LinkedInistä hakusanoilla, joten profiili toimii kuin aina auki oleva ansioluettelo. Käy nämä kohdat läpi järjestyksessä.
+Rekrytoijat etsivät LinkedInistä ehdokkaita hakusanoilla, joten profiilisi toimii kuin ansioluettelo, joka on aina esillä. Käy nämä kohdat läpi järjestyksessä.
 
 **1. Profiilikuva ja taustakuva**
-- Selkeä, valoisa kuva kasvoista, ystävällinen ilme ja rauhallinen tausta. Kuva saa olla arkinen, kunhan se on tarkka.
-- Taustakuvaksi sopii alaasi liittyvä kuva tai yksinkertainen grafiikka, jossa on ammattinimikkeesi ja erikoisosaamisesi.
+- Valitse selkeä ja valoisa kuva, jossa kasvosi näkyvät hyvin, ilme on ystävällinen ja tausta rauhallinen. Kuva saa olla arkinen, kunhan se on tarkka.
+- Taustakuvaksi sopii alaasi liittyvä kuva tai yksinkertainen grafiikka, jossa näkyy ammattinimikkeesi ja erikoisosaamisesi.
 
 **2. Otsikko (Headline)**
-Otsikko näkyy hakutuloksissa nimesi alla, joten se on profiilin tärkein rivi. Pelkkä ”Työnhakija” tai ”Open to work” ei kerro, mitä osaat.
-- Kaava: **rooli | erikoisosaaminen | hyöty, jonka tuot**
-- Esimerkki: *Riskienhallinnan asiantuntija | Luottoriskit ja sääntelyraportointi | Teen riskeistä ymmärrettäviä päätöksenteon tueksi*
-- Käytä sanoja, joilla rekrytoija hakisi kaltaistasi ihmistä.
+Otsikko näkyy hakutuloksissa nimesi alla, joten se on profiilin tärkein rivi. Pelkkä *Työnhakija* tai *Open to work* ei kerro, mitä osaat.
+- Kaava: **rooli | erikoisosaaminen | mitä hyötyä tuot**
+- Esimerkki: *Riskienhallinnan asiantuntija | Luottoriskit ja viranomaisraportointi | Teen riskeistä ymmärrettäviä päätöksenteon tueksi*
+- Käytä sanoja, joilla rekrytoija etsisi kaltaistasi ihmistä.
 
 **3. Tietoja (About)**
-3–5 lyhyttä kappaletta. Toisin kuin ansioluettelossa, täällä kirjoitetaan minä-muodossa.
-1. Kuka olet ja millä alalla toimit.
-2. Mitä osaat. Sisällytä tärkeimmät avainsanat luontevasti.
-3. 2–3 saavutusta lukuina (XYZ-kaava toimii tässäkin).
+Kirjoita 3–5 lyhyttä kappaletta. Toisin kuin ansioluettelossa, tässä kirjoitetaan minämuodossa.
+1. Kuka olet ja millä alalla työskentelet.
+2. Mitä osaat. Ujuta mukaan tärkeimmät avainsanat luontevasti.
+3. 2–3 saavutusta lukuina. XYZ-kaava toimii tässäkin.
 4. Mitä etsit seuraavaksi.
-5. Kutsu ottaa yhteyttä ja sähköpostiosoite.
+5. Kehota ottamaan yhteyttä ja lisää sähköpostiosoitteesi.
 
 **4. Työkokemus**
-- Käytä samoja tuloksellisia kohtia kuin ansioluettelossa.
-- Kirjoita tehtävänimike siinä muodossa, jolla sitä haetaan (esimerkiksi *Data Analyst* eikä yrityksen sisäinen titteli).
-- Liitä työpaikka yrityksen LinkedIn-sivuun, jolloin logo näkyy profiilissa.
+- Käytä samoja tuloksia korostavia kohtia kuin ansioluettelossa.
+- Kirjoita tehtävänimike siinä muodossa, jolla sitä haetaan, esimerkiksi *Data Analyst* eikä yrityksen sisäinen titteli.
+- Liitä työpaikka yrityksen LinkedIn-sivuun, niin logo näkyy profiilissasi.
 
 **5. Taidot (Skills)**
 - Lisää taidot, jotka toistuvat tavoittelemiesi tehtävien ilmoituksissa, ja nosta tärkeimmät kärkeen.
@@ -286,211 +307,198 @@ Otsikko näkyy hakutuloksissa nimesi alla, joten se on profiilin tärkein rivi. 
 **6. Open to Work**
 Asetuksessa on kaksi näkyvyysvaihtoehtoa:
 - **Vain rekrytoijat:** huomaamaton vaihtoehto. Muut jäsenet eivät näe kehystä, ja LinkedIn pyrkii piilottamaan tiedon nykyisen työnantajasi rekrytoijilta.
-- **Kaikki LinkedIn-jäsenet:** profiilikuvaan tulee vihreä #OpenToWork-kehys. LinkedInin oman, vuonna 2020 julkaistun datan mukaan kehystä käyttävät saivat keskimäärin 40 % enemmän InMail-viestejä rekrytoijilta.
+- **Kaikki LinkedIn-jäsenet:** profiilikuvaasi tulee vihreä #OpenToWork-kehys. LinkedInin vuonna 2020 julkaiseman datan mukaan kehystä käyttäneet saivat rekrytoijilta keskimäärin 40 % enemmän InMail-viestejä.
 
-Täytä myös tavoitetehtävät, sijainti, työn muoto (paikan päällä, hybridi, etä) ja aloitusaika.
+Täytä myös tavoittelemasi tehtävät, sijainti, työn muoto (paikan päällä, hybridi tai etä) ja aloitusaika.
 
 **7. Muut yksityiskohdat**
-- Muokkaa profiilin osoite muotoon *linkedin.com/in/etunimi-sukunimi* ja lisää se ansioluetteloon.
-- Sijainti: kaupunki tai alue, koska rekrytoijat suodattavat hakuja sijainnin mukaan.
+- Muokkaa profiilisi osoite muotoon *linkedin.com/in/etunimi-sukunimi* ja lisää se ansioluetteloon.
+- **Sijainti:** kaupunki tai alue, koska rekrytoijat rajaavat hakuja sijainnin mukaan.
 - Kielitaito, sertifikaatit ja koulutukset.
-- **Esittely (Featured):** portfolio, artikkeli, esitys tai projektisi tulos.
-- **Toinen kieli:** voit luoda profiilistasi version toisella kielellä. Suomessa moni rekrytoija toimii englanniksi, joten englanninkielinen versio on usein hyödyllinen. Suositukset näkyvät kuitenkin vain profiilin ensisijaisella kielellä.
-- **Suositukset:** 2–3 suositusta esihenkilöiltä tai kollegoilta lisäävät profiilin uskottavuutta (katso Suositukset-välilehti).
+- **Esittely (Featured):** portfolio, artikkeli, esitys tai projektin tulos.
+- **Toinen kieli:** voit tehdä profiilistasi version myös toisella kielellä. Suomessa moni rekrytoija toimii englanniksi, joten englanninkielinen versio on usein hyödyllinen. Suositukset näkyvät kuitenkin vain profiilin ensisijaisella kielellä.
+- **Suositukset:** 2–3 suositusta esihenkilöiltä tai kollegoilta lisäävät profiilin uskottavuutta. Lue lisää Suositukset-välilehdeltä.
 """
 
+PROFILE_PROMPT = (
+    "Kehote: LinkedIn-profiilin parantaminen",
+    "Tekoäly ehdottaa otsikkoa, kirjoittaa Tietoja-osion ja muotoilee työkokemuksesi tuloksia korostaviksi.",
+    f"""Olet LinkedIn-asiantuntija ja urakonsultti. Auta minua parantamaan LinkedIn-profiiliani niin, että rekrytoijat löytävät minut. Tavoittelen tehtävää: [kirjoita tavoittelemasi tehtävä, esimerkiksi riskienhallinnan asiantuntija].
 
-def prompt_profile(cv: str, target: str) -> str:
-    c = _fill(cv, "[LIITÄ TÄHÄN ANSIOLUETTELOSI TAI NYKYISEN LINKEDIN-PROFIILISI TEKSTIT]")
-    t = _fill(target, "[KIRJOITA TAVOITETEHTÄVÄ, esimerkiksi riskienhallinnan asiantuntija]")
-    return f"""Olet LinkedIn-asiantuntija ja urakonsultti. Auta minua parantamaan LinkedIn-profiiliani niin, että rekrytoijat löytävät minut. Tavoitetehtäväni: {t}.
+1. Ehdota kolme vaihtoehtoa profiilin otsikoksi (Headline) kaavalla rooli | erikoisosaaminen | hyöty. Käytä hakusanoja, joilla rekrytoija etsisi kaltaistani ihmistä.
+2. Kirjoita Tietoja-osio (About) minämuodossa, 3–5 lyhyttä kappaletta: kuka olen, mitä osaan, 2–3 saavutusta lukuina, mitä etsin ja kehotus ottaa yhteyttä.
+3. Kirjoita jokaisesta työpaikasta 3–4 tuloksia korostavaa kohtaa XYZ-kaavalla: ”Saavutin [X], mitattuna [Y], tekemällä [Z]”.
+4. Listaa 15 taitoa (Skills), jotka minun kannattaa lisätä, ja merkitse niistä viisi tärkeintä.
+5. Anna kolme ideaa Esittely-osioon (Featured).
 
-Tee seuraavat:
-1. Kolme vaihtoehtoa profiilin otsikoksi (Headline) kaavalla ”rooli | erikoisosaaminen | hyöty”. Käytä hakusanoja, joilla rekrytoija etsisi kaltaistani ihmistä.
-2. Tietoja-osio (About) minä-muodossa, 3–5 lyhyttä kappaletta: kuka olen, mitä osaan, 2–3 saavutusta lukuina, mitä etsin ja kutsu ottaa yhteyttä.
-3. Jokaisesta työpaikasta 3–4 tuloksellista kohtaa (XYZ-kaava: ”Saavutin [X], mitattuna [Y], tekemällä [Z]”).
-4. Lista 15 taidosta (Skills), jotka minun kannattaa lisätä. Merkitse viisi tärkeintä.
-5. Kolme ideaa Esittely-osioon (Featured).
-ÄLÄ keksi faktoja tai lukuja. Jos tietoa puuttuu, kysy minulta tai jätä paikkamerkki [hakasulkeisiin].
-Kirjoita profiilitekstit samalla kielellä kuin alla oleva aineisto, ellen pyydä muuta.
+Älä keksi faktoja tai lukuja. Jos tietoa puuttuu, kysy minulta tai jätä kohtaan paikkamerkki hakasulkeisiin. Kirjoita profiilitekstit samalla kielellä kuin alla oleva aineisto, ellen pyydä muuta.
 
-AINEISTO:
-\"\"\"
-{c}
-\"\"\""""
-
-
-# ---------------------------------------------------------------- JULKAISUT
+Ansioluetteloni tai nykyiset profiilitekstini:
+{CV}""",
+)
 
 POSTS_GUIDE = """
-Säännöllinen julkaiseminen ja kommentointi pitävät sinut verkostosi näkyvillä ja näyttävät osaamisesi käytännössä. Yksi julkaisu viikossa riittää hyvin.
+Kun julkaiset ja kommentoit säännöllisesti, pysyt verkostosi näkyvillä ja osaamisesi tulee esiin käytännössä. Yksi julkaisu viikossa riittää hyvin.
 
 **Seitsemän julkaisuideaa**
-1. **Kerro, että etsit työtä:** mitä osaat, millaista roolia etsit, millä alueella ja miten muut voivat auttaa. Pyydä jakamaan julkaisua.
-2. **Projektitarina:** ongelma → mitä teit → tulos lukuina → mitä opit.
+1. **Kerro, että etsit työtä:** mitä osaat, millaista tehtävää etsit, millä alueella ja miten muut voivat auttaa. Pyydä jakamaan julkaisua.
+2. **Projektitarina:** ongelma, mitä teit, tulos lukuina ja mitä opit.
 3. **Mitä opin:** kurssi, sertifikaatti tai kirja ja siitä kolme konkreettista oppia.
 4. **Näkemys alan uutiseen:** lyhyt tiivistelmä ja oma, perusteltu mielipiteesi.
 5. **Kiitos:** nosta esiin kollega, mentori tai tiimi ja kerro, mitä opit heiltä.
-6. **Työnhaun matka:** rehellinen ja rakentava havainto, esimerkiksi mitä haastattelut ovat opettaneet.
-7. **Vinkkilista omalta alaltasi:** ”5 asiaa, jotka toivoisin tienneeni aloittaessani”.
+6. **Työnhaun matka:** rehellinen ja rakentava havainto, esimerkiksi mitä haastattelut ovat sinulle opettaneet.
+7. **Vinkkilista omalta alaltasi:** ”Viisi asiaa, jotka olisin halunnut tietää uran alussa”.
 
 **Näin julkaisu toimii**
-- Kaksi ensimmäistä riviä ratkaisevat, koska ne näkyvät ennen ”…lisää”-linkkiä. Aloita kiinnostavalla väitteellä, luvulla tai kysymyksellä.
+- Kaksi ensimmäistä riviä ratkaisevat, koska ne näkyvät ennen *…lisää*-linkkiä. Aloita kiinnostavalla väitteellä, luvulla tai kysymyksellä.
 - Kirjoita lyhyitä kappaleita ja jätä niiden väliin tyhjä rivi.
-- Lopeta kysymykseen, joka kutsuu kommentoimaan.
-- 3–5 osuvaa aihetunnistetta (#riskienhallinta, #data, #työnhaku).
-- Kuva, kaavio tai PDF-diaesitys lisää huomiota.
-- Kommentoi muiden julkaisuja asiantuntevasti. Se on helpoin tapa tulla huomatuksi myös silloin, kun et itse julkaise.
+- Lopeta kysymykseen, johon lukijat voivat vastata kommenteissa.
+- Lisää 3–5 osuvaa aihetunnistetta, esimerkiksi #riskienhallinta, #data tai #työnhaku.
+- Kuva, kaavio tai PDF-diaesitys herättää enemmän huomiota.
+- Kommentoi muiden julkaisuja asiantuntevasti. Se on helpoin tapa tulla huomatuksi silloinkin, kun et itse julkaise.
 
-**Vältä**
-- entisten työnantajien tai rekrytointiprosessien arvostelua
-- pitkiä tekstejä ilman rakennetta
-- luottamuksellisia tietoja työpaikoistasi.
+**Vältä näitä**
+- entisten työnantajien tai rekrytointien arvostelu
+- pitkät tekstit ilman selkeää rakennetta
+- luottamukselliset tiedot työpaikoistasi.
 """
 
+POSTS_PROMPT = (
+    "Kehote: julkaisuideat ja valmis julkaisu",
+    "Täydennä hakasulkeissa olevat kohdat tekoälykeskustelussa.",
+    """Olet LinkedIn-sisältöjen asiantuntija. Työskentelen alalla [kirjoita ammattisi tai tavoittelemasi tehtävä] ja etsin uutta työtä.
 
-def prompt_posts(role: str, topic: str) -> str:
-    r = _fill(role, "[AMMATTISI TAI TAVOITETEHTÄVÄSI]")
-    t = _fill(topic, "[AIHE TAI KOKEMUS, JOSTA HALUAT KIRJOITTAA – tai jätä tyhjäksi]")
-    return f"""Olet LinkedIn-sisällön asiantuntija. Olen {r} ja etsin uutta työtä.
-1. Ehdota minulle seitsemän julkaisuideaa, jotka näyttävät osaamiseni ja auttavat rekrytoijia löytämään minut. Merkitse jokaiseen idean tavoite.
-2. Kirjoita sen jälkeen valmis julkaisu aiheesta: {t}.
-Julkaisun vaatimukset: 120–200 sanaa, kaksi ensimmäistä riviä herättävät kiinnostuksen, lyhyet kappaleet, loppuun kysymys lukijoille ja 3–5 aihetunnistetta.
-Sävy on asiantunteva ja aito, ei mainosmainen. Älä keksi faktoja: jos tarvitset yksityiskohtia, kysy minulta ensin."""
+1. Ehdota seitsemän julkaisuideaa, jotka tuovat osaamiseni esiin ja auttavat rekrytoijia löytämään minut. Kerro jokaisen idean kohdalla, mitä sillä tavoitellaan.
+2. Kirjoita sen jälkeen valmis julkaisu aiheesta: [kirjoita aihe tai kokemus, josta haluat kertoa, tai pyydä tekoälyä valitsemaan paras idea].
 
-
-# ---------------------------------------------------------------- YHTEYSPYYNNÖT
+Julkaisun pituus on 120–200 sanaa. Kahden ensimmäisen rivin pitää herättää kiinnostus. Kirjoita lyhyitä kappaleita, lopeta lukijoille esitettyyn kysymykseen ja lisää 3–5 aihetunnistetta.
+Sävy on asiantunteva ja aito, ei mainosmainen. Älä keksi faktoja. Jos tarvitset yksityiskohtia, kysy minulta ensin.""",
+)
 
 CONNECT_GUIDE = """
-**Tärkeimmät rajoitukset:** yhteyspyynnön saateviestin enimmäispituus on 200 merkkiä. Ilmaisella tilillä voi lisäksi lähettää henkilökohtaisen viestin vain muutamaan yhteyspyyntöön kuukaudessa (LinkedInin ohjeissa mainitaan 3–5). Käytä ne siis tärkeimpiin ihmisiin.
+**Tärkeimmät rajoitukset:** yhteyspyynnön saateviesti saa olla enintään 200 merkkiä pitkä. Ilmaisella tilillä saateviestin voi lisäksi liittää vain muutamaan yhteyspyyntöön kuukaudessa (LinkedInin ohjeissa mainitaan 3–5). Käytä ne siis tärkeimpiin ihmisiin.
 
 **Muille toimii kaksivaiheinen tapa:** lähetä yhteyspyyntö ilman viestiä ja kirjoita varsinainen viesti vasta, kun pyyntö on hyväksytty. Silloin pituusrajaa ei ole.
 
 **Hyvä saateviesti**
-- kertoo, miksi otat yhteyttä juuri tähän ihmiseen (yhteinen ala, julkaisu, tapahtuma, yritys)
+- kertoo, miksi otat yhteyttä juuri tähän ihmiseen: yhteinen ala, julkaisu, tapahtuma tai yritys
 - on lyhyt ja henkilökohtainen
-- ei pyydä heti työtä tai suositusta.
+- ei pyydä heti työpaikkaa tai suositusta.
 
-Kaikki alla olevat pohjat mahtuvat 200 merkkiin, kun hakasulkeissa olevat kohdat on täytetty lyhyesti.
+Kaikki alla olevat pohjat mahtuvat 200 merkkiin, kun täydennät hakasulkeissa olevat kohdat lyhyesti.
 """
 
 CONNECT_TEMPLATES = [
     ("Saman alan ammattilaiselle",
-     "Hei [Etunimi]! Työskentelen [ala]-alalla ja olen seurannut julkaisujasi aiheesta [aihe]. Olisi hienoa verkostoitua kanssasi."),
+     "Hei [Etunimi]! Työskentelen alalla [ala] ja olen lukenut julkaisujasi aiheesta [aihe]. Olisi mukava verkostoitua kanssasi."),
     ("Rekrytoijalle",
-     "Hei [Etunimi]! Huomasin, että rekrytoit [Yritys]-yritykseen. Olen [rooli] ja avoin uusille mahdollisuuksille. Verkostoidutaanko?"),
+     "Hei [Etunimi]! Huomasin, että rekrytoit yritykseen [Yritys]. Olen [ammatti] ja avoin uusille mahdollisuuksille. Verkostoidutaanko?"),
     ("Kohdeyrityksen työntekijälle",
      "Hei [Etunimi]! [Yritys] kiinnostaa minua kovasti. Voisinko kysyä sinulta lyhyesti, millaista siellä on työskennellä?"),
     ("Tapahtuman jälkeen",
-     "Hei [Etunimi]! Mukava tavata [tapahtuma]-tapahtumassa, ja kiitos keskustelusta aiheesta [aihe]. Pidetään yhteyttä!"),
+     "Hei [Etunimi]! Oli mukava tavata tapahtumassa [tapahtuma], ja kiitos keskustelusta aiheesta [aihe]. Pidetään yhteyttä!"),
     ("Saman oppilaitoksen alumnille",
-     "Hei [Etunimi]! Huomasin, että olemme molemmat opiskelleet [oppilaitos]-oppilaitoksessa. Kiinnostaisi kuulla urapolustasi [ala]-alalla."),
+     "Hei [Etunimi]! Huomasin, että olemme molemmat opiskelleet oppilaitoksessa [oppilaitos]. Kuulisin mielelläni urapolustasi."),
 ]
 
 FOLLOWUP_TEMPLATE = (
-    "Viesti hyväksytyn yhteyspyynnön jälkeen",
+    "Viesti, kun yhteyspyyntö on hyväksytty",
     """Hei [Etunimi],
 
-kiitos, että hyväksyit yhteyspyyntöni! Olen [rooli] ja kokemusta minulla on erityisesti [osaamisalue]. Etsin parhaillaan uutta tehtävää [ala/tehtävätyyppi]-puolelta.
+kiitos, että hyväksyit yhteyspyyntöni! Olen [ammatti], ja minulla on kokemusta erityisesti [osaamisalue]. Etsin parhaillaan uutta tehtävää alalta [ala].
 
-Jos [Yritys]-yrityksessä on nyt tai tulevaisuudessa avoimia paikkoja, joihin osaamiseni voisi sopia, keskustelisin mielelläni lisää. Liitän ansioluetteloni tähän viestiin.
+Jos yrityksessä [Yritys] on nyt tai myöhemmin avoimia paikkoja, joihin osaamiseni voisi sopia, keskustelisin niistä mielelläni. Liitin ansioluetteloni tähän viestiin.
 
 Ystävällisin terveisin
 [Nimi]""",
 )
 
-
-# ---------------------------------------------------------------- SUOSITUKSET
-
 RECO_GUIDE = """
-LinkedIn-suositus on julkinen lausunto osaamisestasi, ja rekrytoija lukee sitä kuin ennakkoon annettua työtodistusta.
+LinkedIn-suositus on julkinen lausunto osaamisestasi. Rekrytoija lukee sitä kuin etukäteen annettua työtodistusta.
 
-**Keneltä pyytää**
-- ihmisiltä, jotka ovat nähneet työsi läheltä: esihenkilö, kollega, asiakas, yhteistyökumppani tai alaisesi
-- mieluiten pian yhteisen projektin jälkeen, kun muistikuvat ovat tuoreita.
+**Keneltä pyytää?**
+- Ihmisiltä, jotka ovat nähneet työsi läheltä: esihenkilöltä, kollegalta, asiakkaalta, yhteistyökumppanilta tai omalta alaiseltasi.
+- Mieluiten pian yhteisen projektin jälkeen, kun muistikuvat ovat vielä tuoreita.
 
-**Miten pyytää**
-1. **Kysy ensin henkilökohtaisesti** viestillä tai kasvokkain, ja lähetä virallinen pyyntö LinkedInissä vasta myönteisen vastauksen jälkeen.
-2. **Kerro, mitä toivot korostettavan:** 2–3 taitoa tai yksi konkreettinen projekti. Silloin suosituksen kirjoittaminen on helppoa ja tulos osuva.
-3. **Tarjoa apua:** voit lähettää muutaman muistiinpanon yhteisistä projekteista.
-4. **Tarjoudu kirjoittamaan suositus vastavuoroisesti.**
+**Miten pyytää?**
+1. **Kysy ensin henkilökohtaisesti** viestillä tai kasvotusten. Lähetä virallinen pyyntö LinkedInissä vasta, kun hän on suostunut.
+2. **Kerro, mitä toivot suosituksessa korostettavan:** 2–3 taitoa tai yksi tietty projekti. Silloin suosituksen kirjoittaminen on helppoa ja tulos osuu kohdalleen.
+3. **Tarjoa apua:** voit lähettää muistiinpanoja yhteisistä projekteistanne.
+4. **Tarjoudu kirjoittamaan suositus myös hänelle.**
 5. **Kiitä**, kun suositus on julkaistu.
 
-**Näin se tehdään LinkedInissä:** avaa henkilön profiili → *Lisää* (More) → *Pyydä suositusta*. Valitse, miten tunnette toisenne ja mikä oli tehtäväsi tuolloin, ja lisää henkilökohtainen viesti. Samalta henkilöltä voi pyytää yhden suosituksen kutakin tehtävää kohden.
+**Näin pyydät suositusta LinkedInissä:** avaa henkilön profiili ja valitse *Lisää* (More) ja *Pyydä suositusta*. Kerro, miten tunnette toisenne ja mikä oli silloin tehtäväsi, ja kirjoita henkilökohtainen viesti. Samalta henkilöltä voi pyytää yhden suosituksen kutakin tehtävää kohden.
 
-**Vinkki:** kirjoita ensin itse suositus jollekulle, jonka kanssa olet tehnyt hyvää yhteistyötä. Moni vastaa samalla mitalla.
+**Vinkki:** kirjoita ensin itse suositus jollekulle, jonka kanssa olet tehnyt hyvää yhteistyötä. Moni haluaa vastata samalla mitalla.
 """
 
 RECO_TEMPLATE = (
     "Suosituspyyntö",
     """Hei [Nimi]!
 
-Toivottavasti sinulla on mennyt hyvin. Yhteistyömme [projekti]-projektissa on jäänyt minulle mieleen erityisen hyvänä kokemuksena – arvostin etenkin [mitä arvostit, esim. tapaasi ratkaista ongelmia].
+Toivottavasti sinulle kuuluu hyvää. Yhteistyömme projektissa [projekti] on jäänyt mieleeni erityisen hyvänä kokemuksena. Arvostin varsinkin [mitä arvostit, esimerkiksi tapaasi ratkaista ongelmia].
 
-Päivitän parhaillaan LinkedIn-profiiliani, ja suositus sinulta olisi minulle todella arvokas. Olisitko valmis kirjoittamaan lyhyen suosituksen? Siinä voisi nousta esiin esimerkiksi [taito 1] ja [taito 2] tai se, miten [konkreettinen tulos].
+Päivitän parhaillaan LinkedIn-profiiliani, ja suositus sinulta olisi minulle todella arvokas. Ehtisitkö kirjoittaa lyhyen suosituksen? Siinä voisi tulla esiin esimerkiksi [taito 1] ja [taito 2] tai se, miten [konkreettinen tulos].
 
-Kirjoitan mielelläni sinulle suosituksen vastavuoroisesti – kerro vain, mitä haluaisit siinä korostaa. Jos siitä on apua, voin myös lähettää muutaman muistiinpanon yhteisistä projekteistamme.
+Kirjoitan mielelläni suosituksen myös sinulle. Kerro vain, mitä haluaisit siinä korostaa. Voin myös lähettää muistiinpanoja yhteisistä projekteistamme, jos niistä on apua.
 
 Kiitos jo etukäteen!
 [Oma nimi]""",
 )
 
-
-# ---------------------------------------------------------------- REFERRAL
-
 REFERRAL_GUIDE = """
-Referral eli työntekijäsuositus tarkoittaa, että yrityksen työntekijä suosittelee sinua avoimeen tehtävään, yleensä yrityksen sisäisen järjestelmän tai suoraan rekrytoijalle lähetetyn viestin kautta.
+Referral eli työntekijän suositus tarkoittaa, että yrityksen työntekijä suosittelee sinua avoimeen tehtävään. Suositus tehdään yleensä yrityksen omassa järjestelmässä tai suoraan rekrytoijalle.
 
-**Miksi se kannattaa**
-- Suositeltu hakemus erottuu joukosta: rekrytoija saa luotettavan lähteen vahvistuksen ja käy hakemuksen usein läpi tavallista aiemmin.
-- Suomessa puhutaan **piilotyöpaikoista**: monia paikkoja täytetään verkostojen kautta ennen julkista ilmoitusta tai kokonaan ilman sitä.
-- Monet yritykset maksavat työntekijöilleen suosittelupalkkion, joten pyyntösi voi hyödyttää myös suosittelijaa.
+**Miksi se kannattaa?**
+- Suositeltu hakemus erottuu joukosta. Rekrytoija saa tiedon luotettavalta henkilöltä ja käy hakemuksen usein läpi tavallista aiemmin.
+- Suomessa puhutaan **piilotyöpaikoista**: monet paikat täytetään verkostojen kautta ennen kuin niistä ilmoitetaan julkisesti, tai kokonaan ilman ilmoitusta.
+- Monet yritykset maksavat työntekijöilleen suosittelupalkkion, joten pyynnöstäsi voi olla hyötyä myös suosittelijalle.
 
-**Keneltä pyytää**
-1. entisiltä kollegoilta ja esihenkilöiltä, jotka työskentelevät nyt kohdeyrityksessä
-2. ystäviltä ja tutuilta, jotka ovat yrityksessä töissä
-3. saman oppilaitoksen alumneilta
-4. ihmisiltä, jotka työskentelevät samassa tiimissä tai roolissa kuin hakemasi paikka
-5. toisen asteen kontakteilta: pyydä yhteistä tuttua esittelemään teidät.
+**Keneltä pyytää?**
+1. Entisiltä kollegoilta ja esihenkilöiltä, jotka työskentelevät nyt kohdeyrityksessä.
+2. Ystäviltä ja tutuilta, jotka ovat yrityksessä töissä.
+3. Oman oppilaitoksesi alumneilta.
+4. Ihmisiltä, jotka työskentelevät samassa tiimissä tai tehtävässä kuin hakemasi paikka.
+5. Toisen asteen kontakteilta. Pyydä yhteistä tuttua esittelemään teidät.
 
-**Mistä heidät löytää**
-- LinkedIn: yrityksen sivu → *Ihmiset* (People). Suodata koulun, sijainnin tai tehtävän mukaan, ja katso ensin omat 1. ja 2. asteen kontaktisi.
-- alumniverkostot, ammattiliitot ja alan yhdistykset
-- alan tapahtumat, meetupit ja rekrytointimessut
-- alan Slack-, Discord- ja muut verkkoyhteisöt.
+**Mistä heidät löytää?**
+- LinkedInistä: avaa yrityksen sivu ja valitse *Ihmiset* (People). Rajaa tuloksia oppilaitoksen, sijainnin tai tehtävän mukaan ja katso ensin omat 1. ja 2. asteen kontaktisi.
+- Alumniverkostoista, ammattiliitoista ja alan yhdistyksistä.
+- Alan tapahtumista, meetupeista ja rekrytointimessuilta.
+- Alan Slack- ja Discord-yhteisöistä ja muista verkkoyhteisöistä.
 
-**Näin pyydät**
-1. **Valitse tietty avoin paikka** ja ota sen linkki valmiiksi. Yleinen ”suosittelisitko minua johonkin” on vaikea toteuttaa.
-2. **Luo yhteys ennen pyyntöä,** jos ette tunne toisianne hyvin: kysy ensin lyhyttä, 15 minuutin keskustelua yrityksestä ja tiimistä.
-3. **Tee pyynnöstä helppo:** lähetä linkki ilmoitukseen, ansioluettelosi ja 2–3 lauseen tiivistelmä siitä, miksi sovit tehtävään.
-4. **Anna lupa kieltäytyä:** ”Ymmärrän täysin, jos tämä ei sovi sinulle.”
-5. **Kiitä ja kerro lopputuloksesta,** vaikka et saisi paikkaa.
+**Näin pyydät suositusta**
+1. **Valitse tietty avoin paikka** ja pidä sen linkki valmiina. Yleiseen kysymykseen ”voisitko suositella minua johonkin” on vaikea tarttua.
+2. **Tutustu ennen kuin pyydät,** jos ette tunne toisianne hyvin. Pyydä ensin lyhyttä, vartin keskustelua yrityksestä ja tiimistä.
+3. **Tee pyynnöstä helppo:** lähetä linkki ilmoitukseen, ansioluettelosi ja 2–3 virkkeen tiivistelmä siitä, miksi sovit tehtävään.
+4. **Anna mahdollisuus kieltäytyä:** ”Ymmärrän täysin, jos tämä ei sovi sinulle.”
+5. **Kiitä ja kerro, miten kävi,** vaikka et saisikaan paikkaa.
 
-**Milloin**
-Pyydä suositusta mieluiten ennen kuin haet itse. Monissa yrityksissä suosittelu kirjataan järjestelmään vain silloin, kun se tulee työntekijän kautta ennen hakijan omaa hakemusta.
+**Milloin?**
+Pyydä suositusta mieluiten ennen kuin haet itse. Monissa yrityksissä suositus kirjautuu järjestelmään vain, jos työntekijä tekee sen ennen kuin hakija on lähettänyt oman hakemuksensa.
 
-**Vältä**
-- pyytämästä suositusta täysin tuntemattomalta heti ensimmäisessä viestissä
-- lähettämästä samaa viestiä kymmenille ihmisille
-- painostamasta, jos vastausta ei kuulu. Yksi kohtelias muistutus viikon päästä riittää.
+**Vältä näitä**
+- Älä pyydä suositusta täysin tuntemattomalta heti ensimmäisessä viestissä.
+- Älä lähetä samaa viestiä kymmenille ihmisille.
+- Älä painosta, jos vastausta ei kuulu. Yksi kohtelias muistutus viikon päästä riittää.
 """
 
 REFERRAL_TEMPLATES = [
     ("Tutulle tai entiselle kollegalle",
      """Hei [Nimi]!
 
-Huomasin, että [Yritys] hakee [tehtävä]-tehtävään: [linkki ilmoitukseen]. Tehtävä vaikuttaa sopivan minulle erinomaisesti, koska [1–2 lausetta: kokemuksesi ja osaamisesi, joka vastaa ilmoitusta].
+Huomasin, että [Yritys] hakee tekijää tehtävään [tehtävä]: [linkki ilmoitukseen]. Tehtävä vaikuttaa sopivan minulle erinomaisesti, koska [1–2 virkettä kokemuksestasi ja osaamisestasi, jotka vastaavat ilmoitusta].
 
-Olisitko valmis suosittelemaan minua tehtävään? Liitän mukaan ansioluetteloni ja lyhyen tiivistelmän, jotta suosittelu olisi sinulle mahdollisimman helppoa.
+Voisitko suositella minua tähän tehtävään? Liitän mukaan ansioluetteloni ja lyhyen tiivistelmän, niin suositteleminen on sinulle mahdollisimman helppoa.
 
 Ymmärrän täysin, jos tämä ei sovi sinulle juuri nyt. Kiitos joka tapauksessa!
 [Nimi]"""),
     ("Uudelle kontaktille: ensin keskustelu",
      """Hei [Etunimi]!
 
-Kiitos, että hyväksyit yhteyspyyntöni. Olen kiinnostunut [Yritys]-yrityksestä ja erityisesti [tiimi/ala]-tiimin työstä. Olisiko sinulla aikaa 15 minuutin keskusteluun lähiaikoina? Kuulisin mielelläni, millaista teillä on työskennellä ja mitä tiimissä arvostetaan.
+Kiitos, että hyväksyit yhteyspyyntöni. [Yritys] kiinnostaa minua, ja erityisesti tiiminne työ alueella [tiimi tai ala]. Ehtisitkö jossain vaiheessa vartin keskusteluun? Kuulisin mielelläni, millaista teillä on työskennellä ja mitä tiimissänne arvostetaan.
 
-Ymmärrän hyvin, jos aikataulusi on kiireinen.
+Ymmärrän hyvin, jos kalenterisi on täynnä.
 Ystävällisin terveisin
 [Nimi]"""),
 ]
