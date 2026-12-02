@@ -635,18 +635,18 @@ XYZ_EXAMPLES = [
 VAC_INFO = {
     "kw": [
         ("Miksi?", "Rekrytoija ja rekrytointijärjestelmä etsivät hakemuksesta samoja sanoja kuin ilmoituksessa. Jos ne puuttuvat, hyväkin hakemus voi jäädä huomaamatta."),
-        ("Miten se toimii?", "Tekoäly käy ilmoituksen läpi ja poimii siitä tärkeimmät taidot, työkalut ja sanamuodot."),
+        ("Mitä teemme?", "Tekoäly käy ilmoituksen läpi ja poimii siitä tärkeimmät taidot, työkalut ja sanamuodot."),
         ("Mitä saat?", "Listan avainsanoista ja vinkit siihen, mihin kohtiin ansioluetteloa ne kannattaa lisätä."),
     ],
     "letter": [
         ("Miksi?", "Hyvä hakemus kertoo, miksi juuri sinä sovit juuri tähän paikkaan. Yleispätevän hakemuksen rekrytoija tunnistaa heti."),
-        ("Miten se toimii?", "Tekoäly kysyy ensin motivaatiostasi ja kokemuksestasi ja kirjoittaa sitten hakemuksen vastaustesi pohjalta."),
+        ("Mitä teemme?", "Tekoäly kysyy ensin motivaatiostasi ja kokemuksestasi ja kirjoittaa sitten hakemuksen vastaustesi pohjalta."),
         ("Miksi ensin kysymykset?", "Tekoäly tietää sinusta vain sen, mitä kerrot. Ilman vastauksiasi se kirjoittaa yleisen hakemuksen, joka voisi olla kenen tahansa. Kun kerrot ensin motivaatiostasi, kokemuksestasi ja konkreettisista esimerkeistä, hakemuksesta tulee henkilökohtainen ja uskottava. Lisäksi tekoälyn ei tarvitse keksiä asioita, joita et ole tehnyt."),
         ("Mitä saat?", "Valmiin, tähän ilmoitukseen räätälöidyn työhakemuksen, jota voit vielä muokata."),
     ],
     "interview": [
         ("Miksi?", "Kun olet harjoitellut vastauksia etukäteen, jännität vähemmän ja vastaat selkeämmin."),
-        ("Miten se toimii?", "Tekoäly esittää todennäköisiä haastattelukysymyksiä yksi kerrallaan ja antaa palautetta vastauksistasi."),
+        ("Mitä teemme?", "Tekoäly esittää todennäköisiä haastattelukysymyksiä yksi kerrallaan ja antaa palautetta vastauksistasi."),
         ("Miksi yksi kysymys kerrallaan?", "Oikeassa haastattelussa et näe kysymyksiä etukäteen, vaan vastaat niihin yksi kerrallaan. Kun harjoittelet samalla tavalla, totut miettimään vastauksen nopeasti ja jäsentämään sen selkeästi. Saat myös palautetta jokaisesta vastauksesta heti ja voit parantaa seuraavaa."),
         ("Mitä saat?", "Harjoitusta, valmiita tarinoita STAR-menetelmällä, omat kysymykset työnantajalle ja kiitosviestin."),
     ],

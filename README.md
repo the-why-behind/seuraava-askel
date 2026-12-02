@@ -8,6 +8,7 @@
 
 | FI | EN | Sisältö / Contents |
 |---|---|---|
+| 🔍 Avoimet työpaikat | 🔍 Open jobs | Job boards, Duunitori and Työmarkkinatori profiles, EURES, hidden jobs, search prompts |
 | 📄 Ansioluettelo | 📄 CV | Prompt: assessment → XYZ questions → Harvard-format CV, plus a polish prompt |
 | 🔎 Työpaikkailmoitus | 🔎 Job ad | Prompts: keywords, cover letter (questions first), interview practice |
 | 💼 LinkedIn ja verkostot | 💼 LinkedIn & networking | Profile guide, posts, connection notes (≤ 200 chars), recommendations, referrals – with message templates and prompts |

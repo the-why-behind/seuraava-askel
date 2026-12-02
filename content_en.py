@@ -621,18 +621,18 @@ XYZ_EXAMPLES = [
 VAC_INFO = {
     "kw": [
         ("Why?", "Recruiters and applicant tracking systems look for the same words in your application as in the job ad. If they're missing, even a good application can go unnoticed."),
-        ("How it works", "The AI goes through the ad and picks out the key skills, tools and phrases."),
+        ("What we do", "The AI goes through the ad and picks out the key skills, tools and phrases."),
         ("What you get", "A list of keywords and tips on where to add them in your CV."),
     ],
     "letter": [
         ("Why?", "A good cover letter explains why you in particular are right for this particular role. Recruiters spot a generic letter immediately."),
-        ("How it works", "The AI first asks about your motivation and experience, then writes the letter based on your answers."),
+        ("What we do", "The AI first asks about your motivation and experience, then writes the letter based on your answers."),
         ("Why questions first?", "The AI only knows what you tell it. Without your answers it writes a generic letter that could belong to anyone. When you first share your motivation, experience and concrete examples, the letter becomes personal and convincing. And the AI doesn't have to invent things you haven't done."),
         ("What you get", "A ready cover letter tailored to this ad, which you can still edit."),
     ],
     "interview": [
         ("Why?", "When you've practised your answers in advance, you feel less nervous and answer more clearly."),
-        ("How it works", "The AI asks likely interview questions one at a time and gives you feedback on your answers."),
+        ("What we do", "The AI asks likely interview questions one at a time and gives you feedback on your answers."),
         ("Why one question at a time?", "In a real interview you don't see the questions in advance. You answer them one by one. Practising the same way gets you used to thinking quickly and structuring your answer clearly. You also get feedback on each answer right away and can improve the next one."),
         ("What you get", "Practice, ready STAR stories, your own questions for the employer and a thank-you note."),
     ],
