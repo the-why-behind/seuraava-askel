@@ -51,4 +51,5 @@ Sovellus päivittyy automaattisesti, kun muutat tiedostoja GitHubissa. Jos sitä
 
 - Excel: `pip install openpyxl` → `python tools/build_xlsx.py` (luo / builds `hakemukset.xlsx` + `job_applications.xlsx`)
 - PDF: muokkaa / edit `tools/tracker_fi.html` ja / and `tools/tracker_en.html` → `pip install playwright && playwright install chromium` → `python tools/build_pdf.py`
+- Harvard-esimerkit / Harvard examples: `python tools/build_harvard.py` (luo / builds `assets/harvard_fi.png` + `assets/harvard_en.png`)
 - Esikatselukuvat / previews: `assets/preview_fi_1.png`, `preview_fi_2.png`, `preview_en_1.png`, `preview_en_2.png` (sivut 1–2 PDF:stä / pages 1–2 of each PDF)

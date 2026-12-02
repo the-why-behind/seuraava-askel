@@ -39,7 +39,9 @@ th{font:700 8.5pt Montserrat,sans-serif;text-align:left;color:#fff;background:#2
 th:first-child{border-radius:2mm 0 0 0}th:last-child{border-radius:0 2mm 0 0}
 td{border-bottom:.8pt solid #dcd8f3;border-right:.8pt solid #eeecfb;height:12.5mm;padding:1.5mm 2mm;font-size:8.5pt;color:#9ea3c8;vertical-align:top}
 td:last-child{border-right:0}
-.week td{height:21mm}
+table.week{table-layout:fixed}
+.week td{height:23mm}
+.week td.ln{background-image:linear-gradient(#e6e3f8 1px,transparent 1px);background-size:100% 6.8mm;background-position:0 7.5mm;background-repeat:repeat-y}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:7mm}
 .box{border:1.2pt solid #dcd8f3;border-radius:3mm;padding:4mm 5mm}
 .box h3{font-size:11.5pt;font-weight:800;margin-bottom:2mm}
@@ -92,8 +94,8 @@ td:last-child{border-right:0}
   <h2>Week by week</h2>
   <p class="hint">Set goals for things you control: applications, messages to contacts, preparation.</p>
   <table class="week">
-    <thead><tr><th style="width:26mm">Week</th><th style="width:22mm">Goal</th><th style="width:22mm">Done</th><th>What went well</th><th>What I'm proud of</th></tr></thead>
-    <tbody><tr><td>Week ___</td><td></td><td></td><td></td><td></td></tr><tr><td>Week ___</td><td></td><td></td><td></td><td></td></tr><tr><td>Week ___</td><td></td><td></td><td></td><td></td></tr><tr><td>Week ___</td><td></td><td></td><td></td><td></td></tr></tbody>
+    <thead><tr><th style="width:9%">Week</th><th style="width:22%">Goal</th><th style="width:15%">Done</th><th style="width:27%">What went well</th><th>What I'm proud of</th></tr></thead>
+    <tbody><tr><td>Week ___</td><td class="ln"></td><td class="ln"></td><td class="ln"></td><td class="ln"></td></tr><tr><td>Week ___</td><td class="ln"></td><td class="ln"></td><td class="ln"></td><td class="ln"></td></tr><tr><td>Week ___</td><td class="ln"></td><td class="ln"></td><td class="ln"></td><td class="ln"></td></tr><tr><td>Week ___</td><td class="ln"></td><td class="ln"></td><td class="ln"></td><td class="ln"></td></tr></tbody>
   </table>
   <div class="quote"><b>A small step today</b> beats a perfect plan for tomorrow.</div>
 </div>
@@ -103,10 +105,10 @@ td:last-child{border-right:0}
   <h2>My applications</h2>
   <p class="hint">Where and when you applied, and what stage each application is at. Print as many pages as you need.</p>
   <table>
-    <thead><tr><th style="width:9mm">No.</th><th style="width:34mm">Company</th><th style="width:34mm">Role</th><th style="width:20mm">Date</th><th style="width:32mm">Stage</th><th style="width:22mm">Next step</th><th>Notes</th></tr></thead>
+    <thead><tr><th style="width:8mm">No.</th><th style="width:30mm">Company</th><th style="width:30mm">Role</th><th style="width:20mm">Date</th><th style="width:30mm">Stage</th><th style="width:22mm">Next step</th><th>Notes</th></tr></thead>
     <tbody id="apps"></tbody>
   </table>
-  <p class="legend">Stages: <span><i class="chk"></i>Applied</span><span><i class="chk"></i>Response</span><span><i class="chk"></i>Interview</span><span><i class="chk"></i>Offer</span><span><i class="chk"></i>Rejected</span></p>
+  <p class="legend">Stages: <span><i class="chk"></i>Application sent</span><span><i class="chk"></i>Contacted</span><span><i class="chk"></i>Interview</span><span><i class="chk"></i>Job offer</span><span><i class="chk"></i>Rejected</span></p>
   <div class="quote"><b>No reply in 7–10 days?</b> Send a short follow-up. It's completely normal and often helps.</div>
 </div>
 

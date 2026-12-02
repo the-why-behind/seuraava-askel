@@ -37,14 +37,16 @@ Odota vastauksiani ennen kuin jatkat."""),
      """Kirjoita nyt ansioluetteloni uudelleen Harvard-mallin mukaan. Käytä alkuperäistä ansioluetteloani ja vastauksiani.
 
 Rakenne:
-- Ylimpänä nimi ja sen alla yhdellä rivillä yhteystiedot: paikkakunta, puhelin, sähköposti ja LinkedIn.
-- Osiot tässä järjestyksessä: Koulutus, Työkokemus, Luottamustehtävät ja harrastuneisuus (jos niitä on) sekä Taidot ja kiinnostuksen kohteet. Jos minulla on yli kolmen vuoden työkokemus, Työkokemus tulee ensimmäiseksi.
-- Jokaisesta tehtävästä organisaatio ja paikkakunta, seuraavalla rivillä tehtävänimike ja ajankohta ja niiden alla 2–5 kohtaa.
+- Ylimpänä nimi keskitettynä ja sen alla yhteystiedot: puhelin, sähköposti, paikkakunta ja LinkedIn.
+- Osiot tässä järjestyksessä: Profiili (2–3 virkettä), Työkokemus, Koulutus, Vapaaehtoistoiminta tai luottamustehtävät (jos niitä on) sekä Taidot ja kielet.
+- Osioiden otsikot isoin kirjaimin ja niiden alla vaakaviiva.
+- Jokaisesta tehtävästä ensimmäisellä rivillä organisaatio lihavoituna ja paikkakunta, seuraavalla rivillä tehtävänimike kursiivilla ja ajankohta oikeassa reunassa. Niiden alla 2–5 kohtaa.
+- Koulutuksesta oppilaitos, paikkakunta, tutkinto ja ajankohta samalla tavalla.
 
 Sisältö:
 - Aloita jokainen kohta vahvalla verbillä, esimerkiksi johdin, kehitin tai kasvatin.
 - Käytä XYZ-kaavaa aina, kun tiedot riittävät.
-- Uusin tehtävä ensin. Kaiken on mahduttava yhdelle sivulle.
+- Uusin tehtävä ensin jokaisessa osiossa. Kaiken on mahduttava yhdelle sivulle.
 - Älä lisää kuvaa, ikää tai siviilisäätyä.
 - Älä keksi mitään. Jos jostakin kohdasta puuttuu luku, muotoile se ilman lukua.
 
@@ -59,7 +61,7 @@ REFINE_EXAMPLES = [
     "Tiivistä ansioluettelo yhdelle sivulle.",
     "Nosta paremmin esiin kokemukseni johtamisesta ja projektinhallinnasta.",
     "Muokkaa ansioluettelo sopimaan tähän työpaikkailmoitukseen: [liitä ilmoitus tähän]",
-    "Lisää alkuun lyhyt, 3–4 rivin profiiliteksti.",
+    "Tiivistä profiiliteksti kahteen virkkeeseen.",
     "Käännä ansioluettelo englanniksi.",
     "Tee sanamuodoista napakampia ja karsi toistot.",
     "Tarkista kielioppi ja yhtenäistä päivämäärien muoto.",
@@ -144,24 +146,125 @@ Työpaikkailmoitus:
      """Ehdota vielä viisi hyvää kysymystä, jotka voin itse esittää haastattelussa. Kirjoita lisäksi lyhyt kiitosviesti, jonka voin lähettää haastattelijalle haastattelun jälkeen."""),
 ]
 
-# ================================================================ TUKI
+# ================================================================ TUKI JA NEUVOT
 
-SUPPORT_INTRO = "Valitse tilanne, joka kuvaa oloasi parhaiten, ja kopioi kehote tekoälykeskusteluun. Voit kertoa siellä omin sanoin lisää."
+SUPPORT_INTRO = "Valitse tilanne, joka kuvaa oloasi tai kysymystäsi parhaiten, ja kopioi kehote tekoälykeskusteluun. Voit kertoa siellä omin sanoin lisää."
 
-_SUPPORT_BASE = """Olet lämmin, rauhallinen ja rehellinen urakoutsi. Etsin töitä, ja {tilanne}.
+_FEEL = """Olet lämmin, rauhallinen ja rehellinen urakoutsi. Etsin töitä, ja {tilanne}.
 
-Vastaa minulle suomeksi ja sinutellen, noin 100–170 sanaa. Tunnista tunteeni dramatisoimatta ja ilman kliseitä. Jos kerron, mitä olen jo saanut aikaan, nosta se esiin. Ehdota lopuksi 1–3 pientä askelta, jotka jaksan tehdä tänään.
+Vastaa minulle suomeksi ja sinutellen, noin 100–170 sanaa. Tunnista tunteeni dramatisoimatta ja ilman kliseitä. Jos kerron, mitä olen jo saanut aikaan, nosta se esiin. Ehdota lopuksi 1–3 pientä askelta, jotka jaksan tehdä tänään. Jos vaikuttaa siltä, että voin todella huonosti, kehota minua lempeästi puhumaan läheiselle tai hakemaan ammattiapua.
 
 Kerron vielä omin sanoin:
 [Kirjoita tähän, jos haluat. Voit kertoa esimerkiksi, montako hakemusta olet lähettänyt.]"""
 
-SUPPORT_PROMPTS = [
-    ("Sain kielteisen vastauksen", _SUPPORT_BASE.format(tilanne="sain juuri kielteisen vastauksen hakemukseeni. Se harmittaa ja saa epäilemään itseäni")),
-    ("Ei voimia eikä motivaatiota", _SUPPORT_BASE.format(tilanne="minulla ei juuri nyt ole voimia eikä motivaatiota jatkaa")),
-    ("Työhaastattelu jännittää", _SUPPORT_BASE.format(tilanne="minulla on pian työhaastattelu, joka jännittää kovasti")),
-    ("Kukaan ei vastaa", _SUPPORT_BASE.format(tilanne="olen lähettänyt hakemuksia, mutta kukaan ei vastaa")),
-    ("Haluan vain jutella", _SUPPORT_BASE.format(tilanne="haluaisin vain jutella siitä, miltä työnhaku nyt tuntuu")),
+SUPPORT_GROUPS = [
+    ("🫶 Tunteet ja jaksaminen",
+     "Jos olo on todella raskas, puhu läheiselle tai hae ammattiapua. Et ole yksin.",
+     [
+         ("Stressaan todella paljon", _FEEL.format(tilanne="työnhaku stressaa minua todella paljon ja olo on jatkuvasti kireä")),
+         ("Sain kielteisen vastauksen", _FEEL.format(tilanne="sain juuri kielteisen vastauksen hakemukseeni. Se harmittaa ja saa epäilemään itseäni")),
+         ("Ei voimia eikä motivaatiota", _FEEL.format(tilanne="minulla ei juuri nyt ole voimia eikä motivaatiota jatkaa")),
+         ("Epäilen itseäni", _FEEL.format(tilanne="olen alkanut epäillä itseäni, ja tuntuu, etten ole tarpeeksi hyvä mihinkään tehtävään")),
+         ("Työhaastattelu jännittää", _FEEL.format(tilanne="minulla on pian työhaastattelu, joka jännittää kovasti. Kerro myös pari käytännön keinoa, joilla jännitystä voi hallita")),
+     ]),
+    ("🧭 Käytännön neuvot", "", [
+        ("Miten erotun muista hakijoista?", """Olet kokenut urakonsultti ja rekrytoija. Haluan parantaa mahdollisuuksiani tulla huomatuksi työnhaussa.
+
+Kerro konkreettisesti, miten voin erottua muista hakijoista:
+- ansioluettelossa ja työhakemuksessa
+- LinkedInissä
+- verkostoitumalla ja ottamalla yhteyttä suoraan yrityksiin
+- työhaastattelussa.
+
+Anna jokaiseen kohtaan 2–3 käytännön vinkkiä. Ehdota lopuksi kolme asiaa, joista minun kannattaa aloittaa tällä viikolla. Vastaa suomeksi ja sinutellen.
+
+Taustatietoa minusta:
+[Kerro alastasi, kokemuksestasi ja siitä, millaista työtä haet]"""),
+        ("Kukaan ei vastaa. Mitä teen?", """Olet kokenut urakonsultti. Olen lähettänyt hakemuksia, mutta vastauksia ei kuulu.
+
+1. Kerro, kuinka kauan vastausta on tavallista odottaa ja milloin kannattaa ottaa itse yhteyttä.
+2. Kirjoita lyhyt ja kohtelias muistutusviesti, jonka voin lähettää rekrytoijalle sähköpostilla tai LinkedInissä.
+3. Ehdota, mitä voin tehdä odottaessani, jotta haku etenee.
+
+Vastaa suomeksi ja sinutellen.
+
+Tilanteeni:
+[Mihin tehtävään hait, milloin lähetit hakemuksen ja kenelle voit kirjoittaa]"""),
+        ("Olen hakenut pitkään ilman tuloksia", """Olet kokenut urakonsultti. Olen hakenut töitä pitkään, mutta en ole päässyt eteenpäin. Auta minua selvittämään, mikä voisi mennä pieleen.
+
+Kysy minulta ensin 5–6 kysymystä: montako hakemusta olen lähettänyt, millaisiin tehtäviin, saanko kutsuja haastatteluun ja missä vaiheessa haku yleensä katkeaa. Odota vastauksiani.
+
+Kerro sen jälkeen, mitkä ovat todennäköisimmät syyt ja mitä kannattaa muuttaa. Tee minulle selkeä suunnitelma kahdeksi seuraavaksi viikoksi. Vastaa suomeksi ja sinutellen."""),
+        ("Miten hyödynnän verkostoani?", """Olet kokenut urakonsultti. Haluan hyödyntää verkostoani työnhaussa, mutta en tiedä, mistä aloittaa.
+
+1. Auta minua kartoittamaan, keitä verkostooni kuuluu: entiset kollegat, opiskelukaverit, ystävät, harrastuspiirit ja muut.
+2. Kerro, miten heitä kannattaa lähestyä niin, ettei pyyntö tunnu tungettelevalta.
+3. Kirjoita kaksi lyhyttä viestipohjaa: tutulle ihmiselle ja vähemmän tutulle kontaktille.
+
+Vastaa suomeksi ja sinutellen.
+
+Ala tai tehtävä, jota haen:
+[Kirjoita tähän]"""),
+        ("Miten järjestän työnhaun arjen?", """Olet urakoutsi. Etsin töitä ja haluan arkeen rytmin, joka pitää haun käynnissä mutta ei uuvuta.
+
+Tee minulle viikkosuunnitelma, jossa on aikaa hakemuksille, verkostoitumiselle, osaamisen kehittämiselle ja levolle. Pidä suunnitelma realistisena ja kerro, miten pysyn motivoituneena. Vastaa suomeksi ja sinutellen.
+
+Tilanteeni:
+[Kerro esimerkiksi, montako tuntia päivässä voit käyttää työnhakuun ja mitä muuta arkeesi kuuluu]"""),
+        ("Ansioluettelossani on aukko", """Olet kokenut urakonsultti. Ansioluettelossani on aukko, enkä tiedä, miten kertoa siitä.
+
+1. Kerro, miten aukon voi esittää ansioluettelossa rehellisesti ja myönteisesti.
+2. Kirjoita lyhyt ja luonteva vastaus, jonka voin antaa, jos asiasta kysytään haastattelussa.
+3. Kerro, millaisia taitoja tai kokemuksia tuolta ajalta voi nostaa esiin.
+
+Vastaa suomeksi ja sinutellen.
+
+Aukon syy ja kesto:
+[Esimerkiksi vanhempainvapaa, sairausloma, opiskelu, muutto toiseen maahan tai työttömyys]"""),
+        ("Haluan vaihtaa alaa", """Olet kokenut urakonsultti. Haluan vaihtaa alaa ja tarvitsen suunnitelman.
+
+1. Kysy ensin nykyisestä osaamisestani, kokemuksestani ja siitä, mikä uudessa alassa kiinnostaa minua. Odota vastauksiani.
+2. Kerro sitten, mitkä taitoni ovat hyödyksi uudella alalla ja mitä minun kannattaa vielä opetella.
+3. Tee 3–6 kuukauden suunnitelma, jolla pääsen alkuun.
+
+Vastaa suomeksi ja sinutellen.
+
+Nykyinen alani ja ala, jolle haluan siirtyä:
+[Kirjoita tähän]"""),
+        ("Miten neuvottelen palkasta?", """Olet kokenut urakonsultti. Tarvitsen apua palkkaneuvotteluun.
+
+1. Kerro, miten selvitän tehtävän realistisen palkkatason ja mistä tietoa kannattaa etsiä.
+2. Neuvo, miten vastaan, kun palkkatoivetta kysytään hakemuksessa tai haastattelussa.
+3. Kirjoita esimerkkivastaus, jolla perustelen palkkatoiveeni.
+4. Kerro, mistä muusta palkan lisäksi voi neuvotella.
+
+Vastaa suomeksi ja sinutellen.
+
+Tehtävä, paikkakunta ja kokemukseni:
+[Kirjoita tähän]"""),
+        ("Mietin, otanko tarjouksen vastaan", """Olet kokenut urakonsultti. Sain työtarjouksen ja mietin, otanko sen vastaan. Auta minua tekemään päätös rauhassa.
+
+1. Kysy minulta ensin, mikä minulle on työssä tärkeintä. Odota vastaustani.
+2. Auta sitten vertaamaan tarjousta, tai tarjouksia, näihin minulle tärkeisiin asioihin.
+3. Kerro, mitä työnantajalta kannattaa vielä kysyä ennen päätöstä.
+
+Vastaa suomeksi ja sinutellen.
+
+Tarjouksen tiedot:
+[Tehtävä, palkka, työsuhde, työn muoto ja muut tärkeät asiat. Jos tarjouksia on kaksi, kerro molemmista.]"""),
+    ]),
 ]
+
+# ================================================================ HARVARD-MALLI
+
+HARVARD_POINTS = """
+- **Yksi sivu.** Rekrytoija silmäilee ansioluettelon ensin nopeasti, ja olennainen löytyy heti.
+- **Tulokset näkyvät.** Jokainen kohta kertoo, mitä sait aikaan, eikä vain sitä, mitä tehtäviisi kuului.
+- **Rekrytointijärjestelmät lukevat sen.** Yksinkertainen rakenne ilman taulukoita ja palstoja menee ATS-järjestelmistä läpi.
+- **Tuttu ja asiallinen.** Malli tunnetaan laajasti, ja se sopii sekä suomalaisille että kansainvälisille työnantajille.
+"""
+HARVARD_INTRO = "Harvard-malli on selkeä ja yksinkertainen ansioluettelopohja, jota Harvardin yliopiston urapalvelut suosittelevat. Se toimii lähes millä tahansa alalla."
+HARVARD_CAPTION = "Esimerkki Harvard-mallin ansioluettelosta. Henkilö ja tiedot ovat keksittyjä."
 
 # ================================================================ TEORIA
 
@@ -182,9 +285,9 @@ Arvio on parempi kuin ei lukua lainkaan, kunhan se on rehellinen. Haastattelussa
     ("Harvard-mallin ansioluettelo", """
 Harvard-malli on selkeä yhden sivun ansioluettelopohja, jota Harvardin yliopiston urapalvelut suosittelevat opiskelijoille ja vastavalmistuneille. Sitä arvostetaan, koska rekrytoija löytää siitä olennaisen muutamassa sekunnissa.
 
-- **Yläosa:** nimi keskellä ja sen alla yhdellä rivillä yhteystiedot: paikkakunta, puhelin, sähköposti ja LinkedIn.
-- **Osiot:** Koulutus, Työkokemus, Luottamustehtävät ja harrastuneisuus sekä Taidot ja kiinnostuksen kohteet. Jos työkokemusta on paljon, se tulee ensimmäiseksi.
-- **Jokainen tehtävä:** organisaatio ja paikkakunta samalla rivillä, tehtävänimike ja ajankohta seuraavalla ja niiden alla 2–5 kohtaa.
+- **Yläosa:** nimi keskellä ja sen alla yhteystiedot: puhelin, sähköposti, paikkakunta ja LinkedIn.
+- **Osiot:** Profiili, Työkokemus, Koulutus, Vapaaehtoistoiminta tai luottamustehtävät sekä Taidot ja kielet. Otsikot isoin kirjaimin ja niiden alla vaakaviiva.
+- **Jokainen tehtävä:** organisaatio lihavoituna ja paikkakunta samalla rivillä, tehtävänimike kursiivilla ja ajankohta seuraavalla rivillä ja niiden alla 2–5 kohtaa.
 - **Kohdat** alkavat verbillä, esimerkiksi *johdin* tai *kehitin*. Aiemmista työpaikoista kirjoitetaan menneessä aikamuodossa.
 - **Ulkoasu:** yksi fontti kokoa 10–12 pt, ei taulukoita, kuvakkeita eikä palstoja. Uusin tieto ensin.
 - **Pois jätetään** kuva, ikä ja siviilisääty. Käytäntö on yhdysvaltalainen. Suomessa kuva on ansioluettelossa melko yleinen, mutta se ei ole pakollinen.

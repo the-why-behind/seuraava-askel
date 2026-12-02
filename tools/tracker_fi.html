@@ -39,7 +39,9 @@ th{font:700 8.5pt Montserrat,sans-serif;text-align:left;color:#fff;background:#2
 th:first-child{border-radius:2mm 0 0 0}th:last-child{border-radius:0 2mm 0 0}
 td{border-bottom:.8pt solid #dcd8f3;border-right:.8pt solid #eeecfb;height:12.5mm;padding:1.5mm 2mm;font-size:8.5pt;color:#9ea3c8;vertical-align:top}
 td:last-child{border-right:0}
-.week td{height:21mm}
+table.week{table-layout:fixed}
+.week td{height:23mm}
+.week td.ln{background-image:linear-gradient(#e6e3f8 1px,transparent 1px);background-size:100% 6.8mm;background-position:0 7.5mm;background-repeat:repeat-y}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:7mm}
 .box{border:1.2pt solid #dcd8f3;border-radius:3mm;padding:4mm 5mm}
 .box h3{font-size:11.5pt;font-weight:800;margin-bottom:2mm}
@@ -92,8 +94,8 @@ td:last-child{border-right:0}
   <h2>Viikko kerrallaan</h2>
   <p class="hint">Aseta tavoitteita asioille, joihin voit itse vaikuttaa, kuten hakemuksille, yhteydenotoille ja valmistautumiselle.</p>
   <table class="week">
-    <thead><tr><th style="width:26mm">Viikko</th><th style="width:22mm">Tavoite</th><th style="width:22mm">Tehty</th><th>Mikä onnistui</th><th>Mistä olen ylpeä</th></tr></thead>
-    <tbody><tr><td>vko ___</td><td></td><td></td><td></td><td></td></tr><tr><td>vko ___</td><td></td><td></td><td></td><td></td></tr><tr><td>vko ___</td><td></td><td></td><td></td><td></td></tr><tr><td>vko ___</td><td></td><td></td><td></td><td></td></tr></tbody>
+    <thead><tr><th style="width:9%">Viikko</th><th style="width:22%">Tavoite</th><th style="width:15%">Tehty</th><th style="width:27%">Mikä onnistui</th><th>Mistä olen ylpeä</th></tr></thead>
+    <tbody><tr><td>vko ___</td><td class="ln"></td><td class="ln"></td><td class="ln"></td><td class="ln"></td></tr><tr><td>vko ___</td><td class="ln"></td><td class="ln"></td><td class="ln"></td><td class="ln"></td></tr><tr><td>vko ___</td><td class="ln"></td><td class="ln"></td><td class="ln"></td><td class="ln"></td></tr><tr><td>vko ___</td><td class="ln"></td><td class="ln"></td><td class="ln"></td><td class="ln"></td></tr></tbody>
   </table>
   <div class="quote"><b>Pieni askel tänään</b> on parempi kuin täydellinen suunnitelma huomenna.</div>
 </div>
@@ -103,10 +105,10 @@ td:last-child{border-right:0}
   <h2>Hakemukseni</h2>
   <p class="hint">Kirjaa, mihin ja milloin hait ja missä vaiheessa haku on. Tulosta sivuja niin monta kuin tarvitset.</p>
   <table>
-    <thead><tr><th style="width:9mm">Nro</th><th style="width:34mm">Yritys</th><th style="width:34mm">Tehtävä</th><th style="width:20mm">Päivämäärä</th><th style="width:32mm">Vaihe</th><th style="width:22mm">Seuraava askel</th><th>Muistiinpanot</th></tr></thead>
+    <thead><tr><th style="width:8mm">Nro</th><th style="width:30mm">Yritys</th><th style="width:30mm">Tehtävä</th><th style="width:20mm">Päivämäärä</th><th style="width:30mm">Vaihe</th><th style="width:22mm">Seuraava askel</th><th>Muistiinpanot</th></tr></thead>
     <tbody id="apps"></tbody>
   </table>
-  <p class="legend">Vaiheet: <span><i class="chk"></i>Haettu</span><span><i class="chk"></i>Yhteydenotto</span><span><i class="chk"></i>Haastattelu</span><span><i class="chk"></i>Työtarjous</span><span><i class="chk"></i>Kielteinen</span></p>
+  <p class="legend">Vaiheet: <span><i class="chk"></i>Hakemus lähetetty</span><span><i class="chk"></i>Yhteydenotto</span><span><i class="chk"></i>Haastattelu</span><span><i class="chk"></i>Työtarjous</span><span><i class="chk"></i>Kielteinen vastaus</span></p>
   <div class="quote"><b>Ei vastausta 7–10 päivään?</b> Lähetä lyhyt muistutusviesti. Se on täysin tavallista ja auttaa usein.</div>
 </div>
 

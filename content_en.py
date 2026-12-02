@@ -37,14 +37,16 @@ Wait for my answers before you continue."""),
      """Now rewrite my CV in the Harvard format, using my original CV and my answers.
 
 Structure:
-- My name at the top, with contact details on one line below it: city, phone, email and LinkedIn.
-- Sections in this order: Education, Experience, Leadership & Activities (if any) and Skills & Interests. If I have more than three years of work experience, put Experience first.
-- For each role: organisation and location, then job title and dates on the next line, followed by 2–5 bullet points.
+- My name centred at the top, with contact details below it: phone, email, city and LinkedIn.
+- Sections in this order: Profile (2–3 sentences), Experience, Education, Volunteering or Leadership (if any) and Skills & Languages.
+- Section headings in capital letters with a horizontal line underneath.
+- For each role: the organisation in bold and the location on the first line, then the job title in italics with the dates on the right. Below them, 2–5 bullet points.
+- For education: the institution, location, degree and dates in the same way.
 
 Content:
 - Start every bullet with a strong action verb, such as led, developed or increased.
 - Use the XYZ formula whenever the information allows.
-- Most recent role first. Everything must fit on one page.
+- Most recent first in every section. Everything must fit on one page.
 - No photo, age or marital status.
 - Don't invent anything. If a number is missing, phrase the bullet without it.
 
@@ -59,7 +61,7 @@ REFINE_EXAMPLES = [
     "Condense the CV to one page.",
     "Highlight my leadership and project management experience more.",
     "Tailor the CV to this job ad: [paste the ad here]",
-    "Add a short, 3–4 line profile summary at the top.",
+    "Shorten the profile summary to two sentences.",
     "Translate the CV into Finnish.",
     "Make the wording sharper and cut any repetition.",
     "Check the grammar and make the date formats consistent.",
@@ -144,24 +146,113 @@ Job ad:
      """Now suggest five good questions I can ask in the interview. Also write a short thank-you note I can send to the interviewer afterwards."""),
 ]
 
-# ================================================================ SUPPORT
+# ================================================================ SUPPORT AND ADVICE
 
-SUPPORT_INTRO = "Pick the situation that best describes how you feel and copy the prompt into an AI chat. You can add more in your own words there."
+SUPPORT_INTRO = "Pick the situation or question that fits you best and copy the prompt into an AI chat. You can add more in your own words there."
 
-_SUPPORT_BASE = """You are a warm, calm and honest career coach. I'm looking for a job, and {situation}.
+_FEEL = """You are a warm, calm and honest career coach. I'm looking for a job, and {situation}.
 
-Reply to me in English, about 100–170 words. Acknowledge my feelings without drama or clichés. If I tell you what I've already achieved, point it out. Finally, suggest 1–3 small steps I can manage today.
+Reply to me in English, about 100–170 words. Acknowledge my feelings without drama or clichés. If I tell you what I've already achieved, point it out. Finally, suggest 1–3 small steps I can manage today. If it seems that I'm really struggling, gently encourage me to talk to someone close to me or seek professional help.
 
 In my own words:
 [Write here if you like. For example, how many applications you've sent.]"""
 
-SUPPORT_PROMPTS = [
-    ("I got a rejection", _SUPPORT_BASE.format(situation="I just got a rejection. It hurts and makes me doubt myself")),
-    ("No energy or motivation", _SUPPORT_BASE.format(situation="right now I have no energy or motivation to keep going")),
-    ("Nervous about an interview", _SUPPORT_BASE.format(situation="I have a job interview coming up and I'm really nervous")),
-    ("Nobody replies", _SUPPORT_BASE.format(situation="I've been sending applications, but nobody replies")),
-    ("I just want to talk", _SUPPORT_BASE.format(situation="I'd just like to talk about how the job search feels right now")),
+SUPPORT_GROUPS = [
+    ("🫶 Feelings and wellbeing",
+     "If things feel really heavy, talk to someone close to you or seek professional help. You're not alone.",
+     [
+         ("I'm really stressed", _FEEL.format(situation="the job search is stressing me out a lot and I feel tense all the time")),
+         ("I got a rejection", _FEEL.format(situation="I just got a rejection. It hurts and makes me doubt myself")),
+         ("No energy or motivation", _FEEL.format(situation="right now I have no energy or motivation to keep going")),
+         ("I doubt myself", _FEEL.format(situation="I've started doubting myself, and it feels like I'm not good enough for any job")),
+         ("Nervous about an interview", _FEEL.format(situation="I have a job interview coming up and I'm really nervous. Please also share a couple of practical ways to manage the nerves")),
+     ]),
+    ("🧭 Practical advice", "", [
+        ("How do I stand out from other applicants?", """You are an experienced career consultant and recruiter. I want to improve my chances of getting noticed in my job search.
+
+Tell me concretely how I can stand out from other applicants:
+- in my CV and cover letter
+- on LinkedIn
+- by networking and contacting companies directly
+- in job interviews.
+
+Give 2–3 practical tips for each point. Finally, suggest three things I should start with this week.
+
+Some background about me:
+[Tell the AI about your field, your experience and what kind of job you're looking for]"""),
+        ("Nobody replies. What should I do?", """You are an experienced career consultant. I've been sending applications, but I'm not hearing back.
+
+1. Tell me how long it's normal to wait for a reply and when I should get in touch myself.
+2. Write a short, polite follow-up message I can send to the recruiter by email or on LinkedIn.
+3. Suggest what I can do while I wait to keep my search moving.
+
+My situation:
+[Which role you applied for, when you sent the application and who you could write to]"""),
+        ("I've been searching for a long time without results", """You are an experienced career consultant. I've been looking for work for a long time without getting anywhere. Help me work out what might be going wrong.
+
+First, ask me 5–6 questions: how many applications I've sent, for what kinds of roles, whether I'm getting interview invitations and at what stage things usually stall. Wait for my answers.
+
+Then tell me the most likely reasons and what to change. Make me a clear plan for the next two weeks."""),
+        ("How do I use my network?", """You are an experienced career consultant. I want to use my network in my job search, but I don't know where to start.
+
+1. Help me map out who's in my network: former colleagues, classmates, friends, hobby groups and others.
+2. Tell me how to approach them so the request doesn't feel pushy.
+3. Write two short message templates: one for someone I know well and one for a looser contact.
+
+The field or role I'm looking for:
+[Write here]"""),
+        ("How do I organise my job search days?", """You are a career coach. I'm looking for work and want a routine that keeps my search going without burning me out.
+
+Make me a weekly plan with time for applications, networking, building my skills and rest. Keep it realistic and tell me how to stay motivated.
+
+My situation:
+[For example, how many hours a day you can spend on your job search and what else is in your week]"""),
+        ("There's a gap in my CV", """You are an experienced career consultant. There's a gap in my CV and I don't know how to explain it.
+
+1. Tell me how to present the gap in my CV honestly and positively.
+2. Write a short, natural answer I can give if I'm asked about it in an interview.
+3. Tell me what skills or experiences from that time I could highlight.
+
+Reason for the gap and how long it lasted:
+[For example parental leave, sick leave, studies, moving to another country or unemployment]"""),
+        ("I want to change careers", """You are an experienced career consultant. I want to change careers and need a plan.
+
+1. First, ask me about my current skills, my experience and what interests me about the new field. Wait for my answers.
+2. Then tell me which of my skills will be useful in the new field and what I should still learn.
+3. Make me a 3–6 month plan to get started.
+
+My current field and the field I want to move into:
+[Write here]"""),
+        ("How do I negotiate my salary?", """You are an experienced career consultant. I need help with salary negotiation.
+
+1. Tell me how to find out a realistic salary level for the role and where to look for information.
+2. Advise me on how to answer when I'm asked about salary expectations in an application or interview.
+3. Write an example answer that justifies my salary expectation.
+4. Tell me what else besides salary I can negotiate.
+
+The role, location and my experience:
+[Write here]"""),
+        ("Should I accept the offer?", """You are an experienced career consultant. I've received a job offer and I'm wondering whether to accept it. Help me make the decision calmly.
+
+1. First, ask me what matters most to me in a job. Wait for my answer.
+2. Then help me compare the offer, or offers, against what matters to me.
+3. Tell me what I should still ask the employer before deciding.
+
+Details of the offer:
+[Role, salary, contract type, work arrangement and anything else important. If you have two offers, describe both.]"""),
+    ]),
 ]
+
+# ================================================================ HARVARD FORMAT
+
+HARVARD_POINTS = """
+- **One page.** Recruiters skim a CV quickly at first, and the essentials are easy to find.
+- **Results stand out.** Every bullet shows what you achieved, not just what your duties were.
+- **Applicant tracking systems can read it.** A simple structure without tables or columns gets through ATS software.
+- **Familiar and professional.** The format is widely known and works for both Finnish and international employers.
+"""
+HARVARD_INTRO = "The Harvard format is a clean, simple CV template recommended by Harvard University's career services. It works in almost any field."
+HARVARD_CAPTION = "Example of a Harvard-format CV. The person and details are fictional."
 
 # ================================================================ KNOW-HOW
 
@@ -182,9 +273,9 @@ An estimate is better than no number at all, as long as it's honest. In an inter
     ("The Harvard CV format", """
 The Harvard format is a clean, one-page CV template recommended by Harvard's career services to students and recent graduates. It's popular because a recruiter can find the essentials in seconds.
 
-- **Top:** your name centred, with contact details on one line below: city, phone, email and LinkedIn.
-- **Sections:** Education, Experience, Leadership & Activities and Skills & Interests. With substantial work experience, Experience comes first.
-- **Each role:** organisation and location on one line, job title and dates on the next, followed by 2–5 bullet points.
+- **Top:** your name centred, with contact details below: phone, email, city and LinkedIn.
+- **Sections:** Profile, Experience, Education, Volunteering or Leadership and Skills & Languages. Headings in capital letters with a horizontal line underneath.
+- **Each role:** organisation in bold and location on one line, job title in italics and dates on the next, followed by 2–5 bullet points.
 - **Bullets** start with an action verb, such as *led* or *developed*. Past roles are written in the past tense.
 - **Layout:** one font at 10–12 pt, no tables, icons or columns. Most recent first.
 - **Leave out** your photo, age and marital status. This is US practice. In Finland a photo on a CV is fairly common, but it isn't required.
