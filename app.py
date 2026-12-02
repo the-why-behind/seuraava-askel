@@ -37,7 +37,7 @@ st.markdown(f"""
 .lead{{font-size:1.08rem;line-height:1.65;max-width:760px;color:#2a2d45}}
 .xyz{{border-top:1px solid #ecebf5;padding:12px 0 4px}}.xyz .who{{font-weight:700;color:#151834;margin-bottom:4px}}
 .info{{background:#f4f3ff;border-radius:14px;padding:18px 22px 8px;margin:0 0 8px}}.info p{{margin:0 0 10px;line-height:1.6}}.info b{{color:#2b44e0;margin-right:.4em}}
-.pfgrid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}.pfc{{border:1px solid rgba(49,51,63,.2);border-radius:14px;padding:20px 22px 8px}}.pfc p{{margin:0 0 12px;line-height:1.6}}.pfc .t{{font-weight:700;font-size:1.05rem}}.pfc .s{{color:#6b6e86;font-size:.92rem}}
+.pfgrid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}.pfc{{border:1px solid rgba(49,51,63,.2);border-radius:14px;padding:20px 22px 8px}}.pfc p{{margin:0 0 12px;line-height:1.6}}.pfc .t{{font-weight:700;font-size:1.05rem}}.pfc .s{{color:#6b6e86;font-size:.92rem}}.pfc a{{color:{BLUE};text-decoration:none;font-weight:600}}
 @media (max-width:640px){{.pfgrid{{grid-template-columns:1fr}}}}
 .pft{{width:100%;border-collapse:collapse;font-size:1rem}}.pft th{{text-align:left;background:{BLUE};color:#fff;padding:10px 14px}}.pft th:first-child{{border-radius:10px 0 0 0;width:30%}}.pft th:last-child{{border-radius:0 10px 0 0}}.pft td{{padding:12px 14px;border-bottom:1px solid #e6e4f5;vertical-align:top;line-height:1.55}}
 .stMarkdown li>strong:first-child,.stMarkdown p>strong:first-child{{margin-right:.3em}}.xyz p{{margin:0 0 6px;line-height:1.5}}.xyz .bad{{color:#6b6e86}}.xyz .good{{color:#151834;font-weight:500}}
@@ -142,7 +142,50 @@ st.markdown(f'<div class="hero"><h1>{T["title"]}</h1><h2>{T["tagline"]}</h2><div
 st.caption(nb(T["privacy"]))
 space(16)
 
-tab_cv, tab_vac, tab_li, tab_pf, tab_apps, tab_theory, tab_prog = st.tabs(T["tabs"])
+tab_jobs, tab_cv, tab_vac, tab_li, tab_pf, tab_apps, tab_theory, tab_prog = st.tabs(T["tabs"])
+
+# ------------------------------------------------------------------ MISTÄ TÖITÄ / WHERE TO FIND JOBS
+with tab_jobs:
+    tab_intro(T["jobs_header"], T["jobs_intro"])
+
+    h2(T["jobs_platforms_h"])
+    cards = ""
+    for title, site, what, tip in C.JOBS_PLATFORMS:
+        link = f'<a href="https://{site}" target="_blank">{site}</a>' if " " not in site else site
+        cards += f'<div class="pfc"><p class="t">{title}</p><p class="s">{link}</p><p>{nb(what)}</p><p class="s">💡 {nb(tip)}</p></div>'
+    st.markdown(f'<div class="pfgrid">{cards}</div>', unsafe_allow_html=True)
+    space(56)
+
+    h2(T["jobs_profiles_h"])
+    lead(C.JOBS_PROFILES_INTRO)
+    space(8)
+    (d_t, d_b), (t_t, t_b), (e_t, e_b) = C.JOBS_PROFILES
+    c1, c2 = st.columns(2, gap="medium")
+    with c1:
+        for t, b in ((d_t, d_b), (e_t, e_b)):
+            with st.container(border=True):
+                st.markdown(f"**{t}**")
+                st.markdown(nb(b))
+    with c2:
+        with st.container(border=True):
+            st.markdown(f"**{t_t}**")
+            st.markdown(nb(t_b))
+    space(56)
+
+    c1, c2 = st.columns(2, gap="large")
+    with c1:
+        h2(T["jobs_hidden_h"])
+        st.markdown(nb(C.JOBS_HIDDEN))
+    with c2:
+        h2(T["jobs_routine_h"])
+        st.markdown(nb(C.JOBS_ROUTINE))
+    space(56)
+
+    h2(T["jobs_ai_h"])
+    lead(T["jobs_ai_intro"])
+    space(8)
+    for step in C.JOBS_PROMPTS:
+        prompt_card(*step)
 
 # ------------------------------------------------------------------ ANSIOLUETTELO / CV
 with tab_cv:
