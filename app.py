@@ -27,17 +27,23 @@ st.markdown(f"""
 .hero p{{color:#e6e9ff;margin:0;font-size:1.05rem;max-width:64ch;line-height:1.6}}
 .note{{background:#fff1e3;border-left:4px solid #ff8a1f;border-radius:10px;padding:12px 16px;margin:0 0 8px;color:#151834}}
 .aicap{{color:#585c7e;font-size:.9rem;margin:8px 0 6px}}
-.ais{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}}
+.ais{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}}
 .ai{{border:1px solid #c9c2ff;border-radius:999px;padding:6px 14px;text-decoration:none!important;font-weight:600;font-size:.9rem;color:{BLUE}!important;background:#fff}}
 .ai:hover{{background:#f1efff}}
 .step{{color:{BLUE};font-weight:700;font-size:1.1rem;margin:0 0 4px}}
-.lead{{font-size:1.08rem;line-height:1.65;max-width:72ch;color:#2a2d45}}
+.lead{{font-size:1.08rem;line-height:1.65;max-width:none;color:#2a2d45}}
+.xyz{{border-top:1px solid #ecebf5;padding:12px 0 4px}}.xyz p{{margin:0 0 6px;line-height:1.5}}.xyz .bad{{color:#6b6e86}}.xyz .good{{color:#151834;font-weight:500}}
 .sp8{{height:8px}}.sp16{{height:16px}}.sp24{{height:24px}}.sp32{{height:32px}}.sp56{{height:56px}}
 /* välilehdet / tabs */
 .stTabs [data-baseweb="tab-highlight"],.stTabs [data-testid="stTabsHighlight"]{{background-color:{BLUE}!important}}
 .stTabs [role="tab"][aria-selected="true"],.stTabs [role="tab"][aria-selected="true"] *{{color:{BLUE}!important}}
 .stTabs [role="tab"]:hover,.stTabs [role="tab"]:hover *{{color:{BLUE}!important}}
 .stTabs [data-baseweb="tab-list"]{{gap:12px;flex-wrap:wrap}}
+/* punainen alleviivaus pois, sininen tilalle / replace the red underline with blue */
+.stTabs [role="tablist"]>div:not([role="tab"]):not(:has([role="tab"])){{display:none!important}}
+.stTabs [role="tablist"]{{border-bottom:2px solid #e8e8ee}}
+.stTabs [role="tab"]{{border-bottom:3px solid transparent!important;margin-bottom:-2px}}
+.stTabs [role="tab"][aria-selected="true"]{{border-bottom:3px solid {BLUE}!important}}
 /* kortit / cards */
 [data-testid="stVerticalBlockBorderWrapper"]{{border-radius:14px}}
 [data-testid="stExpander"] details{{border-radius:12px}}
@@ -91,6 +97,7 @@ def template(title: str, text: str, count: bool = False):
     with st.container(border=True):
         st.markdown(f"**{title}**" + (f" · {len(text)} {T['chars']}" if count else ""))
         st.code(text, language=None, wrap_lines=True)
+        space(8)
     space(8)
 
 
@@ -126,6 +133,19 @@ with tab_cv:
         with st.container(border=True):
             st.image(str(ASSETS / f"harvard_{L}.png"))
         st.caption(C.HARVARD_CAPTION)
+    space(56)
+
+    h2(C.XYZ_TITLE)
+    c1, c2 = st.columns([1, 1], gap="large")
+    with c1:
+        st.markdown(C.XYZ_BODY)
+    with c2:
+        with st.container(border=True):
+            st.markdown(f"**{C.XYZ_EXAMPLES_TITLE}**")
+            for before, after in C.XYZ_EXAMPLES:
+                st.markdown(f'<div class="xyz"><p class="bad">❌ {before}</p><p class="good">✅ {after}</p></div>',
+                            unsafe_allow_html=True)
+            space(8)
     space(56)
 
     h2(T["ai_h"])
@@ -207,6 +227,7 @@ with tab_apps:
             st.download_button(T["apps_btn"], (ASSETS / T["xlsx"]).read_bytes(), file_name=T["xlsx"],
                                type="primary", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
             st.caption(T["apps_info"])
+            space(8)
 
 # ------------------------------------------------------------------ TEORIA / KNOW-HOW
 with tab_theory:

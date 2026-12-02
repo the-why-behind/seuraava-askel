@@ -46,7 +46,7 @@ Rakenne:
 Sisältö:
 - Aloita jokainen kohta vahvalla verbillä, esimerkiksi johdin, kehitin tai kasvatin.
 - Käytä XYZ-kaavaa aina, kun tiedot riittävät.
-- Uusin tehtävä ensin jokaisessa osiossa. Kaiken on mahduttava yhdelle sivulle.
+- Uusin tehtävä ensin jokaisessa osiossa. Pituus enintään kaksi sivua, mieluiten yksi.
 - Älä lisää kuvaa, ikää tai siviilisäätyä.
 - Älä keksi mitään. Jos jostakin kohdasta puuttuu luku, muotoile se ilman lukua.
 
@@ -258,8 +258,8 @@ Tarjouksen tiedot:
 # ================================================================ HARVARD-MALLI
 
 HARVARD_POINTS = """
-- **Yksi sivu.** Rekrytoija silmäilee ansioluettelon ensin nopeasti, ja olennainen löytyy heti.
-- **Tulokset näkyvät.** Jokainen kohta kertoo, mitä sait aikaan, eikä vain sitä, mitä tehtäviisi kuului.
+- **Sopiva pituus.** Yksi tai kaksi sivua riittää. Rekrytoija silmäilee ansioluettelon ensin nopeasti, ja olennainen löytyy heti.
+- **Selkeä ja helppolukuinen.** Rakenne on yksinkertainen, ja jokainen kohta kertoo lyhyesti, mitä sait aikaan.
 - **Rekrytointijärjestelmät lukevat sen.** Yksinkertainen rakenne ilman taulukoita ja palstoja menee ATS-järjestelmistä läpi.
 - **Tuttu ja asiallinen.** Malli tunnetaan laajasti, ja se sopii sekä suomalaisille että kansainvälisille työnantajille.
 """
@@ -283,13 +283,13 @@ Kaavan teki tunnetuksi Googlen entinen henkilöstöjohtaja Laszlo Bock: **”Saa
 Arvio on parempi kuin ei lukua lainkaan, kunhan se on rehellinen. Haastattelussa sinua saatetaan pyytää kertomaan, mihin luku perustuu.
 """),
     ("Harvard-mallin ansioluettelo", """
-Harvard-malli on selkeä yhden sivun ansioluettelopohja, jota Harvardin yliopiston urapalvelut suosittelevat opiskelijoille ja vastavalmistuneille. Sitä arvostetaan, koska rekrytoija löytää siitä olennaisen muutamassa sekunnissa.
+Harvard-malli on selkeä ja tiivis ansioluettelopohja, jota Harvardin yliopiston urapalvelut suosittelevat opiskelijoille ja vastavalmistuneille. Sitä arvostetaan, koska rekrytoija löytää siitä olennaisen muutamassa sekunnissa.
 
 - **Yläosa:** nimi keskellä ja sen alla yhteystiedot: puhelin, sähköposti, paikkakunta ja LinkedIn.
 - **Osiot:** Profiili, Työkokemus, Koulutus, Vapaaehtoistoiminta tai luottamustehtävät sekä Taidot ja kielet. Otsikot isoin kirjaimin ja niiden alla vaakaviiva.
 - **Jokainen tehtävä:** organisaatio lihavoituna ja paikkakunta samalla rivillä, tehtävänimike kursiivilla ja ajankohta seuraavalla rivillä ja niiden alla 2–5 kohtaa.
 - **Kohdat** alkavat verbillä, esimerkiksi *johdin* tai *kehitin*. Aiemmista työpaikoista kirjoitetaan menneessä aikamuodossa.
-- **Ulkoasu:** yksi fontti kokoa 10–12 pt, ei taulukoita, kuvakkeita eikä palstoja. Uusin tieto ensin.
+- **Pituus ja ulkoasu:** yksi tai kaksi sivua, yksi fontti kokoa 10–12 pt, ei taulukoita, kuvakkeita eikä palstoja. Uusin tieto ensin.
 - **Pois jätetään** kuva, ikä ja siviilisääty. Käytäntö on yhdysvaltalainen. Suomessa kuva on ansioluettelossa melko yleinen, mutta se ei ole pakollinen.
 """),
     ("Vahvat verbit", """
@@ -604,4 +604,28 @@ Kiitos, että hyväksyit yhteyspyyntöni. [Yritys] kiinnostaa minua, ja erityise
 Ymmärrän hyvin, jos kalenterisi on täynnä.
 Ystävällisin terveisin
 [Nimi]"""),
+]
+
+# ================================================================ XYZ-KAAVA (Ansioluettelo-välilehti)
+
+XYZ_TITLE = "Mikä on XYZ-kaava?"
+XYZ_BODY = """
+XYZ-kaavan avulla kerrot saavutuksistasi niin, että rekrytoija näkee heti, mitä sait aikaan. Kaavan teki tunnetuksi Googlen entinen henkilöstöjohtaja Laszlo Bock.
+
+> **Saavutin [X], mitattuna [Y], tekemällä [Z]**
+
+- **X on tulos:** mitä sait aikaan.
+- **Y on mittari:** millä tuloksen voi todentaa, esimerkiksi prosenteilla, euroilla, ajalla tai määrällä.
+- **Z on keino:** mitä teit päästäksesi tulokseen.
+
+Tarkkaa lukua ei aina tarvita. Rehellinen arvio, kuten *noin 20 %*, on parempi kuin ei lukua lainkaan. Tekoäly auttaa sinua löytämään luvut alla olevassa vaiheessa 2.
+"""
+XYZ_EXAMPLES_TITLE = "Ennen ja jälkeen"
+XYZ_EXAMPLES = [
+    ("Vastasin asiakaspalvelusta.",
+     "Nostin asiakastyytyväisyyden 3,8:sta 4,5:een vuodessa uudistamalla vastauspohjat ja palautekyselyn."),
+    ("Tein somepostauksia.",
+     "Kasvatin Instagram-seuraajia 40 % puolessa vuodessa aloittamalla viikoittaiset sisältösarjat."),
+    ("Osallistuin tapahtumien järjestämiseen.",
+     "Järjestin kolme asiakastapahtumaa, joihin osallistui yhteensä 250 vierasta, ja alitin budjetin 10 prosentilla."),
 ]

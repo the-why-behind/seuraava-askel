@@ -46,7 +46,7 @@ Structure:
 Content:
 - Start every bullet with a strong action verb, such as led, developed or increased.
 - Use the XYZ formula whenever the information allows.
-- Most recent first in every section. Everything must fit on one page.
+- Most recent first in every section. Two pages at most, ideally one.
 - No photo, age or marital status.
 - Don't invent anything. If a number is missing, phrase the bullet without it.
 
@@ -246,8 +246,8 @@ Details of the offer:
 # ================================================================ HARVARD FORMAT
 
 HARVARD_POINTS = """
-- **One page.** Recruiters skim a CV quickly at first, and the essentials are easy to find.
-- **Results stand out.** Every bullet shows what you achieved, not just what your duties were.
+- **The right length.** One or two pages is enough. Recruiters skim a CV quickly at first, and the essentials are easy to find.
+- **Clear and easy to read.** The structure is simple, and every bullet briefly shows what you achieved.
 - **Applicant tracking systems can read it.** A simple structure without tables or columns gets through ATS software.
 - **Familiar and professional.** The format is widely known and works for both Finnish and international employers.
 """
@@ -271,13 +271,13 @@ The formula was popularised by Laszlo Bock, Google's former head of people opera
 An estimate is better than no number at all, as long as it's honest. In an interview you may be asked what the number is based on.
 """),
     ("The Harvard CV format", """
-The Harvard format is a clean, one-page CV template recommended by Harvard's career services to students and recent graduates. It's popular because a recruiter can find the essentials in seconds.
+The Harvard format is a clean, concise CV template recommended by Harvard's career services to students and recent graduates. It's popular because a recruiter can find the essentials in seconds.
 
 - **Top:** your name centred, with contact details below: phone, email, city and LinkedIn.
 - **Sections:** Profile, Experience, Education, Volunteering or Leadership and Skills & Languages. Headings in capital letters with a horizontal line underneath.
 - **Each role:** organisation in bold and location on one line, job title in italics and dates on the next, followed by 2–5 bullet points.
 - **Bullets** start with an action verb, such as *led* or *developed*. Past roles are written in the past tense.
-- **Layout:** one font at 10–12 pt, no tables, icons or columns. Most recent first.
+- **Length and layout:** one or two pages, one font at 10–12 pt, no tables, icons or columns. Most recent first.
 - **Leave out** your photo, age and marital status. This is US practice. In Finland a photo on a CV is fairly common, but it isn't required.
 """),
     ("Strong action verbs", """
@@ -590,4 +590,28 @@ Thanks for connecting! I'm very interested in [Company], especially your team's 
 I completely understand if your calendar is full.
 Best regards,
 [Your Name]"""),
+]
+
+# ================================================================ XYZ FORMULA (CV tab)
+
+XYZ_TITLE = "What is the XYZ formula?"
+XYZ_BODY = """
+The XYZ formula helps you describe your achievements so a recruiter can see right away what you accomplished. It was popularised by Laszlo Bock, Google's former head of people operations.
+
+> **Accomplished [X], as measured by [Y], by doing [Z]**
+
+- **X is the result:** what you achieved.
+- **Y is the measure:** how the result can be shown, for example in percentages, euros, time or volume.
+- **Z is the method:** what you did to get there.
+
+You don't always need an exact number. An honest estimate, such as *about 20%*, is better than no number at all. The AI helps you find the numbers in step 2 below.
+"""
+XYZ_EXAMPLES_TITLE = "Before and after"
+XYZ_EXAMPLES = [
+    ("Responsible for customer service.",
+     "Raised customer satisfaction from 3.8 to 4.5 in one year by redesigning reply templates and the feedback survey."),
+    ("Made social media posts.",
+     "Grew Instagram followers by 40% in six months by launching weekly content series."),
+    ("Took part in organising events.",
+     "Organised three client events with 250 guests in total and came in 10% under budget."),
 ]
