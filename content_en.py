@@ -23,7 +23,7 @@ Don't rewrite the CV yet. We'll get to that next.
 My CV:
 {CV}"""),
     ("Step 2. Follow-up questions",
-     "Paste this into the same chat. The AI asks about your achievements so they can be rewritten with the XYZ formula. Answer in your own words. Estimates are fine.",
+     "Paste this into the same chat. The AI asks about your achievements so they can be rewritten with the XYZ formula. The more detail you give, the stronger your CV becomes, and the AI doesn't have to make anything up. Answer in your own words. Estimates are fine.",
      """Next, ask me 5–8 questions that will help rewrite my achievements using the XYZ formula: "Accomplished [X], as measured by [Y], by doing [Z]".
 
 - Ask about concrete results and numbers: people, money, deadlines and percentages.
@@ -142,7 +142,7 @@ INTERVIEW_STEPS = [
 Job ad:
 {AD}"""),
     ("Step 2. Your own questions and a thank-you note",
-     "Paste this into the same chat after the practice.",
+     "Paste this into the same chat after the practice. Your own questions show the employer you're genuinely interested, and a thank-you note leaves a good final impression.",
      """Now suggest five good questions I can ask in the interview. Also write a short thank-you note I can send to the interviewer afterwards."""),
 ]
 
@@ -608,10 +608,35 @@ You don't always need an exact number. An honest estimate, such as *about 20%*, 
 """
 XYZ_EXAMPLES_TITLE = "Before and after"
 XYZ_EXAMPLES = [
-    ("Responsible for customer service.",
-     "Raised customer satisfaction from 3.8 to 4.5 in one year by redesigning reply templates and the feedback survey."),
-    ("Made social media posts.",
-     "Grew Instagram followers by 40% in six months by launching weekly content series."),
-    ("Took part in organising events.",
-     "Organised three client events with 250 guests in total and came in 10% under budget."),
+    ("🧑‍💼 Specialist", "Responsible for project management.",
+     "Rolled out a new ERP system at three sites two weeks early and 8% under budget by coordinating a 12-person project team."),
+    ("🛒 Cashier", "Served customers at the checkout.",
+     "Served about 300 customers per shift and kept my till accurate for two years without a single discrepancy."),
+    ("🎓 Recent graduate", "Wrote my thesis on customer satisfaction.",
+     "Ran a customer survey for a local café for my thesis, collected 120 responses and presented five improvement ideas to the owner, two of which were put into practice."),
 ]
+
+# ================================================================ APPLICATION & INTERVIEW: INTROS
+
+VAC_INFO = {
+    "kw": [
+        ("Why?", "Recruiters and applicant tracking systems look for the same words in your application as in the job ad. If they're missing, even a good application can go unnoticed."),
+        ("What we do", "The AI goes through the ad and picks out the key skills, tools and phrases."),
+        ("What you get", "A list of keywords and tips on where to add them in your CV."),
+    ],
+    "letter": [
+        ("Why?", "A good cover letter explains why you in particular are right for this particular role. Recruiters spot a generic letter immediately."),
+        ("What we do", "The AI first asks about your motivation and experience, then writes the letter based on your answers."),
+        ("Why questions first?", "The AI only knows what you tell it. Without your answers it writes a generic letter that could belong to anyone. When you first share your motivation, experience and concrete examples, the letter becomes personal and convincing. And the AI doesn't have to invent things you haven't done."),
+        ("What you get", "A ready cover letter tailored to this ad, which you can still edit."),
+    ],
+    "interview": [
+        ("Why?", "When you've practised your answers in advance, you feel less nervous and answer more clearly."),
+        ("What we do", "The AI asks likely interview questions one at a time and gives you feedback on your answers."),
+        ("Why one question at a time?", "In a real interview you don't see the questions in advance. You answer them one by one. Practising the same way gets you used to thinking quickly and structuring your answer clearly. You also get feedback on each answer right away and can improve the next one."),
+        ("What you get", "Practice, ready STAR stories, your own questions for the employer and a thank-you note."),
+    ],
+}
+
+SUPPORT_ASKS_FIRST = {"I've been searching for a long time without results", "I want to change careers", "Should I accept the offer?"}
+SUPPORT_ASKS_NOTE = "The AI first asks you a few questions so its advice fits your situation."

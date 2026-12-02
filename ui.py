@@ -12,7 +12,7 @@ UI = {
         "open": "Avaa",
         "copy_hint": "Kopioi kehote oikean yläkulman kuvakkeesta.",
         "copy_hint_msg": "Kopioi viesti oikean yläkulman kuvakkeesta ja täydennä hakasulkeissa olevat kohdat.",
-        "tabs": ["📄 Ansioluettelo", "🔎 Työpaikkailmoitus", "💼 LinkedIn ja verkostot", "📊 Hakemukset", "📚 Teoria", "⭐ Edistyminen"],
+        "tabs": ["📄 Ansioluettelo", "✉️ Hakemus ja haastattelu", "💼 LinkedIn ja verkostot", "📊 Hakemusten seuranta", "📚 Teoria", "⭐ Edistyminen"],
         # Ansioluettelo
         "cv_header": "Ansioluettelo kuntoon",
         "cv_lead": "Hyvä ansioluettelo on työnhaun tärkein työkalu. Tällä sivulla kerromme, miksi suosittelemme Harvard-mallia, ja autamme sinua kirjoittamaan ansioluettelosi uudelleen tekoälyn avulla.",
@@ -88,7 +88,7 @@ Voit tulostaa vihkon tai täyttää sitä tabletilla.
         "open": "Open",
         "copy_hint": "Copy the prompt with the icon in the top-right corner.",
         "copy_hint_msg": "Copy the message with the icon in the top-right corner and fill in the parts in square brackets.",
-        "tabs": ["📄 CV", "🔎 Job ad", "💼 LinkedIn & networking", "📊 Applications", "📚 Know-how", "⭐ Progress"],
+        "tabs": ["📄 CV", "✉️ Application & interview", "💼 LinkedIn & networking", "📊 Application tracker", "📚 Know-how", "⭐ Progress"],
         "cv_header": "Get your CV in shape",
         "cv_lead": "A good CV is your most important job search tool. On this page we explain why we recommend the Harvard format and help you rewrite your CV with AI.",
         "harvard_h": "Why the Harvard format?",

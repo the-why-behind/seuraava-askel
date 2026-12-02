@@ -23,8 +23,9 @@ st.markdown(f"""
 .block-container{{padding-top:4rem;padding-bottom:4rem;max-width:1100px}}
 .hero{{background:{BLUE};color:#fff;border-radius:18px;padding:32px 34px;margin:8px 0 8px}}
 .hero h1{{color:#fff;font-size:2.6rem;margin:0;line-height:1.1;padding:0}}
-.hero h2{{color:#c9d0ff;font-size:1.3rem;font-weight:500;margin:8px 0 18px;padding:0}}
-.hero p{{color:#e6e9ff;margin:0;font-size:1.05rem;max-width:64ch;line-height:1.6}}
+.hero h2{{color:#c9d0ff;font-size:1.3rem;font-weight:500;margin:8px 0 0;padding:0}}
+.hero .bar{{width:64px;height:4px;border-radius:4px;background:#c9d0ff;margin:18px 0 18px}}
+.hero p{{color:#e6e9ff;margin:0;font-size:1.05rem;max-width:none;line-height:1.6}}
 .note{{background:#fff1e3;border-left:4px solid #ff8a1f;border-radius:10px;padding:12px 16px;margin:0 0 8px;color:#151834}}
 .aicap{{color:#585c7e;font-size:.9rem;margin:8px 0 6px}}
 .ais{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}}
@@ -32,7 +33,8 @@ st.markdown(f"""
 .ai:hover{{background:#f1efff}}
 .step{{color:{BLUE};font-weight:700;font-size:1.1rem;margin:0 0 4px}}
 .lead{{font-size:1.08rem;line-height:1.65;max-width:none;color:#2a2d45}}
-.xyz{{border-top:1px solid #ecebf5;padding:12px 0 4px}}.xyz p{{margin:0 0 6px;line-height:1.5}}.xyz .bad{{color:#6b6e86}}.xyz .good{{color:#151834;font-weight:500}}
+.xyz{{border-top:1px solid #ecebf5;padding:12px 0 4px}}.xyz .who{{font-size:.85rem;font-weight:700;color:#2b44e0;margin-bottom:4px}}
+.info{{background:#f4f3ff;border-radius:14px;padding:18px 22px 8px;margin:0 0 8px}}.info p{{margin:0 0 10px;line-height:1.6}}.info b{{color:#2b44e0}}.xyz p{{margin:0 0 6px;line-height:1.5}}.xyz .bad{{color:#6b6e86}}.xyz .good{{color:#151834;font-weight:500}}
 .sp8{{height:8px}}.sp16{{height:16px}}.sp24{{height:24px}}.sp32{{height:32px}}.sp56{{height:56px}}
 /* välilehdet / tabs */
 .stTabs [data-baseweb="tab-highlight"],.stTabs [data-testid="stTabsHighlight"]{{background-color:{BLUE}!important}}
@@ -42,6 +44,7 @@ st.markdown(f"""
 /* punainen alleviivaus pois, sininen tilalle / replace the red underline with blue */
 .stTabs [role="tablist"]>div:not([role="tab"]):not(:has([role="tab"])){{display:none!important}}
 .stTabs [role="tablist"]{{border-bottom:2px solid #e8e8ee}}
+.stTabs div:empty{{background-color:transparent!important}}
 .stTabs [role="tab"]{{border-bottom:3px solid transparent!important;margin-bottom:-2px}}
 .stTabs [role="tab"][aria-selected="true"]{{border-bottom:3px solid {BLUE}!important}}
 /* kortit / cards */
@@ -105,6 +108,12 @@ def note(html: str):
     st.markdown(f'<div class="note">{html}</div>', unsafe_allow_html=True)
 
 
+def info_box(rows):
+    body = "".join(f"<p><b>{label}</b> {text}</p>" for label, text in rows)
+    st.markdown(f'<div class="info">{body}</div>', unsafe_allow_html=True)
+    space(16)
+
+
 def tab_intro(header: str, text: str):
     space(16)
     h1(header)
@@ -113,7 +122,7 @@ def tab_intro(header: str, text: str):
 
 
 # ------------------------------------------------------------------ yläosa / hero
-st.markdown(f'<div class="hero"><h1>{T["title"]}</h1><h2>{T["tagline"]}</h2><p>{T["subtitle"]}</p></div>',
+st.markdown(f'<div class="hero"><h1>{T["title"]}</h1><h2>{T["tagline"]}</h2><div class="bar"></div><p>{T["subtitle"]}</p></div>',
             unsafe_allow_html=True)
 st.caption(T["privacy"])
 space(16)
@@ -142,8 +151,8 @@ with tab_cv:
     with c2:
         with st.container(border=True):
             st.markdown(f"**{C.XYZ_EXAMPLES_TITLE}**")
-            for before, after in C.XYZ_EXAMPLES:
-                st.markdown(f'<div class="xyz"><p class="bad">❌ {before}</p><p class="good">✅ {after}</p></div>',
+            for who, before, after in C.XYZ_EXAMPLES:
+                st.markdown(f'<div class="xyz"><p class="who">{who}</p><p class="bad">❌ {before}</p><p class="good">✅ {after}</p></div>',
                             unsafe_allow_html=True)
             space(8)
     space(56)
@@ -168,13 +177,16 @@ with tab_vac:
     s1, s2, s3 = st.tabs(T["vac_tabs"])
     with s1:
         space(16)
+        info_box(C.VAC_INFO["kw"])
         prompt_card(*C.KEYWORDS)
     with s2:
         space(16)
+        info_box(C.VAC_INFO["letter"])
         for i, step in enumerate(C.LETTER_STEPS):
             prompt_card(*step, tip=C.LETTER_LANG_TIP if i == len(C.LETTER_STEPS) - 1 else "")
     with s3:
         space(16)
+        info_box(C.VAC_INFO["interview"])
         for step in C.INTERVIEW_STEPS:
             prompt_card(*step)
 
@@ -286,6 +298,8 @@ with tab_prog:
             st.caption(group_note)
         for title, prompt in items:
             with st.expander(title):
+                if title in C.SUPPORT_ASKS_FIRST:
+                    st.write(C.SUPPORT_ASKS_NOTE)
                 st.caption(T["copy_hint"])
                 st.code(prompt, language=None, wrap_lines=True)
                 ai_buttons()

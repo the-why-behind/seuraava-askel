@@ -23,7 +23,7 @@ Arvioi ensin ansioluetteloni asteikolla 0–100 ja kerro:
 Ansioluetteloni:
 {CV}"""),
     ("Vaihe 2. Tarkentavat kysymykset",
-     "Liitä tämä samaan keskusteluun. Tekoäly kysyy saavutuksistasi, jotta ne saadaan kirjoitettua XYZ-kaavalla. Vastaa omin sanoin. Arviotkin käyvät hyvin.",
+     "Liitä tämä samaan keskusteluun. Tekoäly kysyy saavutuksistasi, jotta ne saadaan kirjoitettua XYZ-kaavalla. Mitä tarkemmin vastaat, sitä vahvemmaksi ansioluettelo muuttuu, eikä tekoälyn tarvitse keksiä mitään puolestasi. Vastaa omin sanoin. Arviotkin käyvät hyvin.",
      """Kysy seuraavaksi 5–8 kysymystä, joiden avulla saavutukseni saadaan kirjoitettua XYZ-kaavalla: ”Saavutin [X], mitattuna [Y], tekemällä [Z]”.
 
 - Kysy konkreettisista tuloksista ja luvuista: ihmisistä, rahasta, aikatauluista ja prosenteista.
@@ -142,7 +142,7 @@ INTERVIEW_STEPS = [
 Työpaikkailmoitus:
 {AD}"""),
     ("Vaihe 2. Omat kysymykset ja kiitosviesti",
-     "Liitä tämä samaan keskusteluun harjoituksen jälkeen.",
+     "Liitä tämä samaan keskusteluun harjoituksen jälkeen. Omat kysymykset osoittavat työnantajalle, että olet aidosti kiinnostunut, ja kiitosviesti jättää hyvän viimeisen vaikutelman.",
      """Ehdota vielä viisi hyvää kysymystä, jotka voin itse esittää haastattelussa. Kirjoita lisäksi lyhyt kiitosviesti, jonka voin lähettää haastattelijalle haastattelun jälkeen."""),
 ]
 
@@ -622,10 +622,35 @@ Tarkkaa lukua ei aina tarvita. Rehellinen arvio, kuten *noin 20 %*, on parempi k
 """
 XYZ_EXAMPLES_TITLE = "Ennen ja jälkeen"
 XYZ_EXAMPLES = [
-    ("Vastasin asiakaspalvelusta.",
-     "Nostin asiakastyytyväisyyden 3,8:sta 4,5:een vuodessa uudistamalla vastauspohjat ja palautekyselyn."),
-    ("Tein somepostauksia.",
-     "Kasvatin Instagram-seuraajia 40 % puolessa vuodessa aloittamalla viikoittaiset sisältösarjat."),
-    ("Osallistuin tapahtumien järjestämiseen.",
-     "Järjestin kolme asiakastapahtumaa, joihin osallistui yhteensä 250 vierasta, ja alitin budjetin 10 prosentilla."),
+    ("🧑‍💼 Asiantuntija", "Vastasin projektien hallinnasta.",
+     "Toin uuden toiminnanohjausjärjestelmän käyttöön kolmeen toimipisteeseen kaksi viikkoa etuajassa ja 8 % alle budjetin koordinoimalla 12 hengen projektitiimiä."),
+    ("🛒 Kassamyyjä", "Palvelin asiakkaita kassalla.",
+     "Palvelin vuorossa noin 300 asiakasta ja pidin kassan täsmällisenä kahden vuoden ajan ilman yhtään kassaeroa."),
+    ("🎓 Vastavalmistunut", "Tein opinnäytetyön asiakastyytyväisyydestä.",
+     "Tein opinnäytetyönä asiakaskyselyn paikalliselle kahvilalle, keräsin 120 vastausta ja esitin yrittäjälle viisi kehitysehdotusta, joista kaksi otettiin käyttöön."),
 ]
+
+# ================================================================ HAKEMUS JA HAASTATTELU: JOHDANNOT
+
+VAC_INFO = {
+    "kw": [
+        ("Miksi?", "Rekrytoija ja rekrytointijärjestelmä etsivät hakemuksesta samoja sanoja kuin ilmoituksessa. Jos ne puuttuvat, hyväkin hakemus voi jäädä huomaamatta."),
+        ("Mitä teemme?", "Tekoäly käy ilmoituksen läpi ja poimii siitä tärkeimmät taidot, työkalut ja sanamuodot."),
+        ("Mitä saat?", "Listan avainsanoista ja vinkit siihen, mihin kohtiin ansioluetteloa ne kannattaa lisätä."),
+    ],
+    "letter": [
+        ("Miksi?", "Hyvä hakemus kertoo, miksi juuri sinä sovit juuri tähän paikkaan. Yleispätevän hakemuksen rekrytoija tunnistaa heti."),
+        ("Mitä teemme?", "Tekoäly kysyy ensin motivaatiostasi ja kokemuksestasi ja kirjoittaa sitten hakemuksen vastaustesi pohjalta."),
+        ("Miksi ensin kysymykset?", "Tekoäly tietää sinusta vain sen, mitä kerrot. Ilman vastauksiasi se kirjoittaa yleisen hakemuksen, joka voisi olla kenen tahansa. Kun kerrot ensin motivaatiostasi, kokemuksestasi ja konkreettisista esimerkeistä, hakemuksesta tulee henkilökohtainen ja uskottava. Lisäksi tekoälyn ei tarvitse keksiä asioita, joita et ole tehnyt."),
+        ("Mitä saat?", "Valmiin, tähän ilmoitukseen räätälöidyn työhakemuksen, jota voit vielä muokata."),
+    ],
+    "interview": [
+        ("Miksi?", "Kun olet harjoitellut vastauksia etukäteen, jännität vähemmän ja vastaat selkeämmin."),
+        ("Mitä teemme?", "Tekoäly esittää todennäköisiä haastattelukysymyksiä yksi kerrallaan ja antaa palautetta vastauksistasi."),
+        ("Miksi yksi kysymys kerrallaan?", "Oikeassa haastattelussa et näe kysymyksiä etukäteen, vaan vastaat niihin yksi kerrallaan. Kun harjoittelet samalla tavalla, totut miettimään vastauksen nopeasti ja jäsentämään sen selkeästi. Saat myös palautetta jokaisesta vastauksesta heti ja voit parantaa seuraavaa."),
+        ("Mitä saat?", "Harjoitusta, valmiita tarinoita STAR-menetelmällä, omat kysymykset työnantajalle ja kiitosviestin."),
+    ],
+}
+
+SUPPORT_ASKS_FIRST = {"Olen hakenut pitkään ilman tuloksia", "Haluan vaihtaa alaa", "Mietin, otanko tarjouksen vastaan"}
+SUPPORT_ASKS_NOTE = "Tekoäly kysyy ensin muutaman kysymyksen, jotta neuvot sopivat juuri sinun tilanteeseesi."
