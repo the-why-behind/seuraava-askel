@@ -37,6 +37,8 @@ st.markdown(f"""
 .lead{{font-size:1.08rem;line-height:1.65;max-width:760px;color:#2a2d45}}
 .xyz{{border-top:1px solid #ecebf5;padding:12px 0 4px}}.xyz .who{{font-weight:700;color:#151834;margin-bottom:4px}}
 .info{{background:#f4f3ff;border-radius:14px;padding:18px 22px 8px;margin:0 0 8px}}.info p{{margin:0 0 10px;line-height:1.6}}.info b{{color:#2b44e0;margin-right:.4em}}
+.pfgrid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}.pfc{{border:1px solid rgba(49,51,63,.2);border-radius:14px;padding:20px 22px 8px}}.pfc p{{margin:0 0 12px;line-height:1.6}}.pfc .t{{font-weight:700;font-size:1.05rem}}.pfc .s{{color:#6b6e86;font-size:.92rem}}
+@media (max-width:640px){{.pfgrid{{grid-template-columns:1fr}}}}
 .pft{{width:100%;border-collapse:collapse;font-size:1rem}}.pft th{{text-align:left;background:{BLUE};color:#fff;padding:10px 14px}}.pft th:first-child{{border-radius:10px 0 0 0;width:30%}}.pft th:last-child{{border-radius:0 10px 0 0}}.pft td{{padding:12px 14px;border-bottom:1px solid #e6e4f5;vertical-align:top;line-height:1.55}}
 .stMarkdown li>strong:first-child,.stMarkdown p>strong:first-child{{margin-right:.3em}}.xyz p{{margin:0 0 6px;line-height:1.5}}.xyz .bad{{color:#6b6e86}}.xyz .good{{color:#151834;font-weight:500}}
 .sp8{{height:8px}}.sp16{{height:16px}}.sp24{{height:24px}}.sp32{{height:32px}}.sp56{{height:56px}}
@@ -251,15 +253,10 @@ with tab_pf:
     space(56)
 
     h2(T["pf_types_h"])
-    for row in range(0, len(C.PF_TYPES), 2):
-        cols = st.columns(2, gap="medium")
-        for col, (title, what, fit, tools) in zip(cols, C.PF_TYPES[row:row + 2]):
-            with col, st.container(border=True):
-                st.markdown(f"**{title}**")
-                st.markdown(nb(what))
-                st.caption(nb(fit))
-                st.caption(nb(tools))
-                space(8)
+    cards = "".join(
+        f'<div class="pfc"><p class="t">{title}</p><p>{nb(what)}</p><p class="s">{nb(fit)}</p><p class="s">{nb(tools)}</p></div>'
+        for title, what, fit, tools in C.PF_TYPES)
+    st.markdown(f'<div class="pfgrid">{cards}</div>', unsafe_allow_html=True)
     space(56)
 
     h2(T["pf_field_h"])
