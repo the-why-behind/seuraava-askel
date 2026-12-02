@@ -640,3 +640,105 @@ VAC_INFO = {
 
 SUPPORT_ASKS_FIRST = {"I've been searching for a long time without results", "I want to change careers", "Should I accept the offer?"}
 SUPPORT_ASKS_NOTE = "The AI first asks you a few questions so its advice fits your situation."
+
+# ================================================================ PORTFOLIO
+
+PF_WHO = """
+A portfolio isn't just for designers and photographers. It's a collection of work samples that shows a recruiter what you can do and how you work. While your CV **tells** people about your skills, a portfolio **shows** them.
+
+A portfolio is especially useful if you
+- are applying for creative, communications, marketing, IT or data roles
+- are changing careers and want to prove your new skills in practice
+- are a recent graduate without much work experience yet
+- have results that are hard to explain in text alone.
+"""
+
+PF_TYPES = [
+    ("🌐 Your own portfolio website",
+     "A personal website where you present your work samples and yourself. The most flexible and professional option.",
+     "Good for: creative fields, marketing, communications, freelancers.",
+     "Tools: Canva Websites, Google Sites, Notion, Wix, WordPress, Framer."),
+    ("📄 PDF portfolio",
+     "A concise 5–10 page file you can attach to an application or send by email.",
+     "Good for: almost any field, especially when the job ad asks for work samples.",
+     "Tools: Canva, Google Slides, PowerPoint, Figma."),
+    ("🧩 Your field's own platform",
+     "A service that professionals and recruiters in your field already use.",
+     "Good for: design (Behance, Dribbble), programming and data (GitHub, Kaggle), writing (Medium, your own blog).",
+     "Tip: add a short description to each project, not just images or code."),
+    ("💼 LinkedIn Featured section",
+     "The quickest way to start: add links, PDFs, images and posts to your profile.",
+     "Good for: everyone, including people who don't have any other portfolio yet.",
+     "Tip: pick your 3–5 best samples and write a one-sentence description for each."),
+]
+
+PF_BY_FIELD = [
+    ("Marketing and communications", "campaigns and their results, social media posts, newsletters, writing samples, before-and-after comparisons"),
+    ("Design and visual work", "brand identities, user interfaces, processes from sketch to final result, photos and layouts"),
+    ("IT and data", "GitHub projects, reports and dashboards, analyses, a description of the problem you solved"),
+    ("Sales and customer service", "customer feedback (with permission and anonymised), processes you improved, targets reached in numbers"),
+    ("Education, social and health care", "programmes or materials you designed, development projects, training and certificates"),
+    ("Students and recent graduates", "your thesis, internship outputs, course projects, group work and volunteering"),
+]
+
+PF_STEPS = """
+1. **Pick your 3–6 best samples.** Quality matters more than quantity. Choose samples related to the roles you want.
+2. **Write a short case description for each.** An image or link alone doesn't show what your part was or what you achieved.
+3. **Choose a format.** Start light, for example with LinkedIn's Featured section or a PDF. You can build a website later.
+4. **Write a short introduction.** In 2–3 sentences, say who you are, what you do and what kind of work you're looking for.
+5. **Add your contact details** and a link to your LinkedIn profile.
+6. **Link to your portfolio** from your CV, LinkedIn and email signature.
+7. **Update it regularly.** Swap old samples for newer and better ones.
+"""
+
+PF_CASE = """
+A good case description is short and clearly structured. It follows the same logic as the STAR method:
+
+- **Background:** what was the situation or problem?
+- **My role:** what did I do? Be honest if it was group work.
+- **Execution:** how did I do it and with which tools?
+- **Result:** what did I achieve, ideally in numbers?
+- **What I learned:** what would I do differently next time?
+
+Remember confidentiality. Ask for permission before publishing an employer's or client's material, and remove identifying details if needed. You can also describe a project in general terms without naming the company.
+"""
+
+PF_MISTAKES = """
+- Too many samples without curation. A recruiter only has time to look at a few.
+- Images without explaining what your part was.
+- Outdated or broken links.
+- Confidential information shared without permission.
+- A portfolio nobody can find: the link is missing from your CV and LinkedIn.
+"""
+
+PF_PROMPTS = [
+    ("Step 1. Choose what goes in your portfolio",
+     "The AI first asks about your experience, then suggests which work to showcase and in what format.",
+     """You are an experienced career consultant. I want to create a portfolio to show my skills in my job search.
+
+1. First, ask me 5–6 questions: what field I work in, what kind of job I'm looking for, what projects or work I've done and what of it I can show. Wait for my answers.
+2. Then suggest 3–6 work samples I should include in my portfolio and explain why.
+3. Recommend a format (my own website, a PDF, my field's platform or LinkedIn's Featured section) and explain why it suits me.
+
+Don't invent projects I haven't mentioned."""),
+    ("Step 2. Write a case description",
+     "Paste this into the same chat separately for each work sample you chose.",
+     """Write a case description of this work sample for my portfolio, 120–200 words long.
+
+Structure:
+- Background: the situation or problem
+- My role: what I did
+- Execution: how and with which tools
+- Result: what I achieved, ideally in numbers
+- What I learned
+
+Write clearly and professionally, without exaggeration. Don't invent results or numbers. If information is missing, ask me.
+
+Details of the work sample:
+[Describe the project in your own words: what was done, what your part was and what came of it]"""),
+    ("Step 3. An introduction for your portfolio",
+     "Finally, the AI writes a short introduction to open your portfolio.",
+     """Write a short introduction for the start of my portfolio, 2–4 sentences. Say who I am, what I do and what kind of work I'm looking for. The tone is professional but warm. Also suggest two alternative headlines for the portfolio's front page.
+
+Use the information from this chat. If anything is missing, ask me."""),
+]

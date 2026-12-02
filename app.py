@@ -37,6 +37,7 @@ st.markdown(f"""
 .lead{{font-size:1.08rem;line-height:1.65;max-width:760px;color:#2a2d45}}
 .xyz{{border-top:1px solid #ecebf5;padding:12px 0 4px}}.xyz .who{{font-weight:700;color:#151834;margin-bottom:4px}}
 .info{{background:#f4f3ff;border-radius:14px;padding:18px 22px 8px;margin:0 0 8px}}.info p{{margin:0 0 10px;line-height:1.6}}.info b{{color:#2b44e0;margin-right:.4em}}
+.pft{{width:100%;border-collapse:collapse;font-size:1rem}}.pft th{{text-align:left;background:{BLUE};color:#fff;padding:10px 14px}}.pft th:first-child{{border-radius:10px 0 0 0;width:30%}}.pft th:last-child{{border-radius:0 10px 0 0}}.pft td{{padding:12px 14px;border-bottom:1px solid #e6e4f5;vertical-align:top;line-height:1.55}}
 .stMarkdown li>strong:first-child,.stMarkdown p>strong:first-child{{margin-right:.3em}}.xyz p{{margin:0 0 6px;line-height:1.5}}.xyz .bad{{color:#6b6e86}}.xyz .good{{color:#151834;font-weight:500}}
 .sp8{{height:8px}}.sp16{{height:16px}}.sp24{{height:24px}}.sp32{{height:32px}}.sp56{{height:56px}}
 /* välilehdet / tabs */
@@ -139,7 +140,7 @@ st.markdown(f'<div class="hero"><h1>{T["title"]}</h1><h2>{T["tagline"]}</h2><div
 st.caption(nb(T["privacy"]))
 space(16)
 
-tab_cv, tab_vac, tab_li, tab_apps, tab_theory, tab_prog = st.tabs(T["tabs"])
+tab_cv, tab_vac, tab_li, tab_pf, tab_apps, tab_theory, tab_prog = st.tabs(T["tabs"])
 
 # ------------------------------------------------------------------ ANSIOLUETTELO / CV
 with tab_cv:
@@ -240,6 +241,49 @@ with tab_li:
         st.caption(T["copy_hint_msg"])
         for title, text in C.REFERRAL_TEMPLATES:
             template(title, text)
+
+# ------------------------------------------------------------------ PORTFOLIO
+with tab_pf:
+    tab_intro(T["pf_header"], T["pf_intro"])
+
+    h2(T["pf_who_h"])
+    st.markdown(nb(C.PF_WHO))
+    space(56)
+
+    h2(T["pf_types_h"])
+    for row in range(0, len(C.PF_TYPES), 2):
+        cols = st.columns(2, gap="medium")
+        for col, (title, what, fit, tools) in zip(cols, C.PF_TYPES[row:row + 2]):
+            with col, st.container(border=True):
+                st.markdown(f"**{title}**")
+                st.markdown(nb(what))
+                st.caption(nb(fit))
+                st.caption(nb(tools))
+                space(8)
+    space(56)
+
+    h2(T["pf_field_h"])
+    rows = "".join(f"<tr><td><b>{field}</b></td><td>{nb(ex)}</td></tr>" for field, ex in C.PF_BY_FIELD)
+    head = "".join(f"<th>{h}</th>" for h in T["pf_field_col"])
+    st.markdown(f'<table class="pft"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>', unsafe_allow_html=True)
+    space(56)
+
+    c1, c2 = st.columns(2, gap="large")
+    with c1:
+        h2(T["pf_steps_h"])
+        st.markdown(nb(C.PF_STEPS))
+    with c2:
+        h2(T["pf_case_h"])
+        st.markdown(nb(C.PF_CASE))
+        h2(T["pf_mistakes_h"])
+        st.markdown(nb(C.PF_MISTAKES))
+    space(56)
+
+    h2(T["pf_ai_h"])
+    lead(T["pf_ai_intro"])
+    space(8)
+    for step in C.PF_PROMPTS:
+        prompt_card(*step)
 
 # ------------------------------------------------------------------ HAKEMUKSET / APPLICATIONS
 with tab_apps:

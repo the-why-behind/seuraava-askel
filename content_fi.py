@@ -654,3 +654,105 @@ VAC_INFO = {
 
 SUPPORT_ASKS_FIRST = {"Olen hakenut pitkään ilman tuloksia", "Haluan vaihtaa alaa", "Mietin, otanko tarjouksen vastaan"}
 SUPPORT_ASKS_NOTE = "Tekoäly kysyy ensin muutaman kysymyksen, jotta neuvot sopivat juuri sinun tilanteeseesi."
+
+# ================================================================ PORTFOLIO
+
+PF_WHO = """
+Portfolio ei ole vain suunnittelijoille ja valokuvaajille. Se on kokoelma työnäytteitä, joista rekrytoija näkee, mitä osaat ja miten työskentelet. Kun ansioluettelo **kertoo** osaamisesta, portfolio **näyttää** sen.
+
+Portfoliosta on hyötyä erityisesti, jos
+- haet luovalle, viestinnän, markkinoinnin, IT:n tai datan alalle
+- vaihdat alaa ja haluat osoittaa uudet taitosi käytännössä
+- olet vastavalmistunut, eikä työkokemusta ole vielä paljon
+- tulokset ovat vaikeita selittää pelkällä tekstillä.
+"""
+
+PF_TYPES = [
+    ("🌐 Oma portfoliosivusto",
+     "Oma verkkosivu, jolla esittelet työnäytteesi ja itsesi. Joustavin ja ammattimaisin vaihtoehto.",
+     "Sopii: luovat alat, markkinointi, viestintä, freelancerit.",
+     "Työkalut: Canva Websites, Google Sites, Notion, Wix, WordPress, Framer."),
+    ("📄 PDF-portfolio",
+     "Tiivis 5–10 sivun tiedosto, jonka voit liittää hakemukseen tai lähettää sähköpostilla.",
+     "Sopii: lähes kaikille aloille, erityisesti jos ilmoituksessa pyydetään työnäytteitä.",
+     "Työkalut: Canva, Google Slides, PowerPoint, Figma."),
+    ("🧩 Alan oma alusta",
+     "Palvelu, jota juuri sinun alasi ammattilaiset ja rekrytoijat jo käyttävät.",
+     "Sopii: design (Behance, Dribbble), ohjelmointi ja data (GitHub, Kaggle), kirjoittaminen (Medium, oma blogi).",
+     "Vinkki: lisää jokaiseen projektiin lyhyt kuvaus, ei pelkkiä kuvia tai koodia."),
+    ("💼 LinkedInin Esittely-osio",
+     "Nopein tapa aloittaa: lisää profiiliisi linkkejä, PDF-tiedostoja, kuvia ja julkaisuja.",
+     "Sopii: kaikille, myös niille, joilla ei vielä ole muuta portfoliota.",
+     "Vinkki: valitse 3–5 parasta näytettä ja kirjoita jokaiselle yhden virkkeen kuvaus."),
+]
+
+PF_BY_FIELD = [
+    ("Markkinointi ja viestintä", "kampanjat ja niiden tulokset, somejulkaisut, uutiskirjeet, tekstinäytteet, ennen ja jälkeen -vertailut"),
+    ("Design ja visuaalinen ala", "brändi-ilmeet, käyttöliittymät, luonnoksista valmiiseen etenevät prosessit, kuvat ja taitot"),
+    ("IT ja data", "GitHub-projektit, raportit ja dashboardit, analyysit, kuvaus siitä, minkä ongelman ratkaisit"),
+    ("Myynti ja asiakaspalvelu", "asiakaspalautteet (luvalla ja nimettöminä), kehittämäsi prosessit, saavutetut tavoitteet lukuina"),
+    ("Opetus, sosiaali- ja terveysala", "suunnittelemasi ohjelmat tai materiaalit, kehittämishankkeet, koulutukset ja todistukset"),
+    ("Opiskelijat ja vastavalmistuneet", "opinnäytetyö, harjoittelun tuotokset, kurssiprojektit, ryhmätyöt ja vapaaehtoistyö"),
+]
+
+PF_STEPS = """
+1. **Valitse 3–6 parasta näytettä.** Laatu on tärkeämpää kuin määrä. Valitse näytteet, jotka liittyvät haluamiisi tehtäviin.
+2. **Kirjoita jokaisesta lyhyt case-kuvaus.** Pelkkä kuva tai linkki ei kerro, mikä oli sinun osuutesi ja mitä sait aikaan.
+3. **Valitse muoto.** Aloita kevyesti esimerkiksi LinkedInin Esittely-osiosta tai PDF:stä. Oman sivuston voit tehdä myöhemmin.
+4. **Kirjoita lyhyt esittely itsestäsi.** Kerro 2–3 virkkeellä, kuka olet, mitä teet ja millaista työtä etsit.
+5. **Lisää yhteystiedot** ja linkki LinkedIn-profiiliisi.
+6. **Lisää linkki portfolioon** ansioluetteloon, LinkedIniin ja sähköpostin allekirjoitukseen.
+7. **Päivitä säännöllisesti.** Vaihda vanhat näytteet uusiin ja parempiin.
+"""
+
+PF_CASE = """
+Hyvä case-kuvaus on lyhyt, ja siinä on selkeä rakenne. Sama logiikka toimii kuin STAR-menetelmässä:
+
+- **Tausta:** mikä oli tilanne tai ongelma?
+- **Oma roolini:** mitä minä tein? Kerro rehellisesti, jos kyse oli ryhmätyöstä.
+- **Toteutus:** miten tein sen ja millä työkaluilla?
+- **Tulos:** mitä sain aikaan, mieluiten lukuina?
+- **Mitä opin:** mitä tekisin seuraavalla kerralla toisin?
+
+Muista luottamuksellisuus. Kysy lupa ennen kuin julkaiset työnantajan tai asiakkaan materiaalia, ja poista tunnistettavat tiedot tarvittaessa. Voit myös kertoa projektista yleisellä tasolla ilman yrityksen nimeä.
+"""
+
+PF_MISTAKES = """
+- Liian monta näytettä ilman valintaa. Rekrytoija ehtii katsoa vain muutaman.
+- Kuvia ilman selitystä siitä, mikä oli sinun osuutesi.
+- Vanhentuneet tai rikkinäiset linkit.
+- Luottamuksellista tietoa ilman lupaa.
+- Portfolio, jota ei löydä: linkki puuttuu ansioluettelosta ja LinkedInistä.
+"""
+
+PF_PROMPTS = [
+    ("Vaihe 1. Valitse portfolion sisältö",
+     "Tekoäly kysyy ensin kokemuksestasi ja ehdottaa sitten, mitkä työt kannattaa nostaa portfolioon ja missä muodossa.",
+     """Olet kokenut urakonsultti. Haluan tehdä portfolion, jolla näytän osaamiseni työnhaussa.
+
+1. Kysy minulta ensin 5–6 kysymystä: millä alalla työskentelen, millaista työtä haen, millaisia projekteja tai töitä olen tehnyt ja mitä niistä voi näyttää. Odota vastauksiani.
+2. Ehdota sitten 3–6 työnäytettä, jotka minun kannattaa nostaa portfolioon, ja perustele valinnat.
+3. Suosittele portfolion muoto (oma sivusto, PDF, alan alusta tai LinkedInin Esittely-osio) ja kerro, miksi se sopii minulle.
+
+Vastaa suomeksi ja sinutellen. Älä keksi projekteja, joita en ole maininnut."""),
+    ("Vaihe 2. Kirjoita case-kuvaus",
+     "Liitä tämä samaan keskusteluun jokaisesta valitusta työnäytteestä erikseen.",
+     """Kirjoita case-kuvaus tästä työnäytteestä portfoliotani varten. Pituus 120–200 sanaa.
+
+Rakenne:
+- Tausta: mikä oli tilanne tai ongelma
+- Oma roolini: mitä minä tein
+- Toteutus: miten ja millä työkaluilla
+- Tulos: mitä sain aikaan, mieluiten lukuina
+- Mitä opin
+
+Kirjoita selkeästi ja asiantuntevasti, ilman liioittelua. Älä keksi tuloksia tai lukuja. Jos tietoa puuttuu, kysy minulta.
+
+Tiedot työnäytteestä:
+[Kerro projektista omin sanoin: mitä tehtiin, mikä oli sinun osuutesi ja mitä siitä seurasi]"""),
+    ("Vaihe 3. Esittelyteksti portfolion alkuun",
+     "Lopuksi tekoäly kirjoittaa lyhyen esittelyn, joka avaa portfoliosi.",
+     """Kirjoita portfolioni alkuun lyhyt esittelyteksti, 2–4 virkettä. Kerro, kuka olen, mitä teen ja millaista työtä etsin. Sävy on ammattimainen mutta lämmin. Tee lisäksi kaksi vaihtoehtoista otsikkoa portfolion etusivulle.
+
+Käytä tämän keskustelun tietoja. Jos jotain puuttuu, kysy minulta."""),
+]
