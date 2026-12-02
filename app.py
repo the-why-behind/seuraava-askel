@@ -1,6 +1,7 @@
 """Seuraava askel / Next Step: työnhaun työkalupakki / job search toolkit.
 Streamlit, ei tekoälyä eikä tallennusta / no built-in AI and no data storage."""
 import random
+import re
 from pathlib import Path
 
 import streamlit as st
@@ -32,6 +33,7 @@ st.markdown(f"""
 .ai{{border:1px solid #c9c2ff;border-radius:999px;padding:6px 14px;text-decoration:none!important;font-weight:600;font-size:.9rem;color:{BLUE}!important;background:#fff}}
 .ai:hover{{background:#f1efff}}
 .step{{color:{BLUE};font-weight:700;font-size:1.1rem;margin:0 0 4px}}
+.stMarkdown p,.stMarkdown li,.hero p{{text-wrap:pretty}}
 .lead{{font-size:1.08rem;line-height:1.65;max-width:760px;color:#2a2d45}}
 .xyz{{border-top:1px solid #ecebf5;padding:12px 0 4px}}.xyz .who{{font-weight:700;color:#151834;margin-bottom:4px}}
 .info{{background:#f4f3ff;border-radius:14px;padding:18px 22px 8px;margin:0 0 8px}}.info p{{margin:0 0 10px;line-height:1.6}}.info b{{color:#2b44e0}}.xyz p{{margin:0 0 6px;line-height:1.5}}.xyz .bad{{color:#6b6e86}}.xyz .good{{color:#151834;font-weight:500}}
@@ -62,6 +64,15 @@ T = UI[L]
 C = content_fi if L == "fi" else content_en
 
 
+_SHORT = re.compile(r"(?<![\w-])(ja|tai|sekä|eli|kun|jos|ei|on|se|että|mutta|and|or|the|for|to|of|in|at|by|an|is|\w) ",
+                    re.IGNORECASE)
+
+
+def nb(text: str) -> str:
+    """Estää lyhyiden sanojen jäämisen rivin loppuun / keeps short words from hanging at line ends."""
+    return _SHORT.sub(lambda m: m.group(1) + "\u00a0", text)
+
+
 def space(px: int):
     st.markdown(f'<div class="sp{px}"></div>', unsafe_allow_html=True)
 
@@ -75,7 +86,7 @@ def h2(text: str):
 
 
 def lead(text: str):
-    st.markdown(f'<p class="lead">{text}</p>', unsafe_allow_html=True)
+    st.markdown(f'<p class="lead">{nb(text)}</p>', unsafe_allow_html=True)
 
 
 def ai_buttons():
@@ -87,11 +98,11 @@ def ai_buttons():
 def prompt_card(title: str, explanation: str, prompt: str, tip: str = ""):
     with st.container(border=True):
         st.markdown(f'<p class="step">{title}</p>', unsafe_allow_html=True)
-        st.write(explanation)
+        st.markdown(nb(explanation))
         st.caption(T["copy_hint"])
         st.code(prompt, language=None, wrap_lines=True)
         if tip:
-            st.caption(tip)
+            st.caption(nb(tip))
         ai_buttons()
     space(16)
 
@@ -105,11 +116,11 @@ def template(title: str, text: str, count: bool = False):
 
 
 def note(html: str):
-    st.markdown(f'<div class="note">{html}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="note">{nb(html)}</div>', unsafe_allow_html=True)
 
 
 def info_box(rows):
-    body = "".join(f"<p><b>{label}</b> {text}</p>" for label, text in rows)
+    body = "".join(f"<p><b>{label}</b> {nb(text)}</p>" for label, text in rows)
     st.markdown(f'<div class="info">{body}</div>', unsafe_allow_html=True)
     space(16)
 
@@ -122,9 +133,9 @@ def tab_intro(header: str, text: str):
 
 
 # ------------------------------------------------------------------ yläosa / hero
-st.markdown(f'<div class="hero"><h1>{T["title"]}</h1><h2>{T["tagline"]}</h2><div class="bar"></div><p>{T["subtitle"]}</p></div>',
+st.markdown(f'<div class="hero"><h1>{T["title"]}</h1><h2>{T["tagline"]}</h2><div class="bar"></div><p>{nb(T["subtitle"])}</p></div>',
             unsafe_allow_html=True)
-st.caption(T["privacy"])
+st.caption(nb(T["privacy"]))
 space(16)
 
 tab_cv, tab_vac, tab_li, tab_apps, tab_theory, tab_prog = st.tabs(T["tabs"])
@@ -136,23 +147,23 @@ with tab_cv:
     h2(T["harvard_h"])
     c1, c2 = st.columns([1, 1], gap="large")
     with c1:
-        st.write(C.HARVARD_INTRO)
-        st.markdown(C.HARVARD_POINTS)
+        st.markdown(nb(C.HARVARD_INTRO))
+        st.markdown(nb(C.HARVARD_POINTS))
     with c2:
         with st.container(border=True):
             st.image(str(ASSETS / f"harvard_{L}.png"))
-        st.caption(C.HARVARD_CAPTION)
+        st.caption(nb(C.HARVARD_CAPTION))
     space(56)
 
     h2(C.XYZ_TITLE)
     c1, c2 = st.columns([1, 1], gap="large")
     with c1:
-        st.markdown(C.XYZ_BODY)
+        st.markdown(nb(C.XYZ_BODY))
     with c2:
         with st.container(border=True):
             st.markdown(f"**{C.XYZ_EXAMPLES_TITLE}**")
             for who, before, after in C.XYZ_EXAMPLES:
-                st.markdown(f'<div class="xyz"><p class="who">{who}</p><p class="bad">❌ {before}</p><p class="good">✅ {after}</p></div>',
+                st.markdown(f'<div class="xyz"><p class="who">{who}</p><p class="bad">❌ {nb(before)}</p><p class="good">✅ {nb(after)}</p></div>',
                             unsafe_allow_html=True)
             space(8)
     space(56)
@@ -196,17 +207,17 @@ with tab_li:
     p_tab, posts_tab, conn_tab, reco_tab, ref_tab = st.tabs(T["li_tabs"])
     with p_tab:
         space(16)
-        st.markdown(C.PROFILE_GUIDE)
+        st.markdown(nb(C.PROFILE_GUIDE))
         space(32)
         prompt_card(*C.PROFILE_PROMPT)
     with posts_tab:
         space(16)
-        st.markdown(C.POSTS_GUIDE)
+        st.markdown(nb(C.POSTS_GUIDE))
         space(32)
         prompt_card(*C.POSTS_PROMPT)
     with conn_tab:
         space(16)
-        st.markdown(C.CONNECT_GUIDE)
+        st.markdown(nb(C.CONNECT_GUIDE))
         space(32)
         h2(T["templates"])
         st.caption(T["copy_hint_msg"])
@@ -215,14 +226,14 @@ with tab_li:
         template(*C.FOLLOWUP_TEMPLATE)
     with reco_tab:
         space(16)
-        st.markdown(C.RECO_GUIDE)
+        st.markdown(nb(C.RECO_GUIDE))
         space(32)
         h2(T["templates"])
         st.caption(T["copy_hint_msg"])
         template(*C.RECO_TEMPLATE)
     with ref_tab:
         space(16)
-        st.markdown(C.REFERRAL_GUIDE)
+        st.markdown(nb(C.REFERRAL_GUIDE))
         space(32)
         h2(T["templates"])
         st.caption(T["copy_hint_msg"])
@@ -233,7 +244,7 @@ with tab_li:
 with tab_apps:
     tab_intro(T["apps_header"], T["apps_intro"])
     c1, c2 = st.columns(2, gap="large")
-    c1.markdown(T["apps_list"])
+    c1.markdown(nb(T["apps_list"]))
     with c2:
         with st.container(border=True):
             st.download_button(T["apps_btn"], (ASSETS / T["xlsx"]).read_bytes(), file_name=T["xlsx"],
@@ -246,7 +257,7 @@ with tab_theory:
     tab_intro(T["th_header"], T["th_intro"])
     for title, body in C.THEORY:
         with st.expander(title):
-            st.markdown(body)
+            st.markdown(nb(body))
 
 # ------------------------------------------------------------------ EDISTYMINEN / PROGRESS
 with tab_prog:
@@ -258,7 +269,7 @@ with tab_prog:
 
     c1, c2 = st.columns(2, gap="large")
     with c1:
-        st.markdown(T["pr_list"])
+        st.markdown(nb(T["pr_list"]))
         st.download_button(T["pdf_btn"], (ASSETS / T["pdf"]).read_bytes(), file_name=T["pdf"],
                            mime="application/pdf", type="primary")
     with c2:
@@ -295,11 +306,11 @@ with tab_prog:
     for group_title, group_note, items in C.SUPPORT_GROUPS:
         st.markdown(f"**{group_title}**")
         if group_note:
-            st.caption(group_note)
+            st.caption(nb(group_note))
         for title, prompt in items:
             with st.expander(title):
                 if title in C.SUPPORT_ASKS_FIRST:
-                    st.write(C.SUPPORT_ASKS_NOTE)
+                    st.write(nb(C.SUPPORT_ASKS_NOTE))
                 st.caption(T["copy_hint"])
                 st.code(prompt, language=None, wrap_lines=True)
                 ai_buttons()
