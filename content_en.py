@@ -742,3 +742,109 @@ Details of the work sample:
 
 Use the information from this chat. If anything is missing, ask me."""),
 ]
+
+# ================================================================ WHERE TO FIND JOBS
+
+JOBS_PLATFORMS = [
+    ("🏛️ Työmarkkinatori", "tyomarkkinatori.fi",
+     "The public job market service run by the Finnish government, with ads from every field. It is also where you register as a job seeker and create your job search profile.",
+     "Good for everyone. At the very least, create a job search profile so you get job suggestions automatically."),
+    ("🔎 Duunitori", "duunitori.fi",
+     "One of the most popular job search services in Finland. It gathers ads from many sources into one search.",
+     "Create a profile and save a Duunivahti alert so new matching jobs arrive in your inbox."),
+    ("💼 LinkedIn Jobs", "linkedin.com/jobs",
+     "Especially good for expert, IT and international roles. You can often see who is hiring and whom you know at the company.",
+     "Turn on Open to Work and save your searches to get alerts about new jobs."),
+    ("📰 Jobly", "jobly.fi",
+     "Alma Media's job board. Its ads also appear on the Iltalehti and Kauppalehti websites.",
+     "Worth checking alongside Duunitori, as not every ad is on both."),
+    ("🏫 Kuntarekry", "kuntarekry.fi",
+     "Jobs and substitute positions in municipalities, cities, wellbeing services counties and schools.",
+     "Good for social and health care, teaching and early childhood education. Set up a job alert."),
+    ("🇫🇮 Valtiolle.fi", "valtiolle.fi",
+     "Open positions in central government: ministries, agencies and public institutions.",
+     "You often apply directly in the service, so set aside time to fill in the form."),
+    ("🌍 Indeed", "fi.indeed.com",
+     "An international search engine that collects ads from different websites and company career pages.",
+     "You can sometimes find jobs here that are not listed anywhere else."),
+    ("🤝 Recruitment agencies", "e.g. Barona, Academic Work, StaffPoint, Adecco",
+     "Recruitment and staffing companies find employees for their client companies, including gig and fixed-term work.",
+     "Register and leave an open application. Agency work is a route to a permanent job for many people."),
+]
+
+JOBS_PROFILES_INTRO = "You do not have to find everything yourself. When you create a profile in these services, they suggest jobs that suit you, and employers can find you even before a job has been advertised."
+
+JOBS_PROFILES = [
+    ("🔎 Your Duunitori profile",
+     """
+1. **Create an account** at duunitori.fi.
+2. **Fill in your profile:** your skills, work experience and the kind of work you want. You can also upload your CV.
+3. **See the jobs picked for you.** Duunitori shows matching jobs in your profile based on your details.
+4. **Turn on email alerts** so new matching jobs come straight to your inbox.
+
+**Tip:** also save a Duunivahti alert with the search terms you use most, such as a job title and a city.
+"""),
+    ("🏛️ Your Työmarkkinatori job search profile",
+     """
+The job search profile works like a digital skills profile and an open application in one. Log in to Työmarkkinatori and open the **Oma työpolku** (My career path) section.
+
+1. **Fill in the three sections:** Information and skills, Introduction, and Work experience and education. The more precisely you describe your skills, the better the suggestions.
+2. **Check the Recommended jobs tab.** Suggestions start appearing after just a few details.
+3. **Publish your profile.** Registered employers and recruitment agencies can then contact you through the service. You get a notification by email, but your address is not shown to them.
+
+**Good to know:** the profile is anonymous unless you add identifying details yourself. If you wish, you can attach your CV or LinkedIn profile. From September 2026, publishing a profile is generally mandatory for job seeker clients of the public employment services. The profile alone does not register you as a job seeker, though; you do that in the Asiointi (e‑services) section.
+"""),
+    ("🇪🇺 EURES: the same profile for Europe",
+     """
+EURES is the European Union's job mobility portal, with jobs and job seekers from more than 30 countries.
+
+1. **Export your profile to EURES directly from Työmarkkinatori.** The button is at the bottom of the job search profile page.
+2. **Get suggestions** for matching jobs outside Finland too.
+3. **Employers in other countries** can find you.
+
+**Tip:** the EURES website also has information about living and working in another EU country. When applying abroad, make an English version of your CV.
+"""),
+]
+
+JOBS_HIDDEN = """
+Many jobs are never advertised. These hidden jobs are often filled through recommendations, networks or open applications. Here is how to reach them:
+
+- **Tell people you are looking for work.** Friends, former colleagues and classmates may know of a job that has not been advertised yet.
+- **Make a list of companies** you would like to work for and follow their career pages and LinkedIn pages.
+- **Send an open application.** Briefly explain what you can do and how you could help this particular company.
+- **Go to recruitment events and job fairs.** Recruiters remember people they have met in person.
+- **Keep your profile published** on Työmarkkinatori and LinkedIn so recruiters can find you.
+"""
+
+JOBS_ROUTINE = """
+- **Set up job alerts** in 2–3 services so you do not have to check everything every day.
+- **Use several search terms.** The same job can have many titles, for example customer service agent, customer advisor and customer service coordinator.
+- **Apply quickly.** Many ads close as soon as a suitable candidate is found, so do not leave your application to the last day.
+- **Log every application** in the spreadsheet on the Application tracker tab.
+"""
+
+JOBS_PROMPTS = [
+    ("Find the right search terms",
+     "The AI suggests job titles and search terms that help you find more ads that suit you.",
+     """You are an experienced career consultant who knows the Finnish job market. I am looking for work and want to find every ad that suits me.
+
+1. First ask me 4–5 questions about my education, experience, the kind of work I want and where I want to work. Wait for my answers.
+2. Then suggest 10–15 job titles and search terms in English and Finnish that I should use.
+3. Tell me which of them work well as job alerts on Duunitori, Työmarkkinatori and LinkedIn.
+4. Finally, suggest 2–3 related fields or roles I might not have thought of.
+
+Reply in English."""),
+    ("Write the introduction for your job search profile",
+     "The AI writes a short introduction for your Työmarkkinatori or Duunitori profile based on your CV.",
+     """Write an introduction for my job search profile (for example on Työmarkkinatori or Duunitori). Length 500–800 characters.
+
+- Describe what I can do, what experience I have and what kind of work I am looking for.
+- Use the keywords of my field so employers and the service's search can find me.
+- Do not mention my name, contact details or company names, so the profile stays anonymous.
+- The tone is professional but warm.
+
+Do not invent anything that is not in my CV. If information is missing, ask me.
+
+My CV:
+[Paste your CV here]"""),
+]
