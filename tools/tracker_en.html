@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Job search progress journal</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:10.5pt/1.45 Inter,"DejaVu Sans",sans-serif;color:#151834}
+.page{width:210mm;height:297mm;padding:0 14mm 12mm;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0;line-height:1.1}
+.band{background:#2b44e0;color:#fff;margin:0 -14mm;padding:12mm 14mm 9mm;position:relative}
+.band h1{font-size:28pt;font-weight:800}
+.band p{margin:3mm 0 0;color:#dfe3ff;font-size:11pt;max-width:120mm}
+.band .dots{position:absolute;right:14mm;top:11mm;display:flex;gap:3mm}
+.band .dots i{width:9mm;height:9mm;border-radius:50%;border:1.4pt dashed #ffffff88;display:block}
+.band .dots i.on{background:#ff8a1f;border:1.4pt solid #fff;transform:rotate(-8deg)}
+.fields{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6mm;margin:7mm 0 6mm}
+.f{border-bottom:1pt solid #9ea3c8;padding-bottom:1.5mm;font-size:9pt;color:#585c7e;height:11mm;display:flex;align-items:flex-end}
+h2{font-size:15pt;font-weight:800;color:#2b44e0;margin:0 0 1.5mm}
+.hint{color:#585c7e;font-size:9.5pt;margin:0 0 4mm}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8mm 4mm}
+.s{text-align:center}
+.s .c{width:27mm;height:27mm;margin:0 auto 2.5mm;border-radius:50%;border:1.6pt dashed #2b44e0;display:grid;place-items:center;position:relative}
+.s .c span{font:800 12pt Montserrat,sans-serif;color:#c9c2ff}
+.s .c.big{border-color:#ff8a1f}.s .c.big span{color:#ffc999}
+.s b{display:block;font:700 9.5pt Montserrat,sans-serif}
+.s small{display:block;color:#585c7e;font-size:8pt;line-height:1.3}
+.s em{display:block;font-size:7.6pt;color:#8a3b00;font-style:italic;margin-top:1mm;line-height:1.25}
+.quote{position:absolute;left:14mm;right:14mm;bottom:11mm;background:#fff1e3;border-left:3pt solid #ff8a1f;border-radius:2mm;padding:3.5mm 5mm;font-size:10.5pt;font-style:italic}
+.quote b{font-style:normal;color:#8a3b00}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2.2mm;margin-bottom:3mm}
+.cell{aspect-ratio:1;border:1pt solid #c9c2ff;border-radius:1.6mm;font:600 8pt Inter,sans-serif;color:#9ea3c8;display:flex;align-items:flex-start;justify-content:flex-start;padding:1mm 1.4mm;position:relative;background:#fff}
+.cell.m{border:1.6pt solid #ff8a1f;background:#fff7ef;color:#8a3b00}
+.cell.m::after{content:"★";position:absolute;right:1.2mm;bottom:.2mm;color:#ff8a1f;font-size:10pt}
+.marks{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:2mm 0 6mm}
+.mk{background:#f1efff;border-radius:2.5mm;padding:3mm 4mm;font-size:9pt}
+.mk b{font:800 11pt Montserrat,sans-serif;color:#2b44e0;display:block}
+table{border-collapse:collapse;width:100%}
+th{font:700 8.5pt Montserrat,sans-serif;text-align:left;color:#fff;background:#2b44e0;padding:2.2mm 2mm}
+th:first-child{border-radius:2mm 0 0 0}th:last-child{border-radius:0 2mm 0 0}
+td{border-bottom:.8pt solid #dcd8f3;border-right:.8pt solid #eeecfb;height:12.5mm;padding:1.5mm 2mm;font-size:8.5pt;color:#9ea3c8;vertical-align:top}
+td:last-child{border-right:0}
+.week td{height:21mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:7mm}
+.box{border:1.2pt solid #dcd8f3;border-radius:3mm;padding:4mm 5mm}
+.box h3{font-size:11.5pt;font-weight:800;margin-bottom:2mm}
+.box ul{margin:0;padding-left:4.5mm;font-size:9.6pt}.box li{margin:2.6mm 0}
+.lines div{border-bottom:.8pt solid #c9c2ff;height:8.5mm}
+.top2{padding-top:11mm}
+.chk{display:inline-block;width:3.2mm;height:3.2mm;border:1pt solid #9ea3c8;border-radius:.8mm;margin-right:1.5mm;vertical-align:-0.4mm}
+.legend{font-size:8.5pt;color:#585c7e;margin-top:3mm}
+.legend span{margin-right:5mm}
+</style></head><body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="band">
+    <h1>My path<br>to a new job</h1>
+    <p>Every step in a job search counts. Colour in boxes, add stamps or stickers – and see how much you have already achieved.</p>
+    <div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  </div>
+  <div class="fields"><div class="f">Name</div><div class="f">Search started</div><div class="f">Target job</div></div>
+
+  <h2>Stamps</h2>
+  <p class="hint">When you reach a goal, colour in the circle, write the date and read the words meant for you.</p>
+  <div class="stamps">
+    <div class="s"><div class="c"><span>CV</span></div><b>CV updated</b><small>rewritten with the XYZ formula</small><em>Your work now reads like results.</em></div>
+    <div class="s"><div class="c"><span>1</span></div><b>First application</b><small>send an application</small><em>You're officially in the game!</em></div>
+    <div class="s"><div class="c"><span>5</span></div><b>Five applications</b><small>5 applications</small><em>You've found your rhythm. Keep it up!</em></div>
+    <div class="s"><div class="c big"><span>10</span></div><b>Ten applications</b><small>10 applications</small><em>Well done! Your job search funnel is up and running.</em></div>
+    <div class="s"><div class="c"><span>25</span></div><b>25 applications</b><small>25 applications</small><em>That's serious, persistent work.</em></div>
+    <div class="s"><div class="c big"><span>50</span></div><b>Fifty</b><small>50 applications</small><em>Persistence like this will pay off.</em></div>
+    <div class="s"><div class="c"><span>!</span></div><b>You got noticed</b><small>first employer response</small><em>Your CV works!</em></div>
+    <div class="s"><div class="c"><span>I</span></div><b>Interview</b><small>first invitation</small><em>Prepare your STAR stories.</em></div>
+    <div class="s"><div class="c"><span>7 d</span></div><b>Weekly rhythm</b><small>5 applications in 7 days</small><em>Great pace. Remember to rest too.</em></div>
+    <div class="s"><div class="c"><span>↻</span></div><b>Not giving up</b><small>apply again after a rejection</small><em>Persistence is what gets you there.</em></div>
+    <div class="s"><div class="c"><span>F</span></div><b>Final stretch</b><small>final round of hiring</small><em>You're among the top candidates.</em></div>
+    <div class="s"><div class="c big"><span>★</span></div><b>Job offer!</b><small>receive an offer</small><em>Congratulations! It all paid off.</em></div>
+  </div>
+  <div class="quote"><b>Remember:</b> a rejection is about the fit for one particular role, not about your worth.</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page top2">
+  <h2>50 applications</h2>
+  <p class="hint">Colour in one box for every application you send. The stars are a good moment to praise yourself.</p>
+  <div class="grid" id="g"></div>
+  <div class="marks">
+    <div class="mk"><b>10 ★</b>Ten steps behind you. Your job search funnel is up and running.</div>
+    <div class="mk"><b>25 ★</b>Halfway there! Look how many boxes are already coloured in.</div>
+    <div class="mk"><b>50 ★</b>Fifty! Your persistence is already an achievement.</div>
+  </div>
+  <h2>Week by week</h2>
+  <p class="hint">Set goals for things you control: applications, messages to contacts, preparation.</p>
+  <table class="week">
+    <thead><tr><th style="width:26mm">Week</th><th style="width:22mm">Goal</th><th style="width:22mm">Done</th><th>What went well</th><th>What I'm proud of</th></tr></thead>
+    <tbody><tr><td>___ – ___</td><td></td><td></td><td></td><td></td></tr><tr><td>___ – ___</td><td></td><td></td><td></td><td></td></tr><tr><td>___ – ___</td><td></td><td></td><td></td><td></td></tr><tr><td>___ – ___</td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+  <div class="quote"><b>A small step today</b> beats a perfect plan for tomorrow.</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page top2">
+  <h2>My applications</h2>
+  <p class="hint">Where and when you applied, and what stage each application is at. Print as many pages as you need.</p>
+  <table>
+    <thead><tr><th style="width:9mm">No.</th><th style="width:34mm">Company</th><th style="width:34mm">Role</th><th style="width:20mm">Date</th><th style="width:32mm">Stage</th><th style="width:22mm">Next step</th><th>Notes</th></tr></thead>
+    <tbody id="apps"></tbody>
+  </table>
+  <p class="legend">Stages: <span><i class="chk"></i>Applied</span><span><i class="chk"></i>Response</span><span><i class="chk"></i>Interview</span><span><i class="chk"></i>Offer</span><span><i class="chk"></i>Rejected</span></p>
+  <div class="quote"><b>No reply in 7–10 days?</b> Send a short follow-up – it's completely normal and often helps.</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page top2">
+  <h2>Small wins</h2>
+  <p class="hint">Write down every success: you finished your CV, messaged a former colleague, got through your first call, or simply didn't give up today.</p>
+  <div class="lines" style="margin-bottom:6mm"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  <div class="two">
+    <div class="box"><h3>When things feel hard</h3><ul>
+      <li>Take a break – rest is part of the strategy.</li>
+      <li>Look at the coloured boxes: you are making progress.</li>
+      <li>Pick one small task for today.</li>
+      <li>Talk to a friend, mentor or someone close to you.</li>
+      <li>Ask for feedback after an interview.</li></ul></div>
+    <div class="box"><h3>My strengths</h3><p class="hint" style="margin:0 0 1mm">Read these before an interview.</p>
+      <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+  </div>
+  <div class="quote"><b>Strong candidates get rejections too.</b> You're in the game – and that's what matters.</div>
+</div>
+
+<script>
+const g=document.getElementById('g');
+for(let i=1;i<=50;i++){const d=document.createElement('div');d.className='cell'+([10,25,50].includes(i)?' m':'');d.textContent=i;g.append(d)}
+const a=document.getElementById('apps');
+for(let i=1;i<=17;i++){a.insertAdjacentHTML('beforeend',`<tr><td>${i}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`)}
+</script>
+</body></html>

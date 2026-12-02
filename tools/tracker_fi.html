@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8"><title>Työnhaun seurantavihko</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:10.5pt/1.45 Inter,"DejaVu Sans",sans-serif;color:#151834}
+.page{width:210mm;height:297mm;padding:0 14mm 12mm;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0;line-height:1.1}
+.band{background:#2b44e0;color:#fff;margin:0 -14mm;padding:12mm 14mm 9mm;position:relative}
+.band h1{font-size:28pt;font-weight:800}
+.band p{margin:3mm 0 0;color:#dfe3ff;font-size:11pt;max-width:120mm}
+.band .dots{position:absolute;right:14mm;top:11mm;display:flex;gap:3mm}
+.band .dots i{width:9mm;height:9mm;border-radius:50%;border:1.4pt dashed #ffffff88;display:block}
+.band .dots i.on{background:#ff8a1f;border:1.4pt solid #fff;transform:rotate(-8deg)}
+.fields{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6mm;margin:7mm 0 6mm}
+.f{border-bottom:1pt solid #9ea3c8;padding-bottom:1.5mm;font-size:9pt;color:#585c7e;height:11mm;display:flex;align-items:flex-end}
+h2{font-size:15pt;font-weight:800;color:#2b44e0;margin:0 0 1.5mm}
+.hint{color:#585c7e;font-size:9.5pt;margin:0 0 4mm}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8mm 4mm}
+.s{text-align:center}
+.s .c{width:27mm;height:27mm;margin:0 auto 2.5mm;border-radius:50%;border:1.6pt dashed #2b44e0;display:grid;place-items:center;position:relative}
+.s .c span{font:800 12pt Montserrat,sans-serif;color:#c9c2ff}
+.s .c.big{border-color:#ff8a1f}.s .c.big span{color:#ffc999}
+.s b{display:block;font:700 9.5pt Montserrat,sans-serif}
+.s small{display:block;color:#585c7e;font-size:8pt;line-height:1.3}
+.s em{display:block;font-size:7.6pt;color:#8a3b00;font-style:italic;margin-top:1mm;line-height:1.25}
+.quote{position:absolute;left:14mm;right:14mm;bottom:11mm;background:#fff1e3;border-left:3pt solid #ff8a1f;border-radius:2mm;padding:3.5mm 5mm;font-size:10.5pt;font-style:italic}
+.quote b{font-style:normal;color:#8a3b00}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2.2mm;margin-bottom:3mm}
+.cell{aspect-ratio:1;border:1pt solid #c9c2ff;border-radius:1.6mm;font:600 8pt Inter,sans-serif;color:#9ea3c8;display:flex;align-items:flex-start;justify-content:flex-start;padding:1mm 1.4mm;position:relative;background:#fff}
+.cell.m{border:1.6pt solid #ff8a1f;background:#fff7ef;color:#8a3b00}
+.cell.m::after{content:"★";position:absolute;right:1.2mm;bottom:.2mm;color:#ff8a1f;font-size:10pt}
+.marks{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:2mm 0 6mm}
+.mk{background:#f1efff;border-radius:2.5mm;padding:3mm 4mm;font-size:9pt}
+.mk b{font:800 11pt Montserrat,sans-serif;color:#2b44e0;display:block}
+table{border-collapse:collapse;width:100%}
+th{font:700 8.5pt Montserrat,sans-serif;text-align:left;color:#fff;background:#2b44e0;padding:2.2mm 2mm}
+th:first-child{border-radius:2mm 0 0 0}th:last-child{border-radius:0 2mm 0 0}
+td{border-bottom:.8pt solid #dcd8f3;border-right:.8pt solid #eeecfb;height:12.5mm;padding:1.5mm 2mm;font-size:8.5pt;color:#9ea3c8;vertical-align:top}
+td:last-child{border-right:0}
+.week td{height:21mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:7mm}
+.box{border:1.2pt solid #dcd8f3;border-radius:3mm;padding:4mm 5mm}
+.box h3{font-size:11.5pt;font-weight:800;margin-bottom:2mm}
+.box ul{margin:0;padding-left:4.5mm;font-size:9.6pt}.box li{margin:2.6mm 0}
+.lines div{border-bottom:.8pt solid #c9c2ff;height:8.5mm}
+.top2{padding-top:11mm}
+.chk{display:inline-block;width:3.2mm;height:3.2mm;border:1pt solid #9ea3c8;border-radius:.8mm;margin-right:1.5mm;vertical-align:-0.4mm}
+.legend{font-size:8.5pt;color:#585c7e;margin-top:3mm}
+.legend span{margin-right:5mm}
+</style></head><body>
+
+<!-- SIVU 1 -->
+<div class="page">
+  <div class="band">
+    <h1>Matkani<br>uuteen työhön</h1>
+    <p>Jokainen askel työnhaussa on tärkeä. Väritä ruutuja, lyö leimoja tai liimaa tarroja – ja huomaa, kuinka paljon olet jo saanut aikaan.</p>
+    <div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  </div>
+  <div class="fields"><div class="f">Nimi</div><div class="f">Haku alkoi</div><div class="f">Tavoitetyö</div></div>
+
+  <h2>Leimat</h2>
+  <p class="hint">Kun saavutat tavoitteen, väritä ympyrä, kirjoita päivämäärä ja lue itsellesi tarkoitetut sanat.</p>
+  <div class="stamps">
+    <div class="s"><div class="c"><span>CV</span></div><b>CV päivitetty</b><small>kirjoitettu XYZ-kaavalla</small><em>Ansiosi kuulostavat nyt tuloksilta.</em></div>
+    <div class="s"><div class="c"><span>1</span></div><b>Ensimmäinen hakemus</b><small>lähetä hakemus</small><em>Olet nyt virallisesti mukana!</em></div>
+    <div class="s"><div class="c"><span>5</span></div><b>Viisi hakemusta</b><small>5 hakemusta</small><em>Rytmi on löytynyt. Jatka samaan malliin!</em></div>
+    <div class="s"><div class="c big"><span>10</span></div><b>Kymmenen hakemusta</b><small>10 hakemusta</small><em>Hienoa! Hakusuppilosi on nyt käynnissä.</em></div>
+    <div class="s"><div class="c"><span>25</span></div><b>25 hakemusta</b><small>25 hakemusta</small><em>Tämä on sinnikästä ja vakavaa työtä.</em></div>
+    <div class="s"><div class="c big"><span>50</span></div><b>Puolisataa</b><small>50 hakemusta</small><em>Tällainen sitkeys palkitaan vielä.</em></div>
+    <div class="s"><div class="c"><span>!</span></div><b>Sinut huomattiin</b><small>ensimmäinen yhteydenotto</small><em>Ansioluettelosi toimii!</em></div>
+    <div class="s"><div class="c"><span>H</span></div><b>Haastattelu</b><small>ensimmäinen kutsu</small><em>Valmistele tarinat STAR-menetelmällä.</em></div>
+    <div class="s"><div class="c"><span>7 pv</span></div><b>Viikon rytmi</b><small>5 hakemusta 7 päivässä</small><em>Upea tahti. Muista myös levätä.</em></div>
+    <div class="s"><div class="c"><span>↻</span></div><b>En luovuta</b><small>hakemus kielteisen jälkeen</small><em>Juuri sitkeys vie perille.</em></div>
+    <div class="s"><div class="c"><span>L</span></div><b>Loppusuoralla</b><small>rekrytoinnin loppuvaihe</small><em>Olet parhaiden hakijoiden joukossa.</em></div>
+    <div class="s"><div class="c big"><span>★</span></div><b>Työtarjous!</b><small>saat tarjouksen</small><em>Onnittelut! Kaikki työ kannatti.</em></div>
+  </div>
+  <div class="quote"><b>Muista:</b> kielteinen vastaus kertoo yhteensopivuudesta juuri tähän tehtävään, ei sinun arvostasi.</div>
+</div>
+
+<!-- SIVU 2 -->
+<div class="page top2">
+  <h2>50 hakemusta</h2>
+  <p class="hint">Väritä yksi ruutu jokaisesta lähetetystä hakemuksesta. Tähdet ovat hyvä hetki kehua itseään.</p>
+  <div class="grid" id="g"></div>
+  <div class="marks">
+    <div class="mk"><b>10 ★</b>Kymmenen askelta takana. Hakusuppilosi on nyt käynnissä.</div>
+    <div class="mk"><b>25 ★</b>Puolivälissä! Katso, kuinka monta ruutua on jo väritetty.</div>
+    <div class="mk"><b>50 ★</b>Puolisataa! Sinnikkyytesi on jo itsessään saavutus.</div>
+  </div>
+  <h2>Viikko kerrallaan</h2>
+  <p class="hint">Aseta tavoitteet asioille, joihin voit itse vaikuttaa: hakemukset, viestit tutuille, valmistautuminen.</p>
+  <table class="week">
+    <thead><tr><th style="width:26mm">Viikko</th><th style="width:22mm">Tavoite</th><th style="width:22mm">Tehty</th><th>Mikä onnistui</th><th>Mistä olen ylpeä</th></tr></thead>
+    <tbody><tr><td>___ – ___</td><td></td><td></td><td></td><td></td></tr><tr><td>___ – ___</td><td></td><td></td><td></td><td></td></tr><tr><td>___ – ___</td><td></td><td></td><td></td><td></td></tr><tr><td>___ – ___</td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+  <div class="quote"><b>Pieni askel tänään</b> on parempi kuin täydellinen suunnitelma huomenna.</div>
+</div>
+
+<!-- SIVU 3 -->
+<div class="page top2">
+  <h2>Hakemukseni</h2>
+  <p class="hint">Mihin ja milloin hait ja missä vaiheessa haku on. Tulosta niin monta sivua kuin tarvitset.</p>
+  <table>
+    <thead><tr><th style="width:9mm">Nro</th><th style="width:34mm">Yritys</th><th style="width:34mm">Tehtävä</th><th style="width:20mm">Päivämäärä</th><th style="width:32mm">Vaihe</th><th style="width:22mm">Seuraava askel</th><th>Muistiinpanot</th></tr></thead>
+    <tbody id="apps"></tbody>
+  </table>
+  <p class="legend">Vaiheet: <span><i class="chk"></i>Haettu</span><span><i class="chk"></i>Yhteydenotto</span><span><i class="chk"></i>Haastattelu</span><span><i class="chk"></i>Työtarjous</span><span><i class="chk"></i>Kielteinen</span></p>
+  <div class="quote"><b>Ei vastausta 7–10 päivään?</b> Muistuta itsestäsi lyhyesti – se on täysin tavallista ja auttaa usein.</div>
+</div>
+
+<!-- SIVU 4 -->
+<div class="page top2">
+  <h2>Pienet voitot</h2>
+  <p class="hint">Kirjaa ylös kaikki onnistumiset: viimeistelit ansioluettelon, lähetit viestin entiselle kollegalle, selvisit ensimmäisestä puhelusta tai et vain luovuttanut tänään.</p>
+  <div class="lines" style="margin-bottom:6mm"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  <div class="two">
+    <div class="box"><h3>Kun tuntuu raskaalta</h3><ul>
+      <li>Pidä tauko – lepo on osa strategiaa.</li>
+      <li>Katso väritettyjä ruutuja: edistystä on tapahtunut.</li>
+      <li>Valitse tälle päivälle yksi pieni tehtävä.</li>
+      <li>Juttele ystävän, mentorin tai läheisen kanssa.</li>
+      <li>Pyydä haastattelun jälkeen palautetta.</li></ul></div>
+    <div class="box"><h3>Vahvuuteni</h3><p class="hint" style="margin:0 0 1mm">Lue nämä ennen haastattelua.</p>
+      <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+  </div>
+  <div class="quote"><b>Vahvatkin hakijat saavat kielteisiä vastauksia.</b> Olet mukana – ja se on tärkeintä.</div>
+</div>
+
+<script>
+const g=document.getElementById('g');
+for(let i=1;i<=50;i++){const d=document.createElement('div');d.className='cell'+([10,25,50].includes(i)?' m':'');d.textContent=i;g.append(d)}
+const a=document.getElementById('apps');
+for(let i=1;i<=17;i++){a.insertAdjacentHTML('beforeend',`<tr><td>${i}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`)}
+</script>
+</body></html>
