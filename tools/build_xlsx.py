@@ -19,6 +19,8 @@ ROWS = 200
 COBALT, LILAC, INK = "2B44E0", "F1EFFF", "151834"
 thin = Side(style="thin", color="DCD8F3")
 BOX = Border(left=thin, right=thin, top=thin, bottom=thin)
+white = Side(style="thick", color="FFFFFF")
+PILL = Border(left=white, right=white, top=white, bottom=white)
 F = "Calibri"
 
 # Vaiheiden värit (tausta, teksti) samassa järjestyksessä kuin vaiheet / stage colours (fill, font) in stage order
@@ -48,7 +50,7 @@ CLOSED = (13, 14, 15)          # päättyneet / closed
 
 TEXTS = {
     "fi": dict(
-        out="hakemukset.xlsx", support=content_fi.SUPPORT, date_fmt="D.M.YYYY",
+        out="hakemukset.xlsx", support=content_fi.SUPPORT, placeholder="Valitse vaihe ▾", date_fmt="D.M.YYYY",
         sheet1="Hakemukset", sheet2="Edistyminen", sheet3="Listat",
         stages=["Kiinnostava paikka", "Hakemus työn alla", "Hakemus lähetetty", "Ei vastausta",
                 "Muistutus lähetetty", "Yhteydenotto", "Ennakkotehtävä", "Ensimmäinen haastattelu",
@@ -59,9 +61,8 @@ TEXTS = {
         contracts=["Vakituinen", "Määräaikainen", "Osa-aikainen", "Harjoittelu", "Keikkatyö"],
         modes=["Paikan päällä", "Hybridi", "Etätyö"],
         interest=["★", "★★", "★★★"],
-        cols=["Nro", "Yritys", "Tehtävä", "Linkki ilmoitukseen", "Mistä löysin", "Hakupäivä", "Vaihe",
-              "Työsuhde", "Työn muoto", "Kiinnostus", "Yhteyshenkilö (nimi, sähköposti)",
-              "Seuraava askel (pvm)", "Palkka", "Muistiinpanot"],
+        cols=["Nro", "Yritys", "Tehtävä", "Linkki ilmoitukseen", "Hakupäivä", "Vaihe",
+              "Yhteyshenkilö (nimi, sähköposti)", "Seuraava askel (pvm)", "Palkka", "Muistiinpanot"],
         err_list=("Valitse luettelosta", "Valitse vaihtoehto pudotusvalikosta."),
         err_date=("Päivämäärä", "Anna päivämäärä, esimerkiksi 2.12.2026"),
         title="Työnhakuni edistyminen",
@@ -82,7 +83,7 @@ TEXTS = {
         footer="Kielteiset vastaukset kuuluvat työnhakuun. Seuraa asioita, joihin voit itse vaikuttaa: hakemuksia, valmistautumista ja uusia kontakteja.",
     ),
     "en": dict(
-        out="job_applications.xlsx", support=content_en.SUPPORT, date_fmt="D MMM YYYY",
+        out="job_applications.xlsx", support=content_en.SUPPORT, placeholder="Choose stage ▾", date_fmt="D MMM YYYY",
         sheet1="Applications", sheet2="Progress", sheet3="Lists",
         stages=["Interesting role", "Preparing application", "Application sent", "No response",
                 "Follow-up sent", "Contacted", "Pre-assignment", "First interview",
@@ -93,9 +94,8 @@ TEXTS = {
         contracts=["Permanent", "Fixed-term", "Part-time", "Internship", "Gig work"],
         modes=["On-site", "Hybrid", "Remote"],
         interest=["★", "★★", "★★★"],
-        cols=["No.", "Company", "Role", "Link to job ad", "Where I found it", "Date applied", "Stage",
-              "Contract", "Work arrangement", "Interest", "Contact (name, email)",
-              "Next step (date)", "Salary", "Notes"],
+        cols=["No.", "Company", "Role", "Link to job ad", "Date applied", "Stage",
+              "Contact (name, email)", "Next step (date)", "Salary", "Notes"],
         err_list=("Choose from the list", "Pick an option from the drop-down list."),
         err_date=("Date", "Enter a date, for example 2 Dec 2026"),
         title="My job search progress",
@@ -118,10 +118,10 @@ TEXTS = {
 }
 
 # Sarakkeet / columns: (leveys / width, tyyppi / kind)
-COLS = [(10, "nro"), (24, "text"), (26, "text"), (30, "text"), (22, "source"), (17, "date"), (26, "stage"),
-        (18, "contract"), (18, "mode"), (12, "interest"), (30, "text"), (21, "date"), (14, "text"), (40, "notes")]
+COLS = [(10, "nro"), (24, "text"), (26, "text"), (30, "text"), (17, "date"), (26, "stage"),
+        (30, "text"), (21, "date"), (14, "text"), (40, "notes")]
 COL = {kind: i + 1 for i, (_, kind) in enumerate(COLS) if kind not in ("text", "date")}
-DATE_COL, STAGE_COL, NEXT_COL = 6, 7, 12
+DATE_COL, STAGE_COL, NEXT_COL = 5, 6, 8
 
 
 def fill(c):
@@ -146,6 +146,8 @@ def build(lang: str) -> Path:
         c.alignment = Alignment(vertical="center", wrap_text=True)
         ws.column_dimensions[letter(i)].width = w
     ws.row_dimensions[1].height = 34
+    for r in range(2, ROWS + 2):
+        ws.row_dimensions[r].height = 22
     for r in range(2, last + 1):
         ws.cell(row=r, column=1, value=r - 1).font = Font(name=F, color="8A8DAA")
         for col, (_, kind) in enumerate(COLS, 1):
@@ -156,12 +158,16 @@ def build(lang: str) -> Path:
                 cell.font = Font(name=F, color=INK)
             if kind == "date":
                 cell.number_format = t["date_fmt"]
+            if kind == "stage":
+                cell.value = t["placeholder"]
+                cell.border = PILL
+                cell.alignment = Alignment(vertical="center", indent=1)
     ws.freeze_panes = "C2"
     ws.auto_filter.ref = f"A1:{letter(len(COLS))}{last}"
 
     # ------------------------------------------------ listat / lists (piilotettu / hidden)
     ls = wb.create_sheet(t["sheet3"])
-    lists = [("stage", st), ("source", t["sources"]), ("contract", t["contracts"]), ("mode", t["modes"]), ("interest", t["interest"])]
+    lists = [("stage", st)]
     for j, (kind, values) in enumerate(lists, 1):
         for i, v in enumerate(values, 1):
             ls.cell(row=i, column=j, value=v)
@@ -182,7 +188,10 @@ def build(lang: str) -> Path:
     # ------------------------------------------------ värit / colours
     full = f"A2:{letter(len(COLS))}{last}"
     closed = ",".join(f"${SL}2={q(st[i])}" for i in CLOSED)
-    ws.conditional_formatting.add(full, FormulaRule(formula=[f"OR({closed})"], font=Font(color="9A9DB5")))
+    not_stage = f"A2:{letter(STAGE_COL - 1)}{last} {letter(STAGE_COL + 1)}2:{letter(len(COLS))}{last}"
+    ws.conditional_formatting.add(not_stage, FormulaRule(formula=[f"OR({closed})"], font=Font(color="9A9DB5")))
+    ws.conditional_formatting.add(f"{SL}2:{SL}{last}", FormulaRule(
+        formula=[f"${SL}2={q(t['placeholder'])}"], fill=fill("EEEEF2"), font=Font(color="8A8DAA"), stopIfTrue=True))
     for i, (bg, fg) in enumerate(STAGE_COLOURS):
         ws.conditional_formatting.add(f"{SL}2:{SL}{last}", FormulaRule(
             formula=[f"${SL}2={q(st[i])}"], fill=fill(bg), font=Font(bold=True, color=fg), stopIfTrue=True))
@@ -221,10 +230,11 @@ def build(lang: str) -> Path:
     def count(idx):
         return "SUM(COUNTIF(" + S + ",{" + ",".join(q(st[i]) for i in idx) + "}))"
 
-    applied = f'(COUNTIF({S},"?*")-{count(NOT_SENT)})'
+    applied = f'(COUNTIF({S},"?*")-{count(NOT_SENT)}-COUNTIF({S},{q(t["placeholder"])}))'
     week = (f'=COUNTIFS({D},">="&(TODAY()-6),{D},"<="&TODAY(),{S},"?*")'
             f'-COUNTIFS({D},">="&(TODAY()-6),{D},"<="&TODAY(),{S},{q(st[0])})'
-            f'-COUNTIFS({D},">="&(TODAY()-6),{D},"<="&TODAY(),{S},{q(st[1])})')
+            f'-COUNTIFS({D},">="&(TODAY()-6),{D},"<="&TODAY(),{S},{q(st[1])})'
+            f'-COUNTIFS({D},">="&(TODAY()-6),{D},"<="&TODAY(),{S},{q(t["placeholder"])})')
     formulas = [f"={applied}", week, f"={count(RESPONSE)}", f"={count(INTERVIEW)}", f"={count(OFFER)}"]
     ps["B7"] = t["numbers"]
     ps["B7"].font = Font(name=F, size=14, bold=True, color=INK)

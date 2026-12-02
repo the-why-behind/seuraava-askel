@@ -33,7 +33,7 @@ st.markdown(f"""
 .ai:hover{{background:#f1efff}}
 .step{{color:{BLUE};font-weight:700;font-size:1.1rem;margin:0 0 4px}}
 .lead{{font-size:1.08rem;line-height:1.65;max-width:none;color:#2a2d45}}
-.xyz{{border-top:1px solid #ecebf5;padding:12px 0 4px}}.xyz .who{{font-size:.85rem;font-weight:700;color:#2b44e0;margin-bottom:4px}}
+.xyz{{border-top:1px solid #ecebf5;padding:12px 0 4px}}.xyz .who{{font-weight:700;color:#151834;margin-bottom:4px}}
 .info{{background:#f4f3ff;border-radius:14px;padding:18px 22px 8px;margin:0 0 8px}}.info p{{margin:0 0 10px;line-height:1.6}}.info b{{color:#2b44e0}}.xyz p{{margin:0 0 6px;line-height:1.5}}.xyz .bad{{color:#6b6e86}}.xyz .good{{color:#151834;font-weight:500}}
 .sp8{{height:8px}}.sp16{{height:16px}}.sp24{{height:24px}}.sp32{{height:32px}}.sp56{{height:56px}}
 /* välilehdet / tabs */

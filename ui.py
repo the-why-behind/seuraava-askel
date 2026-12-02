@@ -36,7 +36,7 @@ UI = {
         "apps_list": """
 **Excel-tiedoston sisältö**
 - **Hakemukset**-välilehdellä on tilaa 200 hakemukselle: yritys, tehtävä, linkki, päivämäärä, vaihe, yhteyshenkilö, seuraava askel, palkka ja muistiinpanot.
-- Vaihe valitaan pudotusvalikosta, ja haastattelut ja työtarjoukset näkyvät väreinä.
+- Vaihe valitaan pudotusvalikosta: klikkaa harmaata *Valitse vaihe* -kenttää ja valitse yksi 16 vaiheesta. Jokaisella vaiheella on oma värinsä.
 - *Seuraava askel* -päivämäärä muuttuu oranssiksi, kun on aika muistuttaa itsestäsi.
 - **Edistyminen**-välilehti laskee kaiken itse: lähetetyt hakemukset, yhteydenotot ja haastattelut. Se myös antaa leimoja ja onnitteluja, esimerkiksi *Hienoa, olet lähettänyt jo 10 hakemusta!*
 - Joka päivä näet uuden kannustavan lauseen.
@@ -108,7 +108,7 @@ Voit tulostaa vihkon tai täyttää sitä tabletilla.
         "apps_list": """
 **What's in the Excel file**
 - The **Applications** sheet has room for 200 applications: company, role, link, date, stage, contact, next step, salary and notes.
-- You pick the stage from a drop-down list, and interviews and offers are highlighted in colour.
+- You pick the stage from a drop-down list: click the grey *Choose stage* field and pick one of 16 stages. Each stage has its own colour.
 - The *Next step* date turns orange when it's time to follow up.
 - The **Progress** sheet does all the counting for you: applications sent, responses and interviews. It also awards stamps and congratulations, such as *Well done, you've sent 10 applications!*
 - A new word of encouragement appears every day.
